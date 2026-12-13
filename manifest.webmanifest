@@ -1,0 +1,23 @@
+{
+  "name": "Rebody",
+  "short_name": "Rebody",
+  "description": "عيادات ريبودي للتجميل في الأحساء ومتجر ريبودي.",
+  "start_url": "./index.html?app=1#home",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B241F",
+  "theme_color": "#0B241F",
+  "lang": "ar",
+  "dir": "auto",
+  "icons": [
+    { "src": "assets/app/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/app/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/app/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "احجز استشارة", "short_name": "احجز", "url": "./index.html?app=1#clinic" },
+    { "name": "حسابي", "short_name": "حسابي", "url": "./index.html?app=1#account" },
+    { "name": "المتجر", "short_name": "المتجر", "url": "./index.html?app=1#prime" }
+  ]
+}

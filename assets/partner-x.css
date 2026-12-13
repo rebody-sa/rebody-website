@@ -1,0 +1,51 @@
+/* Rebody partner pages #pt-<id> (partner-x.js). Reuses the shop-x page frame (.sx-page, .sx-hero, .sx-split); type comes from the site. */
+html:not(#hj):not(#hj2):not(#px) body #partners .pt-wm[data-px]{cursor:pointer;transition:transform .2s ease}
+html:not(#hj):not(#hj2):not(#px) body #partners .pt-wm[data-px]:hover{transform:translateY(-2px)}
+html:not(#hj):not(#hj2):not(#px) body #partners .pt-wm[data-px]:focus-visible{outline:2px solid #72C4A1;outline-offset:3px}
+
+/* cards: one anatomy, same height across a row */
+html:not(#hj):not(#hj2):not(#px) body .pxp-grid{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:16px}
+html:not(#hj):not(#hj2):not(#px) body .pxp-grid > .pxp-card{flex:0 0 calc((100% - 48px) / 4)}
+@media (max-width:1100px){html:not(#hj):not(#hj2):not(#px) body .pxp-grid > .pxp-card{flex-basis:calc((100% - 32px) / 3)}}
+@media (max-width:900px){html:not(#hj):not(#hj2):not(#px) body .pxp-grid > .pxp-card{flex-basis:calc((100% - 16px) / 2)}}
+html:not(#hj):not(#hj2):not(#px) body .pxp-card{display:flex;flex-direction:column;min-width:0;border-radius:22px;overflow:hidden;background:var(--sx-card);color:var(--sx-ink);text-decoration:none;transition:transform .2s ease}
+html:not(#hj):not(#hj2):not(#px) body .pxp-card:hover{transform:translateY(-3px)}
+html[data-theme="light"]:not(#hj):not(#hj2):not(#px) body .pxp-card{box-shadow:0 10px 30px rgba(14,58,51,.07)}
+html:not(#hj):not(#hj2):not(#px) body .pxp-ci{display:block;height:170px;flex:none;overflow:hidden}
+html:not(#hj):not(#hj2):not(#px) body .pxp-ci img{width:100%;height:100%;object-fit:cover;display:block;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 55%,transparent 100%)}
+html:not(#hj):not(#hj2):not(#px) body .pxp-ci.pxp-pk{background:var(--sx-pk)}
+html:not(#hj):not(#hj2):not(#px) body .pxp-ci.pxp-pk img{object-fit:contain;padding:14px 0 0}
+html:not(#hj):not(#hj2):not(#px) body .pxp-ct{display:flex;flex-direction:column;gap:6px;flex:1;padding:4px 18px 18px;min-width:0}
+html:not(#hj):not(#hj2):not(#px) body .pxp-ct small{font-size:14px;font-weight:500;color:var(--sx-acc)}
+html:not(#hj):not(#hj2):not(#px) body .pxp-cn{font-size:17px;font-weight:700;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html:not(#hj):not(#hj2):not(#px) body .pxp-cs{font-size:14.5px;font-weight:400;line-height:1.6;color:var(--sx-mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html:not(#hj):not(#hj2):not(#px) body .pxp-cp{font-size:15px;font-weight:700}
+html:not(#hj):not(#hj2):not(#px) body .pxp-cb{margin-top:auto;align-self:stretch;justify-content:center}
+html:not(#hj):not(#hj2):not(#px) body .pxp-none{font-size:16px;color:var(--sx-mut)}
+
+/* discount code block: text + partner logo */
+html:not(#hj):not(#hj2):not(#px) body .pxp-lg{display:flex;align-items:center;justify-content:center;background:var(--sx-pk);min-height:220px}
+html:not(#hj):not(#hj2):not(#px) body .pxp-logo{max-width:62%;max-height:110px;object-fit:contain}
+html:not(#hj):not(#hj2):not(#px) body .pxp-lw.dk{background:#0E3A33}
+html:not(#hj):not(#hj2):not(#px) body .pxp-lw{display:flex;align-items:center;justify-content:center;max-width:62%;padding:22px 30px;border-radius:22px;background:#fff;box-shadow:0 14px 34px rgba(0,0,0,.16)}
+html:not(#hj):not(#hj2):not(#px) body .pxp-lw img.pxp-logo{max-width:100%;max-height:90px;-webkit-mask-image:none;mask-image:none}
+html:not(#hj):not(#hj2):not(#px) body .pxp-wm{font-size:clamp(28px, 1rem + 2vw, 44px);font-weight:700;color:var(--sx-ink)}
+html:not(#hj):not(#hj2):not(#px) body .pxp-code{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+html:not(#hj):not(#hj2):not(#px) body .pxp-code code{font:inherit;font-size:22px;font-weight:700;letter-spacing:.06em;padding:10px 18px;border-radius:14px;background:var(--sx-soft);color:var(--sx-ink)}
+html:not(#hj):not(#hj2):not(#px) body .sx-page p.pxp-soon{font-size:16px;font-weight:500;color:var(--sx-ink)}
+html:not(#hj):not(#hj2):not(#px) body .sx-page p.pxp-terms{font-size:14.5px}
+
+/* consultation */
+html:not(#hj):not(#hj2):not(#px) body .pxp-bookb{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;padding:clamp(22px, 3vw, 36px);border-radius:28px;background:var(--sx-hero)}
+html:not(#hj):not(#hj2):not(#px) body .pxp-bookb > div{display:flex;flex-direction:column;gap:8px;min-width:0}
+
+@media (max-width:760px){
+  html:not(#hj):not(#hj2):not(#px) body .pxp-grid > .pxp-card{flex-basis:100%}
+  html:not(#hj):not(#hj2):not(#px) body .pxp-lg{min-height:170px}
+  html:not(#hj):not(#hj2):not(#px) body .pxp-bookb .btn{width:100%;justify-content:center}
+}
+html:not(#hj):not(#hj2):not(#px) body .pxp-page :is(.sx-blk > h2, .pxp-codeb h2, .pxp-bookb h2){white-space:nowrap}
+/* light theme on partner pages: solid ground for the newsletter box, no line above the footer (same as shop-x pages) */
+html[data-theme="light"][data-page^="pt-"]:not(#hj):not(#hj2):not(#px) body footer{border-top:0!important}
+html[data-theme="light"][data-page^="pt-"]:not(#hj):not(#hj2):not(#px) body footer .ft-news{background:#0E3A33!important;color:#EDEBE4}
+html[data-theme="light"][data-page^="pt-"]:not(#hj):not(#hj2):not(#px) body footer .ft-news :is(h3,p){color:#EDEBE4!important;opacity:1}

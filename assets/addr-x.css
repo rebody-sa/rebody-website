@@ -1,0 +1,45 @@
+/* Rebody Shop checkout — Saudi address dropdowns (addr-x.js). Layout only: colours come from the site variables
+   (--ink, --line2, --mint, shop-x's --sxa-* ). One border per control, no box inside a box. Logical properties. */
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #ck .sxa.adx-on>.sxa-city,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #ck .sxa.adx-on>.sxa-dist{display:none!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #ck .adx{display:grid;gap:14px;margin-block:4px 6px}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #ck .adx-geo{font-size:14px;line-height:1.6;text-align:start;opacity:.85}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #ck .adx-geo[hidden]{display:none}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #ck .adx-quick{display:grid!important;grid-template-columns:repeat(7, minmax(0, 1fr))!important;gap:8px!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #ck .adx-quick .chip{width:100%!important;min-width:0!important;flex:none!important;grid-column:auto!important;padding:0 6px!important;white-space:nowrap}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #ck .adx-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #ck .adx-f{display:grid;gap:6px;align-content:start;min-width:0;position:relative}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #ck .adx-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-block-size:48px;padding:0 14px;border:1px solid var(--line2);border-radius:12px;background:transparent;color:inherit;font:inherit;font-size:15px;text-align:start;cursor:pointer}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #ck .adx-btn span{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #ck .adx-btn span.ph{opacity:.6}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #ck .adx-btn i{flex:none;width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);opacity:.7}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #ck .adx-btn[aria-expanded="true"] i{transform:translateY(2px) rotate(225deg)}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #ck .adx-btn:disabled{cursor:not-allowed;opacity:.55}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #ck .adx-btn[hidden],html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #ck .adx-dt[hidden],html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #ck .adx-sw[hidden],html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #ck .adx-pop[hidden]{display:none!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #ck .adx-btn.sxa-bad,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #ck .adx .adx-dt.sxa-bad,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #ck .adx .adx-sa.sxa-bad{border-color:var(--sxa-bad, #E5484D)!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #ck .adx-pop{border:1px solid var(--line2);border-radius:12px;overflow:hidden;scroll-margin-block:100px 110px}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #ck .adx-q{display:block;width:100%;min-block-size:44px;padding:0 14px;border:0!important;border-block-end:1px solid var(--line2)!important;border-radius:0!important;background:transparent!important;color:inherit;font:inherit;font-size:15px;box-shadow:none!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #ck .adx-ul{display:block;margin:0;padding:4px 0;max-block-size:260px;overflow-y:auto;overscroll-behavior:contain}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #ck .adx-ul .adx-o{padding:10px 14px;font-size:15px;line-height:1.5;cursor:pointer;text-align:start}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #ck .adx-ul .adx-o:hover,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #ck .adx-ul .adx-o:focus{background:rgba(127,160,148,.14);outline:none}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #ck .adx-ul .adx-o[aria-selected="true"]{font-weight:700}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #ck .adx-ul .adx-o.adx-none{opacity:.6;cursor:default}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #ck .adx-ul .adx-o.adx-nf{border-block-start:1px solid var(--line2);font-weight:500}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #ck .adx-dt,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #ck .adx-sa{display:block;width:100%;min-block-size:48px;padding:0 14px;border:1px solid var(--line2);border-radius:12px;background:transparent;color:inherit;font:inherit;font-size:15px}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #ck .adx-sa{letter-spacing:0;text-transform:uppercase}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #ck .adx-sw{justify-self:start;background:none;border:0;padding:2px 0;color:inherit;font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;opacity:.85}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #ck .adx-hook{font-size:13px;line-height:1.6;opacity:.8;text-align:start}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #ck .adx-hook[hidden]{display:none}
+@media (max-width: 760px){
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #ck .adx-row{grid-template-columns:1fr}
+  /* 7 quick cities: 4 columns, all pills the same width, last row starts at the start edge */
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #ck .adx-quick{grid-template-columns:repeat(4, minmax(0, 1fr))!important}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #ck .adx-quick .chip{grid-column:auto!important}
+}
+/* place type: label on its own row, 4 equal pills (2 × 2 on phones) */
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #ck .sxa-type{display:grid!important;grid-template-columns:repeat(4, minmax(0, 1fr))!important;gap:8px!important;align-items:stretch}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #ck .sxa-type>small{grid-column:1 / -1;margin:0!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #ck .sxa-type>.chip{width:100%!important;min-width:0!important;margin:0!important;justify-content:center;white-space:nowrap;padding:0 6px!important}
+@media (max-width: 760px){ html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #ck .sxa-type{grid-template-columns:repeat(2, minmax(0, 1fr))!important} }
+
+/* basket summary trust lines: hanging tick, balanced wrap */
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #cartSum .cs-trust li{text-wrap:balance;padding-inline-start:1.1em;text-indent:-1.1em;line-height:1.6}

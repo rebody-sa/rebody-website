@@ -1,0 +1,376 @@
+/* r20 (7 Dec): loader scroll lock, newspapers clean-up, new hook, visitor counter box, booking notes everywhere */
+
+/* nobody can scroll under the loader any more (phones landed mid-page) */
+html.ld-lock, html.ld-lock body { overflow: hidden; overscroll-behavior: none; }
+
+/* the dark blurred "old papers" behind the stack read like a paper that fell off the desk -> gone */
+.nw-old { display: none !important; }
+
+/* new hook: «وراء كل رقم منهم.. / شخص استسلم للسمنة / لا تكونين منهم» */
+.nw-hook { gap: 18px; }
+.nw-line { line-height: 1.5; }
+/* the word-splitter wraps every word in spans: only the .hl line is orange, line 1 stays white */
+.nw-line .nl1, .nw-line .nl1 span { display: inline-block; color: #fff; font-weight: 800; text-shadow: 0 2px 14px rgba(0, 0, 0, .55); }
+.nw-line .hl { margin-block-start: 6px; }
+.nw-line .hl span { color: inherit; text-shadow: inherit; font-weight: inherit; }
+/* stronger dim so the paper behind never fights the hook */
+.nw-stage::after { background: radial-gradient(ellipse 90% 70% at 50% 50%, rgba(3, 10, 8, .93), rgba(3, 10, 8, .985)); }
+/* the scroll cue sits above the visitor box */
+.nw-cue { bottom: calc(max(14px, env(safe-area-inset-bottom, 0px) + 10px) + 66px) !important; }
+.nw-sub20 { justify-self: center; margin-block-start: 6px; padding: 10px 26px; border-radius: 999px; font-family: var(--f-display); font-weight: 900;
+  font-size: clamp(22px, 5.6vw, 34px); line-height: 1.5; color: #fff; background: rgba(127, 232, 207, .1); border: 1px solid rgba(127, 232, 207, .55);
+  box-shadow: 0 0 34px rgba(127, 232, 207, .25), inset 0 0 18px rgba(127, 232, 207, .12); text-shadow: 0 0 18px rgba(127, 232, 207, .45); }
+
+/* visitor counter: small glass box, always at the bottom, opens the booking window */
+.vc20 { position: fixed; z-index: 38; left: 50%; bottom: max(14px, calc(env(safe-area-inset-bottom, 0px) + 10px)); translate: -50% 0;
+  display: flex; align-items: center; gap: 12px; padding: 7px 8px 7px 16px; border-radius: 999px; text-decoration: none; white-space: nowrap;
+  background: rgba(3, 20, 15, .78); -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3);
+  border: 1px solid rgba(127, 232, 207, .35); box-shadow: 0 14px 34px -14px rgba(0, 0, 0, .7), 0 0 0 1px rgba(255, 255, 255, .04) inset;
+  color: #ECF8F3; font-family: var(--f-body, inherit); opacity: 0; transform: translateY(24px); pointer-events: none;
+  transition: opacity .5s ease, transform .6s cubic-bezier(.2, .9, .25, 1.15); }
+.vc20.on { opacity: 1; transform: none; pointer-events: auto; }
+.vc20.on.hid { opacity: 0; transform: translateY(24px); pointer-events: none; }
+.vc20-n { display: flex; align-items: baseline; gap: 6px; }
+.vc20-n small { font-size: 13px; font-weight: 700; color: rgba(236, 248, 243, .82); }
+.vc20-n b { display: inline-block; min-inline-size: 1.6em; text-align: center; font-family: var(--f-display); font-weight: 900; font-size: 22px; line-height: 1; color: #FFB48C;
+  text-shadow: 0 0 14px rgba(247, 119, 79, .55); }
+.vc20-go { padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 800; color: #04201C; background: linear-gradient(135deg, #9BF2DD, #5FD9BC);
+  box-shadow: 0 0 18px rgba(127, 232, 207, .45); animation: vc20p 2.4s ease-in-out infinite; }
+@keyframes vc20p { 50% { box-shadow: 0 0 28px rgba(127, 232, 207, .75); } }
+.vc20.tick .vc20-n b { animation: vc20t .9s cubic-bezier(.2, .9, .25, 1.2); }
+@keyframes vc20t { 0% { transform: translateY(0); } 30% { transform: translateY(-9px) scale(1.25); color: #fff; } 100% { transform: none; } }
+@media (max-width: 380px) { .vc20 { gap: 8px; padding-inline-start: 12px; } .vc20-n small { font-size: 12px; } .vc20-go { padding: 7px 11px; font-size: 12px; } .vc20-n b { font-size: 20px; } }
+@media (prefers-reduced-motion: reduce) { .vc20-go, .vc20.tick .vc20-n b { animation: none; } }
+
+/* desktop: the booking note sits above the counter box, never on top of it */
+@media (min-width: 821px) { .bk-toast { bottom: max(78px, calc(env(safe-area-inset-bottom, 0px) + 74px)); } }
+
+/* phone: the booking note sits right above the visitor box (it used to cover section titles under the header) */
+@media (max-width: 820px) {
+  .bk-toast { top: auto !important; bottom: calc(max(14px, calc(env(safe-area-inset-bottom, 0px) + 10px)) + 60px); transform: translateY(14px) scale(.96); }
+  .bk-toast.on { transform: none; }
+}
+/* soft scrim behind the header so products/photos never run messily under the logo and the button */
+.topbar::before { content: ''; position: absolute; inset: 0 0 -30px; z-index: -1; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(3, 20, 15, .88), rgba(3, 20, 15, .55) 58%, rgba(3, 20, 15, 0)); transition: background .4s; }
+body.on-light .topbar::before { background: linear-gradient(to bottom, rgba(226, 244, 237, .93), rgba(226, 244, 237, .6) 58%, rgba(226, 244, 237, 0)); }
+
+/* r20b: the booking note plays inside the counter box (flip), the separate floating note is gone */
+.bk-toast { display: none !important; }
+.vc20 { display: grid; padding: 0; overflow: hidden; }
+.vc20-face, .vc20-note { grid-area: 1 / 1; display: flex; align-items: center; transition: transform .55s cubic-bezier(.2, .9, .25, 1.1), opacity .4s ease; }
+.vc20-face { gap: 12px; padding: 7px 8px 7px 16px; }
+.vc20-note { justify-content: center; gap: 8px; padding: 7px 16px; border-radius: 999px; background: linear-gradient(135deg, #F7903F, #E8662B); color: #fff;
+  font-size: 14px; font-weight: 700; opacity: 0; transform: translateY(105%); }
+.vc20-note .bk-ic { inline-size: 26px; block-size: 26px; border-radius: 50%; }
+.vc20-note .bk-ic svg { inline-size: 15px; block-size: 15px; }
+.vc20-note .bk-name { font-weight: 900; }
+.vc20.note .vc20-note { opacity: 1; transform: none; }
+.vc20.note .vc20-face { opacity: 0; transform: translateY(-105%); }
+@media (max-width: 380px) { .vc20-face { gap: 8px; padding-inline-start: 12px; } .vc20-note { font-size: 13px; } }
+
+/* r20: the meet girl fades in through a soft radial mask (the old clip window showed a hard grey box on phones) */
+.mt-fig { --mr: 170; clip-path: none !important;
+  -webkit-mask-image: radial-gradient(ellipse calc(var(--mr) * 1%) calc(var(--mr) * 1%) at 50% 46%, #000 40%, rgba(0, 0, 0, 0) 100%);
+          mask-image: radial-gradient(ellipse calc(var(--mr) * 1%) calc(var(--mr) * 1%) at 50% 46%, #000 40%, rgba(0, 0, 0, 0) 100%); }
+.mt12 .mt-stage::before { opacity: var(--po, 1); }
+
+/* r20c (owner): harms header bigger and lower so it clears the header scrim — «السمنة مو بس شكل.. / لها أضرار كثيرة!» */
+.mh-head { inset-block-start: 104px; inline-size: 56%; }
+.mh-k { font-family: var(--f-display); font-size: 21px; font-weight: 900; line-height: 1.5; text-shadow: 0 2px 12px rgba(0, 0, 0, .5); }
+.mh-t { margin-block-start: 4px; font-size: 30px; line-height: 1.35; word-spacing: .12em; text-shadow: 0 2px 14px rgba(0, 0, 0, .5); }
+.mh-dots { inset-block-start: calc(104px + 100px); }
+@media (max-height: 760px) and (max-width: 899.98px) {
+  .mh-head { inset-block-start: 92px; }
+  .mh-k { font-size: 19px; }
+  .mh-t { font-size: 27px; }
+  .mh-dots { inset-block-start: calc(92px + 90px); }
+}
+@media (min-width: 900px) {
+  .mh-head { inset-block-start: 14vh; inline-size: min(40vw, 560px); }
+  .mh-k { font-size: 30px; }
+  .mh-t { font-size: 43px; }
+  .mh-dots { inset-block-start: calc(14vh + 122px); }
+  .mh-deck { inset-block-start: calc(14vh + 146px); }
+  .mh-src { inset-block-end: 74px; }
+}
+/* the sources line never hides behind the visitor box */
+@media (max-width: 899.98px) { .mh-deck { inset-block-end: 106px; } .mh-src { inset-block-end: 66px; } }
+
+/* r20d (owner): the offer line is RED and big, «بدلاً من ١٥٠» drops to its own line under it */
+.mcta-offer { font-weight: 900; font-size: clamp(27px, 7.4vw, 44px); line-height: 1.45; color: #FF4D3F; text-shadow: 0 0 26px rgba(255, 77, 63, .38), 0 2px 10px rgba(0, 0, 0, .45); }
+.mcta-offer > b { font-size: 1.22em; }
+.mcta-was { display: block; margin-block-start: .15em; font-size: .56em; font-weight: 800; color: rgba(244, 239, 230, .82); text-shadow: none; }
+.mcta-was s { text-decoration-color: #FF4D3F; text-decoration-thickness: .12em; }
+
+/* r20e (owner: «الفراغ كبير جدا بين السكاشن»): one short, even gap between every section — no empty screens */
+.cls { padding-block: 64px 48px; }
+.mcta { padding-block: 64px; }
+.jr { padding-block: 64px 72px; }
+.jr-head { margin-block-end: 40px; }
+.ab { padding-block: 64px 56px; }
+.why { padding-block: 64px 56px; }
+.why .sec-title { margin-block-end: 32px; }
+.gs { block-size: 150vh; block-size: 150svh; }
+.hw { block-size: 280vh; block-size: 280svh; }
+
+/* r20f: «باقي على الخصم ٧٩ حجز» — a bit tighter so the box never touches the screen edges */
+.vc20 { max-inline-size: calc(100vw - 24px); }
+.vc20-face { gap: 9px; padding: 6px 6px 6px 13px; }
+.vc20-n { gap: 5px; }
+.vc20-n small { font-size: 12.5px; }
+.vc20-n b { min-inline-size: 1.3em; font-size: 21px; }
+.vc20-go { padding: 8px 12px; font-size: 12.5px; }
+@media (max-width: 380px) { .vc20-face { gap: 6px; padding-inline-start: 10px; } .vc20-n { gap: 4px; } .vc20-n small { font-size: 11.5px; } .vc20-n b { font-size: 19px; } .vc20-go { padding: 7px 9px; font-size: 11.5px; } }
+
+/* r20g: «باقي على خصم الاستشارة» — on phones the label sits on two short lines so the box never gets clipped */
+.vc20-n small.vc20-l { display: inline-block; line-height: 1.25; text-align: center; }
+@media (min-width: 521px) { .vc20-l br { display: none; } }
+/* owner: «أول ١٠٠ استشارة بـ٢٠» in the golden box is RED */
+.hw-gold-t { color: #B4140C; text-shadow: 0 1px 0 rgba(255, 240, 200, .55); }
+
+/* r20h (owner: «اعمل فوكس ع السطر دا»): the parent-company line is a focused golden card, bigger and brighter */
+.ab-vision { position: relative; max-inline-size: 640px; margin: 44px auto 0; padding: 26px 24px 24px; border-radius: 22px;
+  font-family: var(--f-display); font-weight: 700; font-size: clamp(18px, 4.8vw, 24px); line-height: 1.75; color: #F4F8F6;
+  background: radial-gradient(120% 90% at 50% 0%, rgba(246, 215, 122, .16), rgba(246, 215, 122, .03) 60%), rgba(3, 20, 15, .55);
+  border: 1px solid rgba(246, 215, 122, .55); box-shadow: 0 0 0 4px rgba(246, 215, 122, .06), 0 22px 50px -20px rgba(0, 0, 0, .7), 0 0 44px rgba(246, 215, 122, .14); }
+.ab-vision::before { content: ''; position: absolute; inset-block-start: -1px; inset-inline: 22%; block-size: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #F6D77A, transparent); }
+.ab-vision span[dir="ltr"], .ab-vision [dir="ltr"] .mo-w, .ab-vision [dir="ltr"] { color: #F6D77A; font-weight: 900; letter-spacing: .02em; }
+
+/* r20i (owner): harms header lower + bigger */
+.mh-head { inset-block-start: 126px; inline-size: 60%; }
+.mh-k { font-size: 24px; }
+.mh-t { font-size: 34px; }
+.mh-dots { inset-block-start: calc(126px + 112px); }
+@media (max-height: 760px) and (max-width: 899.98px) {
+  .mh-head { inset-block-start: 106px; }
+  .mh-k { font-size: 21px; }
+  .mh-t { font-size: 30px; }
+  .mh-dots { inset-block-start: calc(106px + 100px); }
+}
+@media (min-width: 900px) {
+  .mh-head { inset-block-start: 16vh; inline-size: min(40vw, 560px); }
+  .mh-k { font-size: 34px; }
+  .mh-t { font-size: 50px; }
+  .mh-dots { inset-block-start: calc(16vh + 138px); }
+  .mh-deck { inset-block-start: calc(16vh + 162px); }
+}
+.ab-vision [dir="ltr"] { font-family: var(--f-sans, var(--f-body, inherit)); }
+
+/* r20j (owner 7 Dec): «قبل وبعد» sits right after the guarantee → same night background (#03140F), no seam; light text, dark glass chips */
+.ba { color: #F4EFE6; background: radial-gradient(ellipse 70% 46% at 50% 38%, rgba(127, 232, 207, .10), transparent 72%), radial-gradient(ellipse 60% 40% at 50% 100%, rgba(243, 207, 107, .07), transparent 70%), #03140F; }
+.ba-head .eyebrow { color: #F3CF6B; }
+.ba-head .sec-title { color: #F4EFE6; }
+.ba-head .sec-sub { color: rgba(244, 239, 230, .68); }
+.ba-dots i { background: rgba(244, 239, 230, .18); } .ba-dots i.on { background: #7FE8CF; }
+.ba-chip { color: #F4EFE6; background: rgba(255, 255, 255, .05); border-color: rgba(127, 232, 207, .20); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.ba-chip i { color: #7FE8CF; }
+.ba-chip-d { color: rgba(244, 239, 230, .5); }
+.ba-chip:hover { background: rgba(127, 232, 207, .10); border-color: rgba(127, 232, 207, .40); }
+.ba-chip.on { color: #03140F; background: linear-gradient(135deg, #9FF0DC, #5FCFB6); border-color: transparent; box-shadow: 0 18px 36px -18px rgba(127, 232, 207, .55); }
+.ba-chip.on i { color: #0B4A40; } .ba-chip.on .ba-chip-d { color: rgba(3, 20, 15, .62); }
+.ba-chip.on::after { background: linear-gradient(90deg, #03140F, #0E4A40); }
+.ba-chip:focus-visible { outline-color: #7FE8CF; }
+.ba-count { color: rgba(244, 239, 230, .45); } .ba-count b { color: #F3CF6B; }
+.ba-img { background: #0B2722; box-shadow: 0 34px 70px -28px rgba(0, 0, 0, .75), 0 0 0 1px rgba(127, 232, 207, .22); }
+.ba-dev { color: rgba(244, 239, 230, .62); }
+.ba-card figcaption strong { color: #F4EFE6; }
+.ba-tag-a { background: #7FE8CF; color: #03140F; }
+@media (min-width: 900px) {
+  .ba-stage::before { background: radial-gradient(closest-side, rgba(127, 232, 207, .16), rgba(127, 232, 207, 0)); }
+  .ba-img { box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .8), 0 0 0 1px rgba(127, 232, 207, .25); }
+}
+
+/* r20k: 8 before/after tabs (cellulite + white/red stretch marks) → compact list on desktop so it always fits */
+@media (min-width: 900px) {
+  .ba-chips { gap: 6px; margin-block-start: clamp(12px, 2.4vh, 24px); }
+  .ba-chip { padding-block: 8px 10px; border-radius: 14px; }
+  .ba-chip-n { white-space: nowrap; font-size: clamp(16px, 1.3vw, 21px); }
+  .ba-count { margin-block-start: clamp(8px, 1.6vh, 16px); }
+}
+@media (min-width: 900px) and (max-height: 820px) {
+  .ba-inner { padding-block-start: clamp(76px, 10vh, 96px); }
+  .ba-head .sec-title { font-size: clamp(36px, 3.8vw, 56px); line-height: 1.3; }
+  .ba-head .sec-sub { margin-block-start: 0; }
+  .ba-chip { padding-block: 5px 7px; }
+  .ba-chip-n { font-size: 16px; line-height: 1.35; }
+  .ba-chips { gap: 5px; margin-block-start: 10px; }
+  .ba-count { display: none; }
+}
+
+/* r20l (owner 8 Dec): «باقي على خصم الاستشارة ٧٩ حجز» = ONE line and RED; on phones the button is just «احجزي الآن» so it fits */
+.vc20-l br { display: none; }
+.vc20-n small, .vc20-n b { white-space: nowrap; color: #FF5A52; }
+.vc20-n small { font-weight: 800; }
+.vc20-n b { text-shadow: 0 0 14px rgba(255, 70, 60, .45); }
+@media (max-width: 520px) {
+  .vc20-x { display: none; }
+  .vc20-face { gap: 10px; padding: 6px 6px 6px 14px; }
+  .vc20-n small { font-size: 13px; }
+  .vc20-n b { font-size: 21px; }
+  .vc20-go { padding: 8px 14px; font-size: 13px; white-space: nowrap; }
+}
+@media (max-width: 340px) { .vc20-n small { font-size: 11.5px; } .vc20-n b { font-size: 18px; } .vc20-face { gap: 6px; padding-inline-start: 10px; } }
+
+/* r20m (owner 8 Dec): the counter button moves exactly like the top «احجزي استشارتك الآن» pill — mint/orange blink + white sheen */
+.vc20-go { position: relative; overflow: hidden; background: #7FE8CF; color: #04201C; animation: bk-pill-om 3.4s ease-in-out infinite; }
+.vc20-go::after { content: ''; position: absolute; inset: -20% auto -20% 0; inline-size: 32%; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .55), transparent); animation: bk-sheen 3.2s 1s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .vc20-go { animation: none; } .vc20-go::after { display: none; } }
+
+/* r20n (owner 8 Dec): phones — close the empty band between the offer buttons and the golden shield */
+@media (max-width: 720px) {
+  .mcta { padding-block-end: 28px; }
+  .gs-stage { place-content: start center; padding-block-start: 64px; }
+}
+
+/* r20o (owner 8 Dec): phones — the girl sits 10px lower (head clear of the top «احجز» pill) and every text block rises right under her */
+@media (max-width: 819px) {
+  .bodyfx .bfx-canvas, .bodyfx .bfx-tags { top: 12px; }
+  .bodyfx .bfx-copy { top: 58%; block-size: 42%; }
+  .bodyfx .bfx-step { top: 0; translate: none; }
+  .bodyfx .bfx-hook { top: 59%; bottom: auto; }
+}
+
+/* r20p (owner 8 Dec): booking hours 10 ص – 10 م as a smooth two-row scrolling strip of glass chips (no native drop-down) */
+.bk-times { display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, auto); grid-auto-columns: 92px; gap: 8px;
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-behavior: smooth; padding-block: 2px 8px;
+  -webkit-mask-image: linear-gradient(to left, transparent, #000 18px, #000 calc(100% - 18px), transparent); mask-image: linear-gradient(to left, transparent, #000 18px, #000 calc(100% - 18px), transparent);
+  scrollbar-width: none; }
+.bk-times::-webkit-scrollbar { display: none; }
+.bk-tm { scroll-snap-align: center; padding: 10px 4px; border-radius: 14px; border: 1px solid rgba(255,255,255,.24); background: rgba(255,255,255,.06);
+  color: #fff; font: 700 15px/1.2 var(--f-sans); direction: rtl; cursor: pointer; transition: background .2s, border-color .2s, transform .2s; backdrop-filter: blur(6px); }
+.bk-tm:hover { border-color: rgba(127,232,207,.6); }
+.bk-tm[aria-checked="true"] { background: linear-gradient(135deg, #F7774F, #DE5517); border-color: rgba(255,255,255,.45); transform: translateY(-2px); }
+
+/* r20q (owner 8 Dec): the four offer lines are clear-glass cards that land one by one, then the golden «أول ١٠٠ استشارة» box */
+.hw-list { gap: clamp(10px, 1.6vh, 14px); }
+.hw-list li { padding: 12px 16px 12px 18px; border-radius: 18px; transform-origin: 50% 100%;
+  background: linear-gradient(160deg, rgba(255, 255, 255, .10), rgba(255, 255, 255, .025) 55%, rgba(127, 232, 207, .05));
+  border: 1px solid rgba(255, 255, 255, .16); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 -1px 0 rgba(0, 0, 0, .25), 0 14px 30px -18px rgba(0, 0, 0, .7);
+  -webkit-backdrop-filter: blur(1.5px) saturate(1.15); backdrop-filter: blur(1.5px) saturate(1.15); }
+@media (max-width: 520px) { .hw-list li { padding: 10px 12px 10px 14px; border-radius: 16px; gap: 10px; } }
+
+/* r20r (owner 8 Dec): phones — tighter gap between the clinic-session videos and «رحلتك معنا» */
+@media (max-width: 819px) {
+  .bfx-stories { align-content: end; padding-block-end: 92px; }
+  .jr { padding-block-start: 4px; }
+  .jr > *:first-child, .jr-head { margin-block-start: 0; padding-block-start: 0; }
+}
+
+/* r20s (owner 8 Dec): phones — the shield stage ends right under its card, so «قبل وبعد» follows without an empty band */
+@media (max-width: 720px) {
+  .gs-stage { block-size: auto; min-block-size: 0; padding-block-end: 28px; }
+  .gs { block-size: calc(100svh + 140px); }
+}
+
+/* r20t (owner 8 Dec): «كيف» points = four SQUARE cards (2×2) in the golden-guarantee style, landing one by one, then the gold box */
+.hw-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; inline-size: min(100%, 520px); }
+.hw-list li { aspect-ratio: 1; flex-direction: column; justify-content: center; align-items: center; gap: 10px; padding: 14px 10px; text-align: center; border-radius: 22px;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(246, 215, 122, .10), transparent 70%), linear-gradient(160deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .02));
+  border: 1px solid rgba(246, 215, 122, .38); box-shadow: inset 0 1px 0 rgba(255, 241, 190, .18), 0 18px 34px -20px rgba(0, 0, 0, .8), 0 0 26px -12px rgba(246, 215, 122, .35); position: relative; }
+.hw-list li::before, .hw-list li::after { content: ''; position: absolute; inline-size: 18px; block-size: 18px; border: 2px solid rgba(246, 215, 122, .7); pointer-events: none; }
+.hw-list li::before { inset-block-start: 9px; inset-inline-start: 9px; border-inline-end: 0; border-block-end: 0; border-start-start-radius: 10px; }
+.hw-list li::after { inset-block-end: 9px; inset-inline-end: 9px; border-inline-start: 0; border-block-start: 0; border-end-end-radius: 10px; }
+.hw-list i { inline-size: 34px; block-size: 34px; }
+.hw-list .hw-t { display: grid; justify-items: center; gap: 2px; white-space: nowrap; font-size: clamp(15px, 4.3vw, 22px); line-height: 1.5; }
+.hw-list .hw-l { display: block; }
+@media (max-width: 380px) { .hw-list { gap: 10px; } .hw-list .hw-t { font-size: 14px; } .hw-list i { inline-size: 30px; block-size: 30px; } }
+@media (max-height: 720px) and (max-width: 720px) { .hw-list li { aspect-ratio: 1 / .82; } }
+.hw-list .hw-l + .hw-l { font-size: .84em; font-weight: 800; color: #F6D77A; }
+/* r20u (owner 8 Dec): phones — «تدري إن ريبودي توصلك لجسم أحلامك؟» sits higher */
+@media (max-width: 899.98px) { .mt12 .mt-line { inset-block-end: max(150px, 19vh); } }
+
+/* r20v (owner 8 Dec): no light seam where «قبل وبعد» meets «كيف» (bottom glow removed), and on phones «كيف» starts near the top — no dark gap */
+.ba { background: radial-gradient(ellipse 70% 46% at 50% 38%, rgba(127, 232, 207, .10), transparent 72%), #03140F; }
+@media (max-width: 720px) { .hw-stage { justify-content: flex-start; padding-block-start: 72px; } }
+
+/* r20w (owner 8 Dec): «رحلتك معنا» melts into the devices scene — soft fade instead of a hard edge */
+.jr::after { content: ''; position: absolute; inset-inline: 0; inset-block-start: 100%; block-size: clamp(120px, 22vh, 220px); pointer-events: none;
+  background: linear-gradient(to bottom, #03140F 0%, rgba(3, 20, 15, .85) 30%, rgba(3, 20, 15, .4) 65%, rgba(3, 20, 15, 0) 100%); }
+
+/* r20x (owner 8 Dec): phones — device specs text sits higher and never under the counter box */
+@media (max-width: 820px) { .ui-specs { inset-block-end: 92px; max-block-size: calc(100svh - 92px - 38svh); } }
+/* r20y (owner 8 Dec): «جلسات حقيقية.. بنفس الأجهزة» stays in the middle of the screen (r20r only meant the body section) */
+@media (max-width: 819px) { .story-sessions.bfx-stories { align-content: center; padding-block: 84px 92px; } }
+
+/* r20z (8 Dec): dive title orange glow centred · products → results soft fade · about → CTA tighter */
+.dive-ui { inset-block-start: 50%; translate: 0 -50%; transform-origin: 50% 50%; }
+.dive-ui .sec-title { color: #FFB27A; background: linear-gradient(180deg, #FFD3A8 0%, #FF9B57 55%, #F7774F 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  text-shadow: none; filter: drop-shadow(0 0 10px rgba(255, 150, 80, .75)) drop-shadow(0 0 28px rgba(247, 119, 79, .5)); animation: dv20-glow 2.6s ease-in-out infinite alternate; }
+@keyframes dv20-glow { from { filter: drop-shadow(0 0 4px rgba(255, 190, 120, .95)) drop-shadow(0 0 14px rgba(255, 140, 70, .85)) drop-shadow(0 0 34px rgba(247, 119, 79, .6)); } to { filter: drop-shadow(0 0 6px rgba(255, 205, 140, 1)) drop-shadow(0 0 22px rgba(255, 150, 80, 1)) drop-shadow(0 0 52px rgba(247, 119, 79, .8)); } }
+@media (max-width: 820px) { .dive-ui .sec-title { font-size: clamp(28px, 8.2vw, 36px); } }
+@media (prefers-reduced-motion: reduce) { .dive-ui .sec-title { animation: none; } }
+.dive-ui .eyebrow { color: #FFE3C6; text-shadow: 0 0 12px rgba(255, 150, 80, .55); }
+.results::before { content: ''; position: absolute; inset: 0 0 auto; block-size: clamp(130px, 22vh, 220px); z-index: 6; pointer-events: none;
+  background: linear-gradient(#CBE3D6 0%, rgba(150, 180, 168, .75) 22%, rgba(40, 70, 64, .4) 55%, rgba(1, 19, 19, 0) 100%); }
+@media (max-width: 760px) {
+  .ab { padding-block-end: 20px; }
+  .cta { padding-block-start: 44px; }
+}
+
+/* r20z: products slide up over the dive's (mint) tail → the tub waits less before «روتينك اليومي» */
+#products:not(.is-static) { margin-block-start: -40vh; margin-block-start: -40svh; z-index: 2; }
+/* r20z: soft top edge while the products rise over the dive's mint wash (no hard line) */
+.pin-spacer:has(> #products) { position: relative; }
+.pin-spacer:has(> #products)::before { content: ''; position: absolute; inset-inline: 0; inset-block-start: -22vh; block-size: 22vh; z-index: 3; pointer-events: none;
+  background: linear-gradient(rgba(211, 238, 226, 0), rgba(211, 238, 226, .55) 55%, #D3EEE2); }
+
+/* r21a (8 Dec): «بدون ألم..» section after the guarantee */
+.np { position: relative; padding-block: 40px 52px; padding-inline: max(20px, env(safe-area-inset-left, 0px)) max(20px, env(safe-area-inset-right, 0px)); color: #F4EFE6; text-align: center;
+  background: radial-gradient(ellipse 80% 55% at 50% 40%, rgba(127, 232, 207, .08), transparent 70%), #03140F; }
+.np-inner { max-inline-size: 520px; margin-inline: auto; display: grid; justify-items: center; gap: 22px; }
+.np-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; inline-size: 100%; }
+.np-list li { display: flex; align-items: center; gap: 16px; padding: 12px 18px; border-radius: 18px; text-align: start;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .02)); border: 1px solid rgba(246, 215, 122, .28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 18px 34px -22px rgba(0, 0, 0, .8); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.np-list b { font-size: clamp(25px, 6.8vw, 36px); font-weight: 800; line-height: 1.35; white-space: nowrap; color: #F4EFE6; }
+.np-ic { flex: none; inline-size: 48px; block-size: 48px; border-radius: 14px; display: grid; place-items: center; background: rgba(246, 215, 122, .10); border: 1px solid rgba(246, 215, 122, .35); }
+.np-ic svg { inline-size: 26px; block-size: 26px; fill: none; stroke: #F3CF6B; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.np-ic .np-x { stroke: #FF5A52; stroke-width: 2.4; stroke-dasharray: 23; stroke-dashoffset: 23; transition: stroke-dashoffset .5s ease .25s; }
+.np-rule { display: block; inline-size: 120px; block-size: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, #F3CF6B, transparent); }
+.np-title { margin: 0; font-size: clamp(30px, 7.6vw, 50px); line-height: 1.5; font-weight: 800; text-wrap: balance;
+  background: linear-gradient(180deg, #FFF4C4 0%, #F3CF6B 55%, #C99634 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 22px rgba(246, 215, 122, .28)); }
+.np .np-list li, .np .np-rule, .np .np-title { opacity: 0; translate: 0 22px; transition: opacity .6s ease, translate .7s cubic-bezier(.2, .8, .2, 1); }
+.np.on .np-list li, .np.on .np-rule, .np.on .np-title { opacity: 1; translate: none; }
+.np.on .np-list li:nth-child(2) { transition-delay: .12s; } .np.on .np-list li:nth-child(3) { transition-delay: .24s; } .np.on .np-list li:nth-child(4) { transition-delay: .36s; }
+.np.on .np-rule { transition-delay: .5s; } .np.on .np-title { transition-delay: .6s; }
+.np.on .np-list li .np-x { stroke-dashoffset: 0; } .np.on .np-list li:nth-child(2) .np-x { transition-delay: .37s; } .np.on .np-list li:nth-child(3) .np-x { transition-delay: .49s; } .np.on .np-list li:nth-child(4) .np-x { transition-delay: .61s; }
+@media (prefers-reduced-motion: reduce) { .np .np-list li, .np .np-rule, .np .np-title { opacity: 1; translate: none; transition: none; } .np-ic .np-x { stroke-dashoffset: 0; } }
+@media (min-width: 900px) { .np { padding-block: 72px 80px; } .np-inner { max-inline-size: 920px; } .np-list { grid-template-columns: 1fr 1fr; } }
+
+/* r21b: the four «بدون» = square gold-glass cards, 2×2 (4 in a row on desktop) */
+.np { padding-block: 36px 16px; }
+.np-list { grid-template-columns: 1fr 1fr; gap: 12px; }
+.np-list li { position: relative; aspect-ratio: 1; flex-direction: column; justify-content: center; gap: 12px; padding: 14px; text-align: center; border-radius: 22px; border-color: rgba(246, 215, 122, .42);
+  background: radial-gradient(120% 90% at 50% 0%, rgba(246, 215, 122, .12), transparent 60%), linear-gradient(160deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, .02)); }
+.np-list li::before, .np-list li::after { content: ''; position: absolute; inline-size: 16px; block-size: 16px; border: 2px solid rgba(246, 215, 122, .7); pointer-events: none; }
+.np-list li::before { inset-block-start: 9px; inset-inline-start: 9px; border-inline-end: 0; border-block-end: 0; border-start-start-radius: 9px; }
+.np-list li::after { inset-block-end: 9px; inset-inline-end: 9px; border-inline-start: 0; border-block-start: 0; border-end-end-radius: 9px; }
+.np-ic { inline-size: 56px; block-size: 56px; border-radius: 50%; }
+.np-ic svg { inline-size: 30px; block-size: 30px; }
+.np-t { display: grid; justify-items: center; gap: 2px; }
+.np-t small { font-size: clamp(14px, 3.8vw, 18px); font-weight: 700; color: #F3CF6B; letter-spacing: .02em; line-height: 1.3; }
+.np-list b { font-size: clamp(22px, 6.2vw, 32px); line-height: 1.3; }
+@media (min-width: 900px) { .np-list { grid-template-columns: repeat(4, 1fr); } .np-inner { max-inline-size: 1000px; } }
+
+/* r21c: «وأيضاً» card 1 — narrow third line */
+.hw-list .hw-l.hw-n { margin-block-start: 2px; font-size: clamp(11.5px, 3vw, 14px); font-weight: 500; letter-spacing: -.01em; line-height: 1.35; color: rgba(244, 239, 230, .78); font-stretch: condensed; }
+
+/* r21d: gold box sits in the middle of the four cards (cards shrink into the corners via intro.js) */
+.hw-gold { position: absolute; inset-inline: 0; margin-inline: auto; inline-size: min(calc(100% - 40px), 430px); inset-block-start: var(--gy, 50%); translate: 0 -50%; z-index: 3; }
+
+/* r21e: phones: the «جلسة مع أمهر الأخصائيين» head sits a bit higher above the clips */
+@media (max-width: 819px) { .bfx-stories:not(.story-sessions) .bfx-st-head { translate: 0 -26px; } }
+
+/* r21f: «−12°C» solid orange (was a ghost outline) */
+.ghost-num { color: #FF8A4C; -webkit-text-stroke: 0; background: linear-gradient(180deg, #FFC79A 0%, #FF8A4C 45%, #F2643A 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 14px rgba(255, 138, 76, .55)) drop-shadow(0 4px 18px rgba(0, 0, 0, .45)); opacity: 1; }
+/* r21f: journey → devices story: a real fade over the hard top edge of the story (the journey clips its own ::after) */
+.st-topfade { position: absolute; inset-inline: 0; inset-block-start: 0; block-size: clamp(150px, 26vh, 260px); z-index: 4; pointer-events: none;
+  background: linear-gradient(#03140F 0%, rgba(3, 20, 15, .88) 28%, rgba(3, 20, 15, .5) 60%, rgba(3, 20, 15, 0) 100%); }
+/* r21g (owner 8 Dec, again): phones — CRISTAL/Venus specs list well above the counter box */
+@media (max-width: 820px) { .ui-specs { inset-block-end: 156px; max-block-size: calc(100svh - 156px - 34svh); } }
+/* r21h: hours strip swipes on iPhone */
+.bk-times { touch-action: pan-x pan-y; -webkit-overflow-scrolling: touch; } .bk-sheet { -webkit-overflow-scrolling: touch; }

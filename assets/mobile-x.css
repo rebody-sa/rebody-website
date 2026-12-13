@@ -1,0 +1,954 @@
+/* mobile-x.css — phone layout pass (≤760px), owner 12 Dec.
+   Every rule sits inside @media (max-width:760px) with a strong selector so it wins over v8/plan-x/haji.
+   No new font-family (menu items inherit Thmanyah Sans), clamp() always with spaces around + and -. */
+
+/* all widths (owner 12-13 Dec): no tracked taglines, founder quote in Thmanyah Sans, no «ريبودي X» family card */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .sv-tag{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .abt-q{font-family:inherit!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .abt-fam>a[href="#x"]{display:none!important}
+@media (min-width:761px){html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .abt-fam{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+/* banner and hero videos (all widths): the video sits over the still picture and only shows once it plays */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-phm>video.mx-bv,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hero .hs-img>video.mx-hv{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;opacity:0;transition:opacity .4s ease;z-index:1;pointer-events:none;-webkit-mask-image:inherit;mask-image:inherit;border-radius:inherit}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-phm.mx-bvon>video.mx-bv,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hero .hs-img.mx-hvon>video.mx-hv{opacity:1}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #plx-b2 video.hj-bnv{display:block!important;visibility:visible!important;object-fit:cover!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #resGrid>.mx-bare{display:none!important}
+/* desktop: the «صحتك مع ريبودي» mega menu fits the screen (it made the page 30–60px wider, sideways scroll) */
+@media (min-width:761px){
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hdr .menu>li:has(>.plx-rc-m.plx-mega){position:static!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hdr .plx-rc-m.plx-mega{width:min(1120px, calc(100vw - 48px))!important;max-width:calc(100vw - 48px)!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hdr .plx-mega .plx-rc-in{width:100%!important;max-width:100%!important;box-sizing:border-box;grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+/* no numbered badges on any width (owner rule: no eyebrows / number pills) */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .abt-steps>li>b:first-child,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .abt-fam>a>small:first-child,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .abt-pr2>li>i:first-child,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .pt-steps>li>i,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .ccard h3 :is(.gc-no,.gc-dash){display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .pm-checks>li::after{content:none!important;display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .pt-mx .pt-mk{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .ac-art .ac-art-k{display:none!important}
+/* desktop rhythm: smaller gap under the page banner */
+@media (min-width:761px){
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body section.phero+section.sec{padding-top:24px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body section.phero{padding-bottom:24px!important;margin-bottom:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer{margin-top:24px!important;padding-top:32px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main>section.sec:not(#primeSec):not(.phero):not(.hero){padding-top:28px!important;padding-bottom:28px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .sx-wrap{gap:28px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .pxp-grid{justify-content:center!important}
+html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx) body .sv-end-c>.sv-end-tx{background:rgba(11,36,31,.86)!important;border-radius:18px!important;padding:24px!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx) body .sv-end-c>.sv-end-tx :is(h2,b,strong){color:#fff!important}
+html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx) body .sv-end-c>.sv-end-tx :is(p,small,span){color:rgba(255,255,255,.88)!important}
+html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx) body .sv-end-c>.sv-end-tx .sv-end-k{color:#7FE0B8!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .xo-grid{display:flex!important;flex-wrap:wrap!important;justify-content:center!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .xo-grid>*{flex:0 0 calc((100% - 4 * var(--xg, 16px)) / 5)!important;max-width:calc((100% - 4 * var(--xg, 16px)) / 5)!important}
+
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .sv-end{padding-bottom:28px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer .fgrid2.plx-ftg{grid-template-columns:minmax(200px,1.25fr) repeat(6,minmax(0,.85fr)) minmax(210px,1.35fr)!important;column-gap:20px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer :is(#fPhone,#fMail,#fAddr){width:100%!important;box-sizing:border-box}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer :is(#fPhone,#fMail,#fAddr)>*{white-space:normal!important;width:100%!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer .fgrid2 li a{white-space:nowrap}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer .fgrid2.plx-ftg>div:not(.plx-ftc)[style*="display: none"]{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main>section.sec:last-of-type,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #plxHx{padding-bottom:32px!important}
+}
+/* footer newsletter card readable in light mode on every width */
+html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer .ft-news{background:#0E2F29!important;border-color:rgba(255,255,255,.1)!important}
+html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer .ft-news :is(h3,p){color:#F4F1EA!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hero img.mx-dev{object-fit:contain!important;background:radial-gradient(70% 70% at 50% 45%,#ffffff 0%,#E6F1EC 70%,#CFE3DA 100%)!important;padding:4% 0 18%;box-sizing:border-box}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hero .hs-th img.mx-dev{padding:6%!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .mx-play{position:absolute!important;inset-inline-end:12px;bottom:12px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(11,36,31,.78);color:#fff;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #cats .gc-img img.mx-devimg{object-fit:contain!important;background:radial-gradient(70% 80% at 50% 40%,#2a5a4f 0%,#123a32 70%,#0B241F 100%)!important;padding:10px 0!important;box-sizing:border-box}
+html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx) body #cats .gc-img img.mx-devimg{background:radial-gradient(70% 80% at 50% 40%,#fff 0%,#E6F1EC 75%)!important}
+/* ===== treatments category cards, every width (rule 36): full-width photo, equal full-width rows, full-width «عرض المزيد», no decorative icon ===== */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #cats>.ccard{overflow:hidden!important;padding:0 0 16px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #cats>.ccard>.gc-img{width:100%!important;max-width:none!important;margin:0 0 12px!important;height:180px!important;min-height:180px!important;max-height:180px!important;align-self:stretch!important;-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 100%)!important;mask-image:linear-gradient(180deg,#000 62%,transparent 100%)!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #cats>.ccard>.gc-img img{width:100%!important;height:100%!important;object-fit:cover}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #cats>.ccard>.bigglass{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #cats>.ccard{display:flex!important;flex-direction:column!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #cats>.ccard>ul{flex:1 1 auto!important;align-content:flex-start;justify-content:flex-start!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #cats>.ccard>.gc-top{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #cats>.ccard>:is(h3,.gc-cnt){text-align:start!important;margin-inline:16px!important;align-self:stretch!important;justify-content:flex-start!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #cats>.ccard>h3{margin-top:0!important;font-size:18px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #cats>.ccard>.gc-cnt{font-size:14px!important;margin-top:2px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #cats>.ccard>.rule{margin-inline:16px!important;align-self:flex-start!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #cats>.ccard>ul{display:flex!important;flex-direction:column!important;gap:0!important;margin:10px 16px 0!important;padding:0!important;width:auto!important;align-items:stretch!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #cats>.ccard>ul>li:not(.plx-hid){display:flex!important;width:100%!important;max-width:none!important;box-sizing:border-box;justify-content:flex-start!important;text-align:start!important;margin:0!important;min-height:42px;align-items:center!important;gap:10px!important;padding:0!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.08)!important;border-radius:0!important;background:none!important;box-shadow:none!important;font-size:15px!important}
+html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx) body #cats>.ccard>ul>li:not(.plx-hid){border-bottom-color:rgba(14,58,51,.1)!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #cats>.ccard>ul>li:last-child,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #cats>.ccard>ul>li:has(+ .plx-hid){border-bottom:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #cats>.ccard>.plx-more{display:flex!important;justify-content:center!important;align-items:center!important;width:auto!important;align-self:stretch!important;margin:10px 16px 0!important;min-height:44px!important;border-radius:999px!important;border:1px solid rgba(255,255,255,.22)!important;background:none!important;color:inherit!important;text-decoration:none!important;font-weight:600!important}
+html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx) body #cats>.ccard>.plx-more{border-color:rgba(14,58,51,.25)!important;color:#0E3A33!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #cats>.ccard>.gc-cta{align-self:stretch!important;margin:12px 16px 0!important;justify-content:center!important;width:auto!important;min-height:48px!important}
+
+h1.mx-h1{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;margin:-1px!important;padding:0!important;border:0!important}
+/* devices tour, every width: no big numbers, no «Speciality · 1 / 6» eyebrow, no numbered chips (rule 43) */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .dxs-ch .dxs-ch-n,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .dxs-ch small{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .dxs-nav a>span:first-child{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hj-dt-ph.mx-dxc{background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hj-dt-ph.mx-dxp{background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important;background-color:#fff!important}
+html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx) body .dxs-cta :is(h2,h3){color:#fff!important}
+html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx) body .dxs-cta p{color:rgba(255,255,255,.88)!important}
+/* light theme: the footer keeps its dark green with a clean top edge (no gradient band) */
+html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer{background-color:#0E3A33!important;background-image:linear-gradient(#0E3A33,#0E3A33)!important;border-top:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer .plx-ftx li>i.mx-ic{display:inline-grid!important;place-items:center;width:28px;height:28px;border-radius:50%;font-style:normal;background:rgba(255,255,255,.08);color:#7FE0B8;flex:none}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .dxs-det .dxs-meta{display:none!important}
+/* product page (rule 1 + 8): no pills above the title; the name fits on one line at the site H1 scale */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .pdp-info>.pdp-brand{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .pdp-info>h1{white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;-webkit-line-clamp:unset!important;display:block!important;line-height:1.3!important;margin:0 0 4px!important}
+/* phone-only pieces stay hidden on wider screens */
+.mx-toast,#mnav .mx-nav,#mnav .mx-logo{display:none}
+
+@media (max-width:760px){
+
+/* ===== 0. tokens ===== */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx){--mx-pad:16px;--mx-gap:40px;--mx-bar:calc(76px + env(safe-area-inset-bottom))}
+
+/* ===== 1. no sideways movement ===== */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx),html:not(#hj):not(#hj2):not(#hj3):not(#mx) body{overflow-x:hidden!important;max-width:100%!important}
+@supports (overflow:clip){html:not(#hj):not(#hj2):not(#hj3):not(#mx),html:not(#hj):not(#hj2):not(#hj3):not(#mx) body{overflow-x:clip!important}}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body img,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body video,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body canvas,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body iframe{max-width:100%}
+
+/* ===== 2. page locked while an overlay is open ===== */
+html.mx-lock:not(#hj):not(#hj2):not(#hj3):not(#mx),html.mx-lock:not(#hj):not(#hj2):not(#hj3):not(#mx) body,html.mn-lock:not(#hj):not(#hj2):not(#hj3):not(#mx),html.mn-lock:not(#hj):not(#hj2):not(#hj3):not(#mx) body{overflow:hidden!important;overscroll-behavior:none!important;touch-action:pan-y}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #mnav,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #modal,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .modal,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .drawer{overflow-x:hidden!important;overscroll-behavior:contain!important;max-width:100vw!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #modal .mbox,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #modal #bkStep,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .drawer,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #drawerBody{overflow-x:hidden!important;overscroll-behavior:contain!important;touch-action:pan-y!important;max-width:100vw!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #modal #bkStep *,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #drawerBody *{max-width:100%;min-width:0}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #modal #bkStep :is(.opts,.chips,.slots,.bk-slots,.bk-days,.days,.times,.scroll){touch-action:pan-x pan-y}
+
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #modal:not([hidden]) .mbox{height:100dvh!important;max-height:100dvh!important;min-height:100dvh!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #modal .bk-nav{padding-bottom:env(safe-area-inset-bottom)}
+
+/* ===== 3. side menu (#mnav): solid logo header, accordion groups like the tab row ===== */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #mnav{padding:0!important;display:none}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #mnav.open{display:flex!important;flex-direction:column!important;animation:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #mnav .mn-grid{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #mnav .mn-top{position:relative!important;flex:none;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px;min-height:64px;margin:0!important;padding:8px var(--mx-pad) 8px!important;padding-top:calc(8px + env(safe-area-inset-top))!important;background:#0B231F!important;border-bottom:1px solid rgba(255,255,255,.1)!important;z-index:2}
+html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx) body #mnav .mn-top{background:#F3F8F5!important;border-bottom-color:rgba(14,58,51,.12)!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #mnav .mn-logo{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #mnav .mx-logo{display:flex;align-items:center;width:118px;height:44px;color:#F4F1EA;border:0!important;padding:0!important}
+html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx) body #mnav .mx-logo{color:#16574C}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #mnav .mx-logo svg{width:100%;height:auto;display:block}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #mnav .mn-actions{display:flex;align-items:center;gap:8px}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #mnav .mn-actions .mn-book{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #mnav .mn-close{display:grid!important;place-items:center;width:46px!important;height:46px!important;border-radius:50%!important;font-size:20px!important;line-height:1!important;background:rgba(255,255,255,.1)!important;color:#fff!important;border:1px solid rgba(255,255,255,.18)!important}
+html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx) body #mnav .mn-close{background:#fff!important;color:#0E3A33!important;border-color:rgba(14,58,51,.18)!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #mnav .mx-nav{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;padding:8px var(--mx-pad) calc(20px + env(safe-area-inset-bottom))}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #mnav .mx-groups{display:flex;flex-direction:column}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #mnav .mx-g{border-bottom:1px solid rgba(255,255,255,.1)}
+html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx) body #mnav .mx-g{border-bottom-color:rgba(14,58,51,.12)}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #mnav .mx-gh{all:unset;box-sizing:border-box;display:flex!important;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:56px;padding:6px 4px!important;font-family:inherit!important;font-size:18px!important;font-weight:700!important;line-height:1.4!important;color:#F4F1EA!important;cursor:pointer;text-align:start;border:0!important;background:none!important}
+html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx) body #mnav .mx-gh{color:#0E3A33!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #mnav .mx-gh:focus-visible{outline:2px solid #C8403F;outline-offset:2px;border-radius:8px}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #mnav .mx-gh svg{flex:none;opacity:.7;transition:transform .25s ease}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #mnav .mx-g.open .mx-gh svg{transform:rotate(180deg)}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #mnav .mx-g.cur>.mx-gh{color:#C8403F!important}
+html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx) body #mnav .mx-g.cur>.mx-gh{color:#B5401C!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #mnav .mx-gl{display:flex;flex-direction:column;padding:0 0 10px}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #mnav .mx-gl[hidden]{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #mnav .mx-gl a{display:flex!important;align-items:center;min-height:48px;padding:4px 14px!important;margin:0!important;border:0!important;border-radius:12px;font-family:inherit!important;font-size:16px!important;font-weight:500!important;line-height:1.4!important;color:rgba(244,241,234,.86)!important;background:none!important;animation:none!important;opacity:1!important}
+html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx) body #mnav .mx-gl a{color:#24433D!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #mnav .mx-gl a.cur{background:rgba(247,119,79,.14)!important;color:#C8403F!important}
+html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx) body #mnav .mx-gl a.cur{color:#B5401C!important;background:rgba(247,119,79,.12)!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #mnav .mx-foot{margin-top:0;padding-top:24px;display:flex;flex-direction:column;gap:12px}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #mnav .mx-book{width:100%!important;min-height:52px!important;justify-content:center!important;font-size:16px!important;font-family:inherit!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #mnav .mx-set{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #mnav .mx-set button{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;font-family:inherit!important;font-size:15px;font-weight:500;color:#F4F1EA;border:1px solid rgba(255,255,255,.2);cursor:pointer;text-align:center}
+html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx) body #mnav .mx-set button{color:#0E3A33;border-color:rgba(14,58,51,.22);background:#fff}
+
+/* ===== 4. fixed bottom bar: nothing ends under it ===== */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body{padding-bottom:var(--mx-bar)!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer{padding-bottom:24px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx)[data-page="cart"] body .mbar,html:not(#hj):not(#hj2):not(#hj3):not(#mx)[data-page="account"] body .mbar{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx)[data-page="cart"] body,html:not(#hj):not(#hj2):not(#hj3):not(#mx)[data-page="account"] body{padding-bottom:env(safe-area-inset-bottom)!important}
+
+/* ===== 5. «Add» toast above the bar ===== */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .mx-toast{display:flex;position:fixed;inset-inline:12px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:120;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:10px 10px 10px 16px;border-radius:16px;background:#0E3A33;color:#fff;box-shadow:0 14px 34px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.14);transform:translateY(16px);opacity:0;pointer-events:none;transition:transform .3s ease,opacity .25s ease}
+html[dir="rtl"]:not(#hj):not(#hj2):not(#hj3):not(#mx) body .mx-toast{padding:10px 16px 10px 10px}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .mx-toast.show{transform:none;opacity:1;pointer-events:auto}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .mx-toast{left:12px!important;right:12px!important;width:auto!important;max-width:calc(100vw - 24px)!important;box-sizing:border-box!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .mx-toast .mx-tt{display:flex;flex-direction:column;min-width:0;flex:1 1 auto;line-height:1.4;overflow:hidden}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .mx-toast .mx-tt b{font-size:15px;font-weight:700}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .mx-toast .mx-tt span{font-size:13px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .mx-toast a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:#C8403F;color:#fff!important;font-size:14px;font-weight:700;text-decoration:none}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx)[data-page="cart"] body .mx-toast{bottom:calc(16px + env(safe-area-inset-bottom))}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body:has(#mxToast.show) #toast{opacity:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .mx-bump{animation:mxBump .5s ease}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #toast{left:12px!important;right:12px!important;width:auto!important;max-width:none!important;bottom:calc(92px + env(safe-area-inset-bottom))!important;transform:translateY(16px)!important;border-radius:16px!important;padding:14px 16px!important;min-height:56px;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;background:#0E3A33!important;color:#fff!important;border:1px solid rgba(255,255,255,.14);box-shadow:0 14px 34px rgba(0,0,0,.35);font-size:15px!important;line-height:1.5!important;z-index:400!important;box-sizing:border-box}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #toast.show{transform:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #toast{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .mx-toast.mx-msg .mx-tt b{font-weight:500;line-height:1.5}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .mx-toast.mx-msg{justify-content:center;text-align:center}
+@keyframes mxBump{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+
+/* ===== 6. header: 44px touch, theme moves into the menu ===== */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hdr #themeBtn{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hdr :is(#hSearch,#hCart,#burger,.dd>summary,.dd-b){min-width:44px!important;min-height:44px!important;width:44px!important;height:44px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hdr .wrap{padding-inline:var(--mx-pad)!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #plxMT .plx-mt-row{padding-inline:var(--mx-pad)!important;scroll-padding-inline:var(--mx-pad);gap:6px!important;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%)}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #plxMT .plx-mt-row>*{min-height:44px!important;display:inline-flex!important;align-items:center!important;flex:none!important;font-size:15px!important}
+
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hdr .logo{min-height:44px!important;display:flex!important;align-items:center!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #ddLang .seg button{min-height:44px!important}
+
+/* tab row under the header is gone on phones (owner 13 Dec): the side menu is the navigation */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #plxMT,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #plxMT .plx-mt-panel{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body :is(main,section,[id]){scroll-margin-top:84px}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hdr #burger{width:48px!important;height:48px!important;min-width:48px!important}
+
+/* ===== 7. one type scale ===== */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body :is(main,section,.page) :is(h1,.h1):not(.mx-keep){font-size:clamp(26px, 1rem + 3.4vw, 32px)!important;line-height:1.35!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body :is(main,section,.page) :is(h2,.h2):not(.mx-keep){font-size:clamp(24px, 1rem + 2.4vw, 28px)!important;line-height:1.4!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hero.hx .hx-copy .hx-sub{font-size:clamp(20px, 0.9rem + 2vw, 24px)!important;line-height:1.5!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body :is(.phero-tx,.plx-bn-tx,.sec-head,.hx-copy,.sh-bt,.xo-bt,.sx-st,.sx-ht,.sv-end-tx,.abt-tx2,.jx-st,.pt-hero,.pt-col,.pt-ft,.hx2-ph,.sx-blk,.pm-ht,.hx2-ht,.plx-ht,.xo-top,.dxs-hero-txt,.abt-head,.jx-head,.pt-logos,.ac-art-in,.pxp-bookb>div,.gwrap>div,.dxs-cta>div,.sv-grid>div:first-child) p{font-size:15px!important;line-height:1.75!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .mx-13{font-size:13px!important;line-height:1.5}
+
+/* ===== 8. banners: everything centred the same way ===== */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body :is(.phero-tx,.plx-bn-tx,.sec-head,.hx-copy,.sh-bt,.xo-bt,.sx-st,.sx-ht,.sv-end-tx,.abt-tx2,.jx-st,.pt-hero,.pt-col,.pt-ft,.hx2-ph,.sx-blk,.pm-ht,.hx2-ht,.plx-ht,.xo-top,.dxs-hero-txt,.abt-head,.jx-head,.pt-logos,.ac-art-in,.pxp-bookb>div,.gwrap>div,.dxs-cta>div,.sv-grid>div:first-child,.abt-cta){text-align:center!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body :is(.phero-tx,.plx-bn-tx,.sec-head,.hx-copy,.sh-bt,.xo-bt,.sx-st,.sx-ht,.sv-end-tx,.abt-tx2,.jx-st,.pt-hero,.pt-col,.pt-ft,.hx2-ph,.sx-blk,.pm-ht,.hx2-ht,.plx-ht,.xo-top,.dxs-hero-txt,.abt-head,.jx-head,.pt-logos,.ac-art-in,.pxp-bookb>div,.gwrap>div,.dxs-cta>div,.sv-grid>div:first-child) :is(h1,h2,h3,p,.pt-sub){text-align:center!important;text-align-last:center!important;margin-inline:auto!important;justify-content:center!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body :is(.phero-tx,.plx-bn-tx,.sec-head,.hx-copy,.sh-bt,.xo-bt,.sx-st,.sx-ht,.sv-end-tx,.abt-tx2,.jx-st,.pt-hero,.pt-col,.pt-ft,.hx2-ph,.sx-blk,.pm-ht,.hx2-ht,.plx-ht,.xo-top,.dxs-hero-txt,.abt-head,.jx-head,.pt-logos,.ac-art-in,.pxp-bookb>div,.gwrap>div,.dxs-cta>div,.sv-grid>div:first-child) :is(.hx-facts,.chips,.tags,.plx-bn-pills,.sv-facts,.pt-chips,.sx-chips,ul:not(.xo-inc)){justify-content:center!important;margin-inline:auto!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .sec-head{flex-direction:column!important;justify-content:center!important;gap:12px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .sec-head>div{width:100%}
+/* the CTA rows: two equal pills side by side (one = full width) */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body :is(.hx-copy>.row,.phero-tx .row,.pm-ht .row,.pm-acts,.hx2-ht .row,.hx2-acts,.plx-ht .row,.plx-bn-act,.sv-end-act,.sx-acts,.pt-act,.abt-tx2 .row,.sv-hero .row,.xo-bt .row,.sh-bt .row){display:grid!important;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))!important;gap:10px!important;width:100%!important;max-width:420px;margin-inline:auto!important;justify-content:stretch!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body :is(.hx-copy>.row,.phero-tx .row,.pm-ht .row,.pm-acts,.hx2-ht .row,.hx2-acts,.plx-ht .row,.plx-bn-act,.sv-end-act,.sx-acts,.pt-act,.abt-tx2 .row,.sv-hero .row,.xo-bt .row,.sh-bt .row)>:is(.btn,a,button){width:100%!important;min-width:0!important;min-height:48px!important;justify-content:center!important;padding-inline:10px!important;margin:0!important;white-space:nowrap;font-size:15px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .sec-head>.btn{align-self:center!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body :is(.phero-tx,.plx-bn-tx,.sh-bt,.xo-bt,.sx-st,.sx-ht,.sv-end-tx,.abt-tx2,.jx-st,.pt-hero,.pt-ft,.hx2-ph,.pm-ht,.hx2-ht,.plx-ht,.xo-top,.dxs-hero-txt,.dxs-cta>div,.gwrap>div)>.btn{align-self:center!important;margin-inline:auto!important}
+
+/* ===== 9. section rhythm: one gap, 16px sides ===== */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .wrap{width:100%!important;max-width:100%!important;box-sizing:border-box!important;padding-inline:var(--mx-pad)!important;margin-inline:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body section.sec{padding-top:calc(var(--mx-gap) / 2)!important;padding-bottom:calc(var(--mx-gap) / 2)!important;margin-top:0!important;margin-bottom:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body section.phero{padding-bottom:10px!important;margin-bottom:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body section.sec .sec-head :is(h2,.h2){margin-top:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body section.phero+section.sec{padding-top:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .phero-orb{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .phero-tx p,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #pgSub{opacity:1!important;color:rgba(255,255,255,.9)!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer{margin-top:0!important;padding-top:28px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .sec-head{margin-bottom:18px!important}
+
+/* ===== 10. home hero: picture limited so the caption and thumbnails show above the bar ===== */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hero.hx{min-height:0!important;padding-bottom:8px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hero.hx .hx-grid{gap:0!important;padding-top:12px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hero.hx .hx-media{gap:12px!important;height:auto!important;min-height:0!important;padding:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hero.hx .arch{height:min(48svh, 380px)!important;min-height:300px!important;max-height:380px!important;aspect-ratio:auto!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hero.hx .hs-rail{height:auto!important;min-height:0!important;padding-block:2px!important;margin:0!important;justify-content:center!important;align-items:center!important;gap:8px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hero.hx .hs-th{width:52px!important;height:52px!important;min-width:44px;flex:none}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hero.hx .hs-th .hs-mini{width:48px!important;height:48px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hero.hx .hx-copy{padding-top:24px!important;height:auto!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hero.hx .hx-copy .hx-t{justify-content:center!important;flex-wrap:wrap}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hero.hx .hx-copy>*{margin-bottom:14px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hero.hx .hx-copy .hx-facts{gap:8px!important;flex-wrap:wrap!important}
+
+/* ===== 11. one card anatomy (shop, offers, packages, services) ===== */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-uc{display:flex!important;flex-direction:column!important;height:auto!important;min-height:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-uc>.sh-fig,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-uc>.xo-ph{flex:none!important;height:150px!important;min-height:150px!important;max-height:150px!important;aspect-ratio:auto!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-uc>.sh-fig img{width:100%!important;height:100%!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-uc .sh-tx{flex:1 1 auto!important;display:flex!important;flex-direction:column!important;gap:4px!important;min-height:0!important;height:auto!important;padding-bottom:4px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-uc .sh-n{display:block!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;-webkit-line-clamp:unset!important;min-height:0!important;max-height:none!important;height:auto!important;line-height:1.5!important;font-size:15px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-uc .sh-tx>small:not(.xo-tag){white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;min-height:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-uc .sh-pr{margin-top:auto!important;padding-top:4px}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-uc .plx-ua{flex:none!important;display:grid!important;grid-template-columns:1fr 1fr!important;gap:6px!important;margin-top:8px!important;margin-bottom:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-uc .plx-ua{margin-inline:0!important;width:auto!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-uc .plx-ua>.btn{min-height:44px!important;padding-inline:2px!important;font-size:13px!important;letter-spacing:0!important;min-width:0!important;width:100%!important;justify-content:center!important;white-space:nowrap!important;overflow:hidden}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-uc .plx-ua>.ua-det{grid-column:1 / -1!important;min-height:44px!important;width:100%!important;justify-content:center!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .sh-row{align-items:stretch!important;gap:12px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .sh-row>.plx-uc{margin:0!important}
+
+/* every card type (ocard, pcard, sh-card, px-card): start-aligned, fixed picture, one-line name, actions at the bottom, no blank under them */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-uc{justify-content:flex-start!important;text-align:start!important;overflow:hidden!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-uc>:is(.gc-img,.px-fig){flex:none!important;width:auto!important;height:150px!important;min-height:150px!important;max-height:150px!important;aspect-ratio:auto!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-uc>.gc-img img{width:100%!important;height:100%!important;object-fit:cover}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-uc>.px-fig img{max-height:120px!important;width:auto!important;object-fit:contain}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-uc :is(h3,.tag,.pp,.op,.gc-top,.px-pr){text-align:start!important;justify-content:flex-start!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .gcard.plx-uc>:not(.gc-img):not(.tgs):not(.plx-ua){margin-inline:16px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #plxHx .gcard.plx-uc>:not(.gc-img):not(.tgs):not(.plx-ua){margin-inline:10px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .gcard.plx-uc>.plx-ua{margin-inline:16px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-uc :is(h3,.px-tx>h3){display:block!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;min-height:0!important;font-size:15px!important;line-height:1.5!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-uc h3>a{display:inline!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-uc>.plx-ua,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-uc .px-tx>.plx-ua{margin-top:auto!important;padding-top:10px}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-uc .px-tx{flex:1 1 auto!important;display:flex!important;flex-direction:column!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-uc>p{display:-webkit-box!important;-webkit-line-clamp:2!important;text-overflow:clip!important;-webkit-box-orient:vertical!important;overflow:hidden!important;min-height:0!important;margin-bottom:4px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-uc .px-tx>p{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+/* home rails: compact cards, every card the same lines (category, name, price, actions) */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hr-cards{align-items:stretch!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hr-cards .plx-uc :is(.xo-d,.xo-m,.xo-inc,.px-tx>p){display:none!important}
+
+/* shop bento banners: one full card at a time (snaps, never cut), picture on top, text under it */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-shop .sh-bento{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;overflow:visible!important;margin-inline:0!important;padding:0!important;height:auto!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-shop .sh-bento>.sh-b{grid-column:auto!important;grid-row:auto!important;width:auto!important;min-width:0!important;display:flex!important;flex-direction:column-reverse!important;align-items:center!important;justify-content:flex-end!important;gap:8px!important;min-height:0!important;height:auto!important;padding:12px 10px 14px!important;box-sizing:border-box;text-align:center!important;overflow:hidden!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-shop .sh-bento>.sh-b:first-child{grid-column:1 / -1!important;padding:16px 16px 20px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-shop .sh-bento>.sh-b:not(:first-child)>.sh-bimg{height:96px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-shop .sh-bento>.sh-b:not(:first-child)>.sh-bimg img{max-height:90px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-shop .sh-bento>.sh-b:not(:first-child)>.sh-bt :is(h2,h3){font-size:17px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-shop .sh-bento>.sh-b:not(:first-child)>.sh-bt p{font-size:14px!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-shop .sh-b>.sh-bimg{position:static!important;inset:auto!important;transform:none!important;width:100%!important;height:150px!important;flex:none!important;display:flex!important;align-items:flex-end!important;justify-content:center!important;gap:8px!important;margin:0!important;opacity:1!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-shop .sh-b>.sh-bimg img{position:static!important;transform:none!important;max-height:140px!important;height:auto!important;width:auto!important;max-width:45%!important;object-fit:contain!important;margin:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-shop .sh-b>.sh-bt{position:static!important;width:100%!important;max-width:100%!important;height:auto!important;align-items:center!important;text-align:center!important;gap:8px!important;padding:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-shop .sh-b>.sh-bt :is(h2,h3){font-size:22px!important;line-height:1.4!important;margin:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-shop .sh-b>.sh-bt p{font-size:15px!important;line-height:1.6!important;margin:0!important;max-width:34ch}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-shop .sh-b>.sh-bt .btn{min-height:44px!important;align-self:center!important;margin-top:4px!important}
+
+/* ===== basket rows: picture + one-line name + category, then stepper | total | remove on one row ===== */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #cartList .crow{display:grid!important;grid-template-columns:64px minmax(0,1fr)!important;grid-template-rows:auto auto!important;grid-template-areas:"i t" "s p"!important;column-gap:12px!important;row-gap:12px!important;align-items:center!important;min-height:0!important;height:auto!important;padding:14px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #cartList .crow>.crow-i{grid-area:i!important;width:64px!important;height:64px!important;cursor:pointer}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #cartList .crow>.crow-i .gc-img,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #cartList .crow>.crow-i img{width:100%!important;height:100%!important;object-fit:cover}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #cartList .crow>.crow-t{grid-area:t!important;min-width:0!important;display:flex!important;flex-direction:column!important;gap:2px!important;cursor:pointer;height:auto!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #cartList .crow>.crow-t b{display:block!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:15px!important;line-height:1.5!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #cartList .crow>.crow-t small{display:block!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:13px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #cartList .crow>.crow-t .crow-u{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #cartList .crow>.step-c{grid-area:s!important;justify-self:start!important;min-height:44px}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #cartList .crow>.step-c button{width:44px!important;height:44px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #cartList .crow>.crow-p{grid-area:p!important;justify-self:end!important;display:flex!important;align-items:center!important;gap:10px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #cartList .crow>.crow-p .x{width:44px!important;height:44px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #cartSum,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #cartSum .cs-go,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .ck.gcard{overflow:hidden!important;position:relative!important}
+/* checkout: equal pills in a neat grid, full-width send button */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body :is(#ck,.ck) :is(.sxa-pills,.sxa-type,.ck-chips){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body :is(#ck,.ck) .ck-chips:not(.sxa-type){grid-template-columns:1fr 1fr!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body :is(#ck,.ck) .sxa-type{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body :is(#ck,.ck) .sxa-type>small{grid-column:1 / -1!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body :is(#ck,.ck) .ck-pay>.ck-p.mx-span{grid-column:1 / -1!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body :is(#ck,.ck) :is(.sxa-pills,.sxa-type,.ck-chips)>.chip{width:100%!important;min-width:0!important;min-height:44px!important;padding-inline:6px!important;justify-content:center!important;text-align:center!important;margin:0!important;white-space:normal!important;line-height:1.25!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body :is(#ck,.ck) .ck-pay{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body :is(#ck,.ck) .ck-pay>.ck-p{width:100%!important;min-width:0!important;margin:0!important;height:100%!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body :is(#ck,.ck) .ck-pay>.ck-p:last-child:nth-child(odd){grid-column:1 / -1!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body :is(#ck,.ck) .ck-send{width:100%!important;justify-content:center!important;min-height:52px!important}
+
+/* authenticity page: the pack checks are a 2-column grid of equal cards (no cut strip) */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .pm-checks.mrow{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:auto!important;gap:10px!important;overflow:visible!important;margin-inline:0!important;padding-inline:0!important;scroll-snap-type:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .pm-checks.mrow>li{width:auto!important;min-width:0!important;max-width:none!important;flex:none!important;margin:0!important;height:100%!important;box-sizing:border-box}
+/* promo strip cards (Rebody Shop): picture on top, text under it, nothing on top of the words */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .pm-strip2>.ps-b{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;height:auto!important;min-height:0!important;padding:16px!important;gap:10px!important;overflow:hidden!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .pm-strip2>.ps-b>img{position:static!important;inset:auto!important;transform:none!important;width:auto!important;height:120px!important;max-width:60%!important;object-fit:contain!important;margin:0 auto!important;order:-1}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .pm-strip2>.ps-b>span{position:static!important;inset:auto!important;width:100%!important;height:auto!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:4px!important;padding:0!important;text-align:center!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .pm-strip2>.ps-b>span>*{width:auto!important;text-align:center!important}
+
+/* journal filters: equal pills in a neat grid (they were squeezed on top of each other) */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .jx-cats{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(100px,1fr))!important;gap:8px!important;overflow:visible!important;height:auto!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .jx-cats>.jx-cat{width:100%!important;min-width:0!important;min-height:44px!important;white-space:nowrap!important;padding-inline:8px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:4px!important}
+/* package cards: the monthly line wraps instead of running off the card */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-uc .mo{white-space:normal!important;height:auto!important;min-height:0!important;text-align:inherit!important;flex-wrap:wrap!important}
+
+/* offers filters: equal pills in a neat grid, no squeezed labels */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .xo-fl .xo-row,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .xo-fl .xo-cats{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;overflow:visible!important;height:auto!important;width:100%!important;margin-inline:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .xo-fl select{width:100%!important;min-height:44px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .xo-fl .xo-sort{position:relative!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .xo-fl select.ns-native{left:0!important;right:0!important;width:100%!important;max-width:100%!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .xo-fl{overflow:hidden!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .xo-fl .xo-row>*,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .xo-fl .xo-cats>*{width:100%!important;min-width:0!important;min-height:44px!important;white-space:normal!important;line-height:1.25!important;font-size:13px!important;text-align:center!important;padding-inline:6px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:4px!important;margin:0!important;flex:none!important;overflow:hidden;text-overflow:ellipsis}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-uc .xo-inc li{white-space:normal!important;min-width:0!important;overflow-wrap:anywhere}
+
+/* short text-card rows (about, partners, shipping, returns): a neat grid instead of a cut sideways strip */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body :is(.abt-steps,.abt-vals,.abt-fam,.sx-grid3,.plx-pt ul).mrow{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:1fr!important;gap:10px!important;overflow:visible!important;margin-inline:0!important;padding-inline:0!important;scroll-snap-type:none!important;width:100%!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body :is(.sx-grid3,.plx-pt ul).mrow{grid-template-columns:1fr!important;grid-auto-rows:auto!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body :is(.abt-steps,.abt-vals,.abt-fam,.sx-grid3,.plx-pt ul).mrow>*{width:auto!important;min-width:0!important;max-width:none!important;flex:none!important;margin:0!important;height:100%!important;box-sizing:border-box}
+
+/* ===== V17w (Hala's list) ===== */
+/* no numbered pills or badges: booking step pill, «01» on category cards, about steps, partner steps, authenticity checks */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #modal .bk-h{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #modal #bkStep{padding-bottom:28px!important;scroll-padding-bottom:28px}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .ccard h3 :is(.gc-no,.gc-dash){display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .abt-steps>li>b:first-child,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .abt-fam>a>small:first-child,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .abt-pr2>li>i:first-child{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .abt-fam.mrow>a:nth-child(3){grid-column:1 / -1!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .abt-fam.abt-fam.mrow{grid-auto-rows:auto!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .abt-fam.mrow>a{min-height:0!important;height:auto!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer .ft-news{background:#0E2F29!important;border-color:rgba(255,255,255,.1)!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .abt-fam>a>span:last-child{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .abt-pr2{display:grid!important;grid-template-columns:1fr!important;gap:8px!important;width:100%!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .abt-pr2>li{width:100%!important;max-width:none!important;box-sizing:border-box;margin:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .pt-steps>li>i{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .pm-checks>li::after{content:none!important;display:none!important}
+/* service stats: 2 columns so values never spill */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .sv-facts{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .sv-facts>*{min-width:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .sv-facts b{white-space:normal!important;overflow-wrap:anywhere;font-size:16px!important;line-height:1.35!important}
+/* partnership models: stacked cards, smaller picture, details fold open */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .pt-mx.mrow{display:grid!important;grid-template-columns:1fr!important;gap:14px!important;overflow:visible!important;margin-inline:0!important;padding-inline:0!important;width:100%!important;scroll-snap-type:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .pt-mx.mrow>.pt-mm{width:auto!important;min-width:0!important;max-width:none!important;flex:none!important;margin:0!important;height:auto!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .pt-mx .pt-mi{height:170px!important;min-height:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .pt-mx .pt-mi>img:only-of-type,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .pt-mx .pt-mi:not(.prod)>img{height:100%!important;object-fit:cover}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .pt-mx .pt-mc{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .pt-mx .pt-mk{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .pt-mx .pt-mt{text-align:center!important;justify-items:center!important;align-items:center!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .pt-mx .pt-mt>*{text-align:center!important;margin-inline:auto!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .pt-mx .pt-mi{border-radius:16px;overflow:hidden}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .pt-mx .pt-mm.mx-open .pt-mc{display:grid!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .pt-mx .mx-more{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:44px;width:100%;border-radius:999px;border:1px solid rgba(255,255,255,.22);font-family:inherit;font-size:15px;font-weight:500;cursor:pointer;color:inherit}
+html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx) body .pt-mx .mx-more{border-color:rgba(14,58,51,.25)}
+/* «All» product rail on Rebody Shop: wider cards so the pills are not cut */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #pxGrid>.px-card .px-tx{padding-inline:10px!important}
+/* offers filters: sort gets its own labelled full row; one-line labels */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .xo-fl .xo-row>.xo-sort{grid-column:1 / -1!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;overflow:visible!important;font-size:15px!important;white-space:nowrap!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .xo-fl .xo-sort>span{display:inline!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .xo-fl .xo-sort .ns{flex:1 1 auto!important;max-width:220px}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .xo-fl .xo-sort .ns-btn{width:100%!important;justify-content:space-between!important;display:flex!important;align-items:center!important;min-height:44px!important;padding-inline:14px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .xo-fl .xo-sort .ns-btn span{display:inline!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .xo-fl :is(.xo-cats,.xo-row)>:not(.xo-sort){white-space:nowrap!important;gap:3px!important;font-size:13px!important;padding-inline:0!important;letter-spacing:0!important}
+/* lone last box in a 2- or 3-column grid spans the row */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body :is(.xo-grid,.pm-checks.mrow,.abt-fam.mrow,.abt-vals.mrow,.abt-steps.mrow)>:last-child:nth-child(odd){grid-column:1 / -1!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body :is(#ck,.ck) :is(.sxa-pills,.sxa-type)>.chip:last-child:nth-child(3n+1){grid-column:1 / -1!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body :is(#ck,.ck) :is(.sxa-pills,.sxa-type)>.chip:last-child:nth-child(3n+2){grid-column:span 2!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body :is(#ck,.ck) .sxa-type.sxa-type>.chip.chip:last-child:nth-child(n){grid-column:auto!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .xo-fl .xo-cats>:last-child:nth-child(3n+1){grid-column:1 / -1!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .xo-fl .xo-cats>:last-child:nth-child(3n+2){grid-column:span 2!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .xo-fl{padding-inline:12px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .xo-fl :is(.xo-cats,.xo-row){gap:6px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .pm-ht .pm-count{align-self:center!important;text-align:center!important;width:100%!important;display:block!important}
+
+/* ===== owner 13 Dec: no sideways rails on phones, cards stacked (2 columns for small product cards, 1 for wide cards) ===== */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main :is(.hr-in,[id="offers"],.sv-prices,.sh-row,[id="pxGrid"],[id="xGrid"],[id="cats"],.vids,.mrow,.pdp-rel,.rtrack){display:grid!important;grid-template-columns:1fr!important;grid-auto-flow:row!important;grid-auto-rows:auto!important;gap:12px!important;overflow:visible!important;scroll-snap-type:none!important;transform:none!important;width:100%!important;max-width:100%!important;margin-inline:0!important;padding:0!important;height:auto!important;-webkit-mask-image:none!important;mask-image:none!important;animation:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main :is(.hr-in,[id="offers"],.sv-prices,.sh-row,[id="pxGrid"],[id="xGrid"],[id="cats"],.vids,.mrow,.pdp-rel,.rtrack)>*{width:auto!important;min-width:0!important;max-width:none!important;flex:none!important;margin:0!important;transform:none!important;scroll-snap-align:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main :is(.sh-row,[id="pxGrid"],[id="xGrid"],.hr-cards,.pdp-rel){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main .hr-cards>.plx-uc :is(.xo-d,.xo-m,.xo-inc,.px-tx>p,.tag,.gc-top,.mo,.pk-d,ul){display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main .hr-cards>.plx-uc>:is(.gc-img,.px-fig,.sh-fig){height:120px!important;min-height:120px!important;max-height:120px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main :is(.hr-rail,.sh-rail,.px-wrap){overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important;margin-inline:0!important;padding-inline:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main .hr-in:not(.hr-cards){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main .hr-in>.hr-c{height:190px!important;min-height:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main .hprog,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main .hr-nav,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main .hr-dots{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main .mx-hide{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .mx-morebtn{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;margin-top:12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;color:inherit;text-align:center}
+html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx) body .mx-morebtn{border-color:rgba(14,58,51,.25);color:#0E3A33}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .mx-morebtn:focus-visible{outline:2px solid #C8403F;outline-offset:2px}
+/* compact rhythm (owner 13 Dec) */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hero.hx .hx-copy .hx-facts{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;width:100%!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hero.hx .hx-copy .hx-facts>*{min-height:34px!important;padding:4px 8px!important;font-size:13px!important;justify-content:center!important;text-align:center!important;margin:0!important;white-space:normal!important;line-height:1.3!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hero.hx .hx-copy .hx-facts>:last-child:nth-child(odd){grid-column:1 / -1!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hero.hx .hx-copy>*{margin-bottom:10px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hero.hx .hx-copy{padding-top:20px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .sec-head{margin-bottom:14px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .sec-head p,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body :is(.phero-tx,.plx-bn-tx,.sh-bt,.xo-bt,.sx-st,.sx-ht,.sv-end-tx,.abt-tx2,.jx-st,.pt-hero,.pt-ft,.hx2-ph,.pm-ht,.hx2-ht,.plx-ht,.xo-top) p{margin:0 0 12px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body section.phero{padding-top:20px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hr-row{margin:0 0 24px!important;padding:0!important;gap:12px!important;display:flex!important;flex-direction:column!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hr-row>.hr-b{margin:0!important;min-height:0!important}
+
+/* ===== لمى spacing spec + owner 13 Dec (compact phones) ===== */
+/* page banners: picture 200px on top, fully visible, then title + text */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body section.phero.has-media,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body section.phero.plx-ph{padding-top:12px!important;padding-bottom:8px!important;min-height:0!important;height:auto!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body section.phero .plx-phm{height:200px!important;min-height:0!important;max-height:200px!important;margin:0 16px 14px!important;width:auto!important;border-radius:18px;overflow:hidden;position:relative!important;inset:auto!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body section.phero .plx-phm img{width:100%!important;height:100%!important;object-fit:cover!important;position:static!important;transform:none!important;-webkit-mask-image:none!important;mask-image:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body section.phero .plx-phm.prod img{object-fit:contain!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body section.phero .phero-in,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body section.phero .phero-tx{min-height:0!important;height:auto!important;padding-block:0!important;gap:12px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body section.phero .phero-tx :is(h1,p){margin:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body section.phero{-webkit-mask-image:none!important;mask-image:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body :is(.sx-hero .sx-hi,.hx2-hero .hx2-hv){height:200px!important;min-height:0!important;max-height:200px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .ac-art{height:auto!important;max-height:none!important;min-height:0!important;display:flex!important;flex-direction:column!important;background:none!important;overflow:visible!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .ac-art>img{position:static!important;height:200px!important;width:100%!important;object-fit:cover!important;border-radius:18px;-webkit-mask-image:none!important;mask-image:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .ac-art .ac-art-in{position:static!important;inset:auto!important;width:100%!important;text-align:center!important;justify-items:center!important;padding:12px 0 0!important;background:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .ac-art::before,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .ac-art::after,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .ac-art-in::before,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .ac-art-in::after{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .ac-split>.ac-art>img{height:200px!important;max-height:200px!important;border-radius:0!important;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%)!important;mask-image:linear-gradient(180deg,#000 55%,transparent 100%)!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .ac-split>.ac-art{border:0!important;box-shadow:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .ac-split>.ac-card{border-top:0!important;box-shadow:none!important;border-top-left-radius:0!important;border-top-right-radius:0!important;margin-top:0!important}
+html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx) body .ac-split{background:#fff!important}
+html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx) body .ac-split>.ac-card{background:#fff!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .ac-art .ac-art-in{margin-top:0!important;position:relative!important;z-index:1;padding-bottom:4px!important}
+html[lang="en"]:not(#hj):not(#hj2):not(#hj3):not(#mx) body .ac-art .ac-art-in h2{white-space:nowrap!important;font-size:clamp(17px, 4.8vw, 20px)!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .ac-art .ac-art-in h2{height:auto!important;max-height:none!important;overflow:visible!important;-webkit-line-clamp:unset!important;margin:0!important;font-size:22px!important;color:#F4F1EA!important;text-shadow:none!important;text-align:center!important}
+html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx) body .ac-art .ac-art-in h2{color:#0E3A33!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .sv-end-c{flex-direction:column!important;height:auto!important;min-height:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .sv-end-c>.sv-end-img{position:relative!important;inset:auto!important;height:200px!important;min-height:0!important;width:100%!important;flex:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .sv-end-c>.sv-end-img img{height:100%!important;width:100%!important;object-fit:cover!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .sv-end-c>.sv-end-tx{position:static!important;inset:auto!important;height:auto!important;min-height:0!important;width:auto!important;padding:16px!important;text-align:center!important;justify-items:center!important;background:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .sv-end-c>.sv-end-tx>*{text-align:center!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .sv-end-c>.sv-end-img img{-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent 100%)!important;mask-image:linear-gradient(180deg,#000 60%,transparent 100%)!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .sv-end-c>.sv-end-img::before,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .sv-end-c>.sv-end-img::after,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .sv-end-c::before,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .sv-end-c::after{display:none!important}
+html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx) body .sv-end-c{background:#fff!important;border-color:rgba(14,58,51,.12)!important}
+html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx) body .sv-end-c>.sv-end-tx :is(h2,h3,b,strong){color:#0E3A33!important;text-shadow:none!important}
+html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx) body .sv-end-c>.sv-end-tx :is(p,small,span,.sv-end-k){color:#24433D!important;text-shadow:none!important}
+html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx) body .sv-end-c>.sv-end-tx .sv-end-k{color:#16574C!important}
+html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx) body .sv-end-c>.sv-end-tx :is(.sv-facts>*,[class*="stat"]>*,.sv-end-st>*){background:#F1F6F3!important;border-color:rgba(14,58,51,.12)!important}
+html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx) body .sv-end-c .btn:not(.btn-coral){color:#0E3A33!important;border-color:rgba(14,58,51,.3)!important;background:#fff!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body textarea{resize:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body :is(.sx-hero .sx-hi,.hx2-hero .hx2-hv,.ac-art) img{height:100%!important;width:100%!important;object-fit:cover}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .sv-media.gcard,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .sv-media .gc-img{height:200px!important;min-height:0!important;max-height:200px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .pdp-main{max-height:260px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .pdp-main img{max-height:260px!important;object-fit:contain!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .ac-art .ac-art-k{display:none!important}
+/* home hero 280 (240 at 375), each home row banner max 200 */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hero.hx .arch{height:280px!important;min-height:0!important;max-height:280px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hr-row>.hr-b{height:auto!important;max-height:none!important;overflow:hidden!important;flex-direction:column!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hr-row>.hr-b>:is(img,video){height:200px!important;max-height:200px!important;width:100%!important;object-fit:cover!important;flex:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hr-row>.hr-b>.hr-bt{position:static!important;inset:auto!important;height:auto!important;text-align:center!important;align-items:center!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hr-row>.hr-b .hr-bt{gap:6px!important;padding:14px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hr-row>.hr-b .hr-bt small{display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+/* trust items: one line, small, dot separators */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hero.hx .hx-copy .hx-facts{display:flex!important;flex-wrap:nowrap!important;justify-content:center!important;align-items:center!important;gap:10px!important;width:100%!important;overflow:hidden!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hero.hx .hx-copy .hx-facts>*{flex:0 0 auto!important;min-width:0!important;min-height:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;font-size:12px!important;white-space:nowrap!important;line-height:1.4!important;grid-column:auto!important;gap:4px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hero.hx .hx-copy .hx-facts>* *{font-size:inherit!important;font-weight:500}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hero.hx .hx-copy .hx-facts>*+*::before{content:"·";margin-inline-end:.6em;opacity:.6}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hero.hx .hx-copy .hx-facts>* :is(i,svg,.dot){display:none!important}
+/* packages: compact cards (~300px) */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #pks>.pcard>.gc-img{height:140px!important;min-height:0!important;max-height:140px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #pks>.pcard :is(.pk-d,.pk-meta){display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #pks>.pcard ul{max-height:none}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #pks>.pcard ul>li:nth-child(n+3){display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #pks>.pcard{gap:6px!important;padding-bottom:12px!important}
+/* 2-column cards: the action pills use the card width so «Book now / Buy now» are never cut */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #plxHx .gcard.hr-clone>:not(.gc-img):not(.tgs):not(.mx-n){margin-inline:10px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #plxHx .gcard.hr-clone>.plx-ua.plx-ua.plx-ua{margin-inline:4px!important;gap:4px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #plxHx .hr-clone .plx-ua>.btn{padding-inline:0!important;letter-spacing:-.1px}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main :is(.hr-cards,.sh-row,[id="pxGrid"],[id="xGrid"],.pdp-rel)>.plx-uc>.plx-ua{margin-inline:6px!important;width:auto!important;gap:5px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main :is(.hr-cards,.sh-row,[id="pxGrid"],[id="xGrid"],.pdp-rel)>.plx-uc .px-tx{padding-inline:6px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main :is(.hr-cards,.sh-row,[id="pxGrid"],[id="xGrid"],.pdp-rel)>.plx-uc .px-tx>.plx-ua{margin-inline:0!important;width:auto!important;gap:5px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main :is(.hr-cards,.sh-row,[id="pxGrid"],[id="xGrid"],.pdp-rel)>.plx-uc .sh-tx>.plx-ua{margin-inline:-4px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hr-c.mx-sw .hr-im>i{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-uc .xo-inc li{height:auto!important;min-height:0!important;max-height:none!important;line-height:1.45!important;align-items:flex-start!important;font-size:13px!important;padding-block:2px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-uc .xo-inc{height:auto!important;max-height:none!important;overflow:visible!important;gap:4px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main [id="cats"]>.ccard>.gc-img{height:160px!important;min-height:0!important;max-height:160px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-uc .xo-m{flex-wrap:wrap!important;overflow:visible!important;height:auto!important;gap:4px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-uc .xo-m>i{white-space:normal!important;font-size:13px!important}
+/* packages: monthly line inside the padding, «Most chosen» as a badge on the picture */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main #pks>.pcard>.mo{margin-inline:21px!important;padding:0!important;width:auto!important;text-align:center!important;justify-content:center!important;height:auto!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main #pks>.pcard.best>.tag{position:absolute!important;top:12px!important;inset-inline-start:12px!important;margin:0!important;z-index:3;padding:4px 12px!important;border-radius:999px!important;background:#C8403F!important;color:#fff!important;font-size:13px!important;font-weight:700!important;width:auto!important}
+/* chip rows (service sections, services & prices, all products): equal pills in a grid, nothing cut */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body :is(.sv-tabbar,[id="offTabs"],.pm-chips){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-flow:row!important;grid-auto-columns:auto!important;gap:8px!important;overflow:visible!important;flex-wrap:wrap!important;margin-inline:0!important;padding-inline:0!important;-webkit-mask-image:none!important;mask-image:none!important;width:100%!important;height:auto!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body :is(.sv-tabbar,[id="offTabs"],.pm-chips)>*{width:100%!important;min-width:0!important;min-height:44px!important;margin:0!important;padding:4px 6px!important;font-size:13px!important;white-space:normal!important;line-height:1.25!important;text-align:center!important;justify-content:center!important;flex:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body :is(.sv-tabbar,[id="offTabs"],.pm-chips)>:last-child:nth-child(3n+1){grid-column:1 / -1!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body :is(.sv-tabbar,[id="offTabs"],.pm-chips)>:last-child:nth-child(3n+2){grid-column:span 2!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer .ft-lic>span>span{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.35!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer .ft-lic>span{align-items:center!important;height:100%!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer .ft-lic{grid-auto-rows:1fr!important}
+/* lone cards in 2-column grids span the row */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main :is(.sh-row,[id="pxGrid"],[id="xGrid"],.hr-cards,.pdp-rel,.hr-in,.pm-grid,.xo-grid)>:last-child:nth-child(odd):not(.mx-hide){grid-column:1 / -1!important}
+/* #x: no element wider than the screen */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .xo-pimgs,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .xo-band{overflow:hidden!important;max-width:100%!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .xo-pimgs img{max-width:48%!important}
+/* 10.5px lines up to 13px */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hj-eq,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hj-eq *{font-size:13px!important;line-height:1.6!important;white-space:normal!important;transform:none!important;letter-spacing:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hj-eq{text-align:center!important;text-align-last:center!important}
+/* #prime rails: names one line */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-uc :is(.sh-n,h3,b.sh-n){display:block!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;-webkit-line-clamp:unset!important;max-height:1.5em!important}
+/* #original banner centred */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .pm-hero,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .pm-hero .pm-ht{text-align:center!important;align-items:center!important;justify-items:center!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .pm-hero .pm-ht :is(h1,p,.pm-count){text-align:center!important;margin-inline:auto!important}
+/* booking: 16px gaps */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #modal .bk-sum{margin-top:16px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #modal #bkStep{flex:0 1 auto!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #modal .bk-nav{margin-top:auto!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #modal .bk-err,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #modal .err,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #modal [class*="req"]{margin-bottom:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #modal #bkStep{padding-bottom:16px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #modal .mbox{gap:12px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #modal .close:focus:not(:focus-visible),html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #modal [data-close]:focus:not(:focus-visible){outline:none!important;box-shadow:none!important}
+/* footer: shorter (~1,200px) */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer .ft-news{padding:16px!important;gap:10px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer .ft-news form{display:grid!important;grid-template-columns:1fr 96px!important;gap:8px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer .ft-news form>*{min-height:48px!important;margin:0!important;width:100%!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer .ft-news p{margin:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer .fgrid2>div:first-child>.btn{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer .fgrid2>div:first-child .logo,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer .fgrid2>div:first-child>svg{max-height:32px}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer .fgrid2.plx-acc>div:not(:first-child)>h6{padding:12px 2px!important;min-height:48px;box-sizing:border-box}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer .plx-ftx .fx-st>p,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer .plx-ftx .fx-st>a{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer .plx-ftx .fx-st{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer .plx-ftx{gap:12px!important;padding:14px!important;margin-top:12px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer .plx-ftx ul li{min-height:36px;padding-block:4px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer .fx-pl>span{height:40px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer .plx-soc{margin-top:8px!important;padding-top:8px!important;padding-bottom:0!important;min-height:0!important;margin-bottom:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer .plx-soc>a{width:44px!important;height:44px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer .plx-ftx ul{gap:0!important;margin:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer .plx-ftx ul li{font-size:13px!important;line-height:1.4!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer .fgrid2>div:first-child{padding-bottom:8px!important;margin-bottom:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer .ft-hours{margin:8px 0 0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer .ft-hours li{padding:6px 0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer .ft-lic{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;margin-top:8px!important;padding-top:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer .ft-lic>span{display:flex!important;align-items:center!important;gap:6px!important;min-height:44px!important;padding:6px 8px!important;margin:0!important;box-sizing:border-box;width:100%!important;border-radius:12px}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer .ft-lic>span>span{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;min-width:0;line-height:1.35!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer .legal{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;gap:4px!important;padding-bottom:0!important;margin-bottom:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer .legal>*{text-align:center!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer .sar-note{text-align:center!important;margin:12px 0 6px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer>.wrap{padding-bottom:0!important;margin-bottom:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body:has(footer){padding-bottom:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer{padding-bottom:calc(var(--mx-bar) + 12px)!important;margin-bottom:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):is([data-page="cart"],[data-page="account"]) body footer{padding-bottom:calc(16px + env(safe-area-inset-bottom))!important}
+/* PDP / package quick-view sheet */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #plxDv .artv-p{overflow-x:hidden!important;max-width:100vw!important;touch-action:pan-y}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #plxDv .artv-x{position:fixed!important;top:calc(24px + env(safe-area-inset-top))!important;bottom:auto!important;inset-inline-end:24px!important;inset-inline-start:auto!important;z-index:20!important;width:44px!important;height:44px!important;margin:0!important}
+html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx) body #plxDv .pk2-ov :is(h2,.pk2-tag){color:#0E3A33!important;text-shadow:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #plxDv .pk2-img{height:auto!important;min-height:0!important;flex-direction:column!important;background:none!important;display:flex!important;gap:10px!important;padding:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #plxDv .pk2-img::before,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #plxDv .pk2-img::after{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #plxDv .pk2-img>img{height:260px!important;width:100%!important;object-fit:contain!important;position:static!important;background:rgba(255,255,255,.04);border-radius:16px}
+html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx) body #plxDv .pk2-img>img{background:#EEF4F0}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #plxDv .pk2-ov{position:static!important;inset:auto!important;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0 16px!important;width:auto!important;text-align:start!important;transform:none!important;border:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #plxDv .pk2-img>img{-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent 100%)!important;mask-image:linear-gradient(180deg,#000 70%,transparent 100%)!important;border-radius:16px 16px 0 0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #plxDv .pk2-ov h2{white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;font-size:22px!important;margin:0!important;color:inherit!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #plxDv .pk2-ov .pk2-tag{order:2;font-size:13px!important;opacity:.8;background:none!important;padding:0!important;color:inherit!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #plxDv .pk2-meta{grid-template-columns:1fr!important;gap:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #plxDv .pk2-meta>div{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:12px!important;min-height:44px!important;padding:6px 12px!important;box-sizing:border-box;min-width:0;border-bottom:1px solid rgba(255,255,255,.1);height:auto!important}
+html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx) body #plxDv .pk2-meta>div{border-bottom-color:rgba(14,58,51,.12)}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #plxDv .pk2-meta>div b{font-size:14px!important;text-align:end!important;min-width:0;overflow-wrap:anywhere}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #plxDv .pk2-meta{gap:6px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #plxDv .pk2-steps{gap:12px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #plxDv .pk2-steps>li{min-height:48px!important;align-items:center!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #plxDv .pk2-lead{display:none!important}
+
+
+/* ===== technologies page on phones: real device photo on top, centred title, equal pills, chips in a grid, 2-column device tiles ===== */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .dxs-hero{min-height:0!important;height:auto!important;padding:12px 0 8px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .dxs-hero .hj-holo,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .dxs-hero .dxs-wall{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .dxs-hero .mx-dxph{display:block;height:200px;margin:0 16px 14px;border-radius:18px;overflow:hidden;background:radial-gradient(70% 80% at 50% 40%,#2a5a4f 0%,#123a32 70%,#0B241F 100%)}
+html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx) body .dxs-hero .mx-dxph{background:radial-gradient(70% 80% at 50% 40%,#fff 0%,#E6F1EC 75%)}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .dxs-hero .mx-dxph img{width:100%;height:100%;object-fit:contain;display:block;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,#000 70%,transparent 100%)}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .dxs-hero-in{min-height:0!important;padding:0 16px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .dxs-hero-txt{text-align:center!important;align-items:center!important;gap:12px!important;min-height:0!important;padding:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .dxs-hero-txt .dxs-h1{text-align:center!important;line-height:1.35!important;margin:0!important;max-width:100%!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .dxs-hero-txt .dxs-sub{text-align:center!important;font-size:15px!important;line-height:1.7!important;margin:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .dxs-groups{width:100%!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .dxs-groups>div{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;width:100%!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .dxs-groups>div>a{width:100%!important;min-width:0!important;min-height:44px!important;justify-content:center!important;text-align:center!important;margin:0!important;padding:4px 8px!important;font-size:13px!important;white-space:normal!important;line-height:1.3!important;box-sizing:border-box}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .dxs-groups>div>a>span{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .dxs-groups>div>a:last-child:nth-child(odd){grid-column:1 / -1!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .dxs-hero-txt .dxs-start{width:100%!important;max-width:420px;justify-content:center!important;min-height:48px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .dxs-nav{position:static!important;height:auto!important;padding:12px 16px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .dxs-nav .dxs-navin{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;overflow:visible!important;padding:0!important;height:auto!important;-webkit-mask-image:none!important;mask-image:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .dxs-nav .dxs-navin>a{width:100%!important;min-width:0!important;min-height:44px!important;justify-content:center!important;text-align:center!important;margin:0!important;font-size:13px!important;white-space:normal!important;line-height:1.25!important;box-sizing:border-box;padding:4px 8px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .dxs-nav .dxs-navin>a:last-child:nth-child(odd){grid-column:1 / -1!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .dxs-ch{padding:28px 16px 12px!important;min-height:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .dxs-ch .dxs-ch-in{justify-content:center!important;text-align:center!important;padding:0!important;min-height:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .dxs-ch h2{text-align:center!important;margin:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hj-dg{padding:0 16px 12px!important;min-height:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hj-dg .hj-dg-in{width:100%!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hj-dg .hj-dg-tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;justify-content:stretch!important;width:100%!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hj-dg .hj-dt{width:100%!important;min-width:0!important;height:auto!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hj-dg .hj-dt .hj-dt-tx b{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;display:block!important;max-width:100%!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hj-dg .hj-dg-tiles>.hj-dt:last-child:nth-child(odd){grid-column:1 / -1!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hj-dg .hj-dt .hj-dt-ph{aspect-ratio:auto!important;height:150px!important}
+
+/* ===== signed-in account on phones: tabs as an equal grid (never off-screen), equal top buttons, card links as buttons ===== */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #acct .pp-nav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;overflow:visible!important;width:100%!important;margin:0!important;padding:0!important;-webkit-mask-image:none!important;mask-image:none!important;scroll-snap-type:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #acct .pp-nav>button{width:100%!important;min-width:0!important;min-height:44px!important;justify-content:center!important;margin:0!important;padding:6px 8px!important;white-space:normal!important;line-height:1.25!important;font-size:14px!important;box-sizing:border-box}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #acct .pp-top-a{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;width:100%!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #acct .pp-top-a>.btn{width:100%!important;min-width:0!important;justify-content:center!important;min-height:44px!important;margin:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #acct :is(.hx2-card,.gcard,.pp-card)>a.hx2-lnk{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-height:44px!important;margin-top:12px!important;border:1px solid rgba(255,255,255,.22)!important;border-radius:999px!important;text-decoration:none!important;box-sizing:border-box;font-weight:600}
+html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx) body #acct :is(.hx2-card,.gcard,.pp-card)>a.hx2-lnk{border-color:rgba(14,58,51,.25)!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #acct{padding-inline:16px!important;box-sizing:border-box!important;max-width:100%!important;overflow-x:hidden!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #acct :is(.pp-h,.pp-head,h2+p,h2+small){white-space:normal!important}
+
+/* «Services & prices»: chips 2 per row on one line, «Build your own programme» a full-width outlined button */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body [id="offTabs"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body [id="offTabs"]>*{white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important;font-size:13px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body [id="offTabs"]>:last-child:nth-child(3n+2),html:not(#hj):not(#hj2):not(#hj3):not(#mx) body [id="offTabs"]>:last-child:nth-child(3n+1){grid-column:auto!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body [id="offTabs"]>:last-child:nth-child(odd){grid-column:1 / -1!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #prices .sec-head>a.link[href="#plan"]{display:flex!important;align-items:center;justify-content:center;width:100%!important;min-height:44px!important;border:1px solid rgba(255,255,255,.22)!important;border-radius:999px!important;text-decoration:none!important;font-weight:600;align-self:stretch!important;margin:4px 0 0!important;box-sizing:border-box;padding:0 16px!important;background:none!important}
+html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx) body #prices .sec-head>a.link[href="#plan"]{border-color:rgba(14,58,51,.25)!important}
+
+/* ===== device detail pages (#dv-*) on phones: one column, picture on top, nothing wider than the screen ===== */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .dxs-det .dxs-pin{display:flex!important;flex-direction:column!important;grid-template-columns:none!important;height:auto!important;min-height:0!important;padding:0 16px!important;gap:12px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .dxs-det .dxs-pin>.dxs-stage{width:100%!important;height:240px!important;min-height:0!important;position:relative!important;overflow:hidden!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .dxs-det .dxs-stage img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important;display:block!important;z-index:2} /* V18e: opacity / transform are left to the viewer (drag turns the device); forcing them here froze it on phones */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .dxs-det .dxs-info :is(.dxs-maker,.dxs-areas,.dxs-achips,.dxs-acts){justify-content:center!important;text-align:center!important;width:100%!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .dxs-det .dxs-txt{text-align:start!important;text-align-last:start!important;word-spacing:normal!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .dxs-det .dxs-big{width:100%!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .dxs-det .dxs-pin>.dxs-info{width:100%!important;min-width:0!important;height:auto!important;text-align:center!important;align-items:center!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .dxs-det .dxs-info>*{max-width:100%!important;min-width:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .dxs-det .dxs-book{min-width:0!important;width:100%!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .dxs-det .dxs-info :is(.dxs-chips,.dxs-stats,[class*="stat"]){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;width:100%!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .dxs-det .dxs-info :is(.dxs-chips,.dxs-stats,[class*="stat"])>*{min-width:0!important;white-space:normal!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .dxs-det :is(.dxs-kick,.dxs-n,.dxs-idx,.dxs-cnt){display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .dxs-det .dxs-svc{display:grid!important;grid-template-columns:1fr!important;width:100%!important;max-width:100%!important;gap:10px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .dxs-det .dxs-svc>*{min-width:0!important;width:auto!important;max-width:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .dxs-det .dxs-sub-nav{position:static!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .dxs-det .dxs-sub-nav .dxs-navin{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;padding:8px 16px!important;height:auto!important;overflow:visible!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .dxs-det .dxs-sub-nav .dxs-navin>a{width:100%!important;min-width:0!important;text-align:center!important;min-height:44px!important;display:flex!important;align-items:center;justify-content:center;font-size:13px!important;white-space:normal!important;padding:4px 6px!important;box-sizing:border-box}
+
+/* ===== plan builder (#plan) on phones: one column, centred title, steps stacked, goals as a 2-column grid ===== */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-hin{display:flex!important;flex-direction:column!important;grid-template-columns:none!important;gap:16px!important;height:auto!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-hin>.plx-ht{width:100%!important;align-items:center!important;text-align:center!important;gap:12px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-hin .plx-k{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-hin .plx-s{text-align:center!important;text-align-last:center!important;word-spacing:normal!important;font-size:16px!important;line-height:1.7!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-hin .plx-steps{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;width:100%!important;padding:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-hin .plx-steps>li{width:auto!important;min-width:0!important;flex-direction:column!important;align-items:center!important;text-align:center!important;gap:4px!important;font-size:13px!important;line-height:1.35!important;white-space:normal!important;height:auto!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-hin>.plx-goals{width:100%!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-hin>.plx-goals>div{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;overflow:visible!important;width:100%!important;-webkit-mask-image:none!important;mask-image:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-hin>.plx-goals .plx-goal{width:100%!important;min-width:0!important;height:150px!important;flex:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .plx-hin>.plx-goals .plx-goal:last-child:nth-child(odd){grid-column:1 / -1!important}
+
+/* results on phones: stacked, filter pills in a grid */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body [id="resGrid"]{display:grid!important;grid-template-columns:1fr!important;gap:12px!important;overflow:visible!important;margin-inline:0!important;padding:0!important;scroll-snap-type:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body [id="resGrid"]>*{width:auto!important;min-width:0!important;max-width:none!important;flex:none!important;margin:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body [id="resTabs"]{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;overflow:visible!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body [id="resTabs"]>*{width:100%!important;min-width:0!important;min-height:44px!important;white-space:nowrap!important;font-size:13px!important;padding-inline:4px!important;justify-content:center!important}
+/* partners: a real photo on top of the text banner */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .pt-hero{padding-top:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .pt-hero .mx-pth{display:block;height:200px;margin:0 -28px 14px;grid-column:1 / -1;width:auto;align-self:stretch;flex:none;border-radius:20px;overflow:hidden}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .pt-hero .mx-pth img{width:100%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(180deg,#000 65%,transparent 100%);mask-image:linear-gradient(180deg,#000 65%,transparent 100%)}
+
+/* ===== 12. touch targets ===== */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body :is(main,section,.page,#modal,.drawer) :is(.btn,.tl,.sv-det,.plx-more,.pm-chip,.chip,.xo-det,.pk-det){min-height:44px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body :is(main,section,.page) a.sh-n{min-height:44px;display:flex!important;align-items:center}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body :is(.nav-b,.pn-b,#catPrev,#catNext,#offPrev,#offNext){min-width:44px!important;min-height:44px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer .fgrid2.plx-acc ul li a,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer .sx-fta{display:flex!important;align-items:center;min-height:44px}
+
+html[dir="rtl"]:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer :is(#fPhone,#fMail,#fAddr){direction:rtl!important}
+/* ===== 13. footer: hours box, contact rows, payment logos ===== */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer .fx-pl{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;width:100%!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer .fx-pl>span{display:flex!important;align-items:center!important;justify-content:center!important;height:44px!important;min-width:0!important;width:auto!important;padding:6px 8px!important;box-sizing:border-box;margin:0!important;font-size:15px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer .fx-pl>span img{max-height:24px!important;max-width:80%!important;width:auto!important;height:auto!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer .ft-hours{padding:14px 16px!important;box-sizing:border-box;width:100%!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer .ft-hours li{display:flex!important;flex-direction:row!important;justify-content:space-between!important;align-items:baseline;gap:12px;width:100%!important;flex-wrap:nowrap!important;padding:8px 0!important;text-align:start!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer .ft-hours li>*{white-space:nowrap;width:auto!important;flex:0 1 auto!important;display:inline!important;margin:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer .fgrid2.plx-acc>div.plx-open ul:has(#fPhone){display:flex!important;flex-direction:column!important;gap:8px!important;padding-bottom:14px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer :is(#fPhone,#fMail,#fAddr){display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;width:100%!important;max-width:100%!important;min-height:52px!important;box-sizing:border-box!important;padding:8px 14px!important;margin:0!important;text-align:start!important;grid-column:auto!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body footer :is(#fPhone,#fMail,#fAddr)>*{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;width:100%!important;min-height:52px!important;box-sizing:border-box;padding:8px 14px!important;text-align:start!important;margin:0!important}
+
+}
+@media (max-width:380px){
+html:not(#hj):not(#hj2):not(#hj3):not(#mx){--mx-gap:32px}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hero.hx .arch{height:240px!important;max-height:240px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body section.phero .plx-phm,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body :is(.sx-hero .sx-hi,.hx2-hero .hx2-hv,.ac-art){height:180px!important;max-height:180px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hero.hx .hx-copy .hx-facts{gap:6px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hero.hx .hx-copy .hx-facts>*{font-size:12px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hero.hx .hx-copy .hx-facts>*+*::before{margin-inline-end:6px}
+}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .mx-toast{transition:opacity .2s}html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .mx-bump{animation:none}}
+
+/* ===================== V18d (طارق, 13 Dec) — mobile QA2 ===================== */
+@media (max-width:760px){
+/* home rails: photo + title under it (the 190px card used to clip the title) */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main .hr-in>.hr-c{height:auto!important;display:flex!important;flex-direction:column!important;overflow:hidden!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main .hr-in>.hr-c>.hr-im{position:relative!important;height:130px!important;min-height:130px!important;max-height:130px!important;flex:none!important;inset:auto!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main .hr-in>.hr-c>.hr-im img{width:100%!important;height:100%!important;object-fit:cover!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main .hr-in>.hr-c>.hr-tx{position:static!important;inset:auto!important;transform:none!important;display:flex!important;flex-direction:column!important;gap:2px!important;padding:10px 10px 12px!important;height:auto!important;min-height:0!important;background:none!important;opacity:1!important;visibility:visible!important;text-align:start!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main .hr-in>.hr-c>.hr-tx>b{font-size:15px!important;font-weight:600!important;line-height:1.4!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important;display:block!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main .hr-in>.hr-c>.hr-tx>:not(b){font-size:13px!important;line-height:1.5!important;opacity:.75;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden!important;white-space:normal!important}
+}
+@media (max-width:760px){
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main .px-tx>h3,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main .px-tx>h3 a{text-overflow:clip!important;white-space:nowrap!important;overflow:hidden!important}
+}
+@media (max-width:760px){
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main .mx-lone{grid-column:1 / -1!important}
+/* service page: tab grid → straight into the first section (no 80px hole) */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main .sv-tabbar{margin-bottom:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main .sv-tabs-sec{padding-bottom:8px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main .sv-tabs-sec+*{padding-top:16px!important;margin-top:0!important}
+/* service price cards: [احجز الآن | إضافة] equal, the note full width under them */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main .sv-pc .sv-pa{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;width:auto!important;max-width:100%!important;box-sizing:border-box!important;align-self:stretch!important;margin-inline:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main .sv-pc .sv-pa>.btn{width:100%!important;min-width:0!important;margin:0!important;justify-content:center!important;padding-inline:8px!important;white-space:nowrap!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main .sv-pc .sv-pa>:not(.btn){grid-column:1 / -1!important;justify-self:center}
+}
+/* V18d: dark theme — white packshot boxes fade into the card (no hard white box / seam), every width */
+html[data-theme="dark"]:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hj-dt .hj-dt-ph,html[data-theme="dark"]:not(#hj):not(#hj2):not(#hj3):not(#mx) body main .hr-c .hr-im:has(img.mx-dvph,img.mx-dev),html[data-theme="dark"]:not(#hj):not(#hj2):not(#hj3):not(#mx) body main :is(.gc-img,.px-fig,.sh-fig):has(> img.mx-dvph){-webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 100%)!important;mask-image:linear-gradient(to bottom,#000 62%,transparent 100%)!important;border-radius:16px 16px 0 0}
+@media (max-width:760px){
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hj-dt-tx small{display:block!important;-webkit-line-clamp:unset!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+}
+/* V18d-2: device tiles, every width — no «…» on names or descriptions (dtFit in mobile-x.js shrinks long names) */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hj-dt .hj-dt-tx b{white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important;display:block!important;max-width:100%!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hj-dt .hj-dt-tx small{display:block!important;-webkit-line-clamp:unset!important;line-clamp:none!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;max-height:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hj-dg .hj-dt .hj-dt-tx b,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .hj-dg.hj-open .hj-dt .hj-dt-tx b{text-overflow:clip!important}
+@media (max-width:760px){
+/* V18d-2: card buttons [Add | Book now] — text never touches the border in narrow 2-column cards */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main .plx-ua>.btn{padding-inline:4px!important;font-size:13px!important;white-space:nowrap!important;min-width:0!important;justify-content:center!important;letter-spacing:0!important}
+}
+/* V18d-3 (جابر): narrow card buttons — two equal columns, arrow icon dropped so the text never touches the border */
+@media (max-width:760px){
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main .plx-ua{display:grid!important;grid-template-columns:1fr 1fr!important;gap:6px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main .plx-ua>.btn{width:100%!important;font-size:12.5px!important;padding-inline:6px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main .plx-ua>.btn svg,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main .plx-ua>.btn .ar,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main .plx-ua>.btn i{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main .plx-ua>.btn::after,html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main .plx-ua>.btn::before{content:none!important}
+}
+
+/* ===================== V18e (طارق) ===================== */
+/* burger: no red ring after a tap; keyboard focus keeps a calm visible ring */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #burger:focus:not(:focus-visible){outline:none!important;box-shadow:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #burger:focus-visible{outline:2px solid #72C4A1!important;outline-offset:3px!important}
+/* PDP: price in the price colour; the SFDA badge sits small in the top corner, off the packshot */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .pdp-info .pdp-price{color:#E0565D!important}
+html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx) body .pdp-info .pdp-price{color:#C8323A!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .pdp-gal .pdp-main>.pdp-badge{top:10px!important;bottom:auto!important;inset-inline-start:10px!important;inset-inline-end:auto!important;left:auto;right:auto;width:auto!important;max-width:60%!important;padding:4px 10px!important;font-size:12px!important;line-height:1.4!important;white-space:normal!important}
+/* journal: «اقرأ المقال» readable on light cards */
+html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx) body main .jx-go{color:#B4262D!important}
+@media (max-width:760px){
+/* offers: 16px title→content, ≤32px between blocks */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main #plxXo>*{margin-top:24px!important;margin-bottom:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main #plxXo>.xo-fl{margin-top:8px!important;padding-bottom:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main #plxXo .sh-rh{margin-bottom:16px!important;padding-bottom:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main #plxXo .sh-rh>p{margin-bottom:0!important}
+/* service: «خطط وقسّط التكلفة» is a link → a plain link line, not a pill */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main:has(.sv-tabs-sec) .sec-head>a.link{border:0!important;background:none!important;box-shadow:none!important;padding:4px 0!important;min-height:0!important;border-radius:0!important;text-decoration:underline!important;text-underline-offset:4px;font-weight:600!important}
+/* BMI activity: equal 2-column grid, no number chips (rule 43) */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main .bm-act{grid-template-columns:1fr 1fr!important;gap:8px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main .bm-act>button{width:auto!important;min-width:0!important;justify-content:center!important;text-align:center!important;padding:10px 8px!important;line-height:1.4!important;white-space:normal!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main .bm-act>button>i{display:none!important}
+/* booking sheet: service tabs wrap into an equal grid (no sideways scroll inside the sheet) */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .bk-tabs{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;overflow:visible!important;flex-wrap:wrap!important;scroll-snap-type:none!important;padding-inline:0!important;margin-inline:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .bk-tabs>*{width:auto!important;min-width:0!important;margin:0!important;justify-content:center!important;text-align:center!important;white-space:nowrap!important;overflow:hidden;text-overflow:clip}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .bk-tabs>.mx-lone{grid-column:1 / -1!important}
+}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .pdp-info .pdp-price :is(b,strong,span:not(.riyal)){color:inherit!important}
+@media (max-width:760px){
+/* BMI steppers: the number is never clipped («3C» → «30») */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main .bm-in{display:grid!important;grid-template-columns:30px minmax(44px,1fr) 30px!important;align-items:center!important;gap:2px!important;padding-inline:4px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main .bm-in>input{width:100%!important;min-width:44px!important;padding:0!important;text-align:center!important;font-size:17px!important;letter-spacing:0!important;overflow:visible!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main .bm-in>button{width:30px!important;min-width:0!important;padding:0!important}
+}
+/* V18e: account contrast — «وقّع الآن» (light) and the value label on the mint chart point (dark) */
+html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx) body #acct .pp-pill.warn{color:#7A4A00!important;border-color:rgba(122,74,0,.35)!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body #acct .pp-plot .pp-pt>em{color:#0E3A33!important}
+/* checkout steps: no numbered circles (rule 43) — the step label stays */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .ck-n>b{display:none!important}
+/* V18e: clinic card — a real clinic photo instead of the drawn map tile (every width) */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .clinic>.map{background:url("media/rebody/images/12-Service-Cards/aesthetic-consultation-800.webp") center 30%/cover no-repeat!important;-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent);mask-image:linear-gradient(to bottom,#000 70%,transparent)}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body .clinic>.map>*{display:none!important}
+@media (max-width:760px){
+html:not(#hj):not(#hj2):not(#hj3):not(#mx) body main .mx-morebtn{margin-bottom:24px!important}
+}
+/* owner 13 Dec: on mobile the hero shows title + buttons only (no paragraph, no CQC/results/appointments facts line) */
+@media (max-width:760px){
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body .hero.hx .hx-copy>p,html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body .hero.hx .hx-copy .hx-facts{display:none!important}
+}
+
+/* owner 13 Dec: home banner videos blend into the background (fade, no hard edges) */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #plxHx .hr-row>.hr-b{background:transparent!important;box-shadow:none!important;border:0!important}
+@media (min-width:761px){
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #plxHx .hr-row>.hr-b>video.hr-v{border-radius:0!important;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%,#000 93%,transparent 100%),linear-gradient(180deg,transparent 0,#000 14%,#000 82%,transparent 100%)!important;-webkit-mask-composite:source-in!important;mask-image:linear-gradient(90deg,transparent 0,#000 34%,#000 93%,transparent 100%),linear-gradient(180deg,transparent 0,#000 14%,#000 82%,transparent 100%)!important;mask-composite:intersect!important}
+html[dir="rtl"]:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #plxHx .hr-row>.hr-b>video.hr-v{-webkit-mask-image:linear-gradient(270deg,transparent 0,#000 34%,#000 93%,transparent 100%),linear-gradient(180deg,transparent 0,#000 14%,#000 82%,transparent 100%)!important;mask-image:linear-gradient(270deg,transparent 0,#000 34%,#000 93%,transparent 100%),linear-gradient(180deg,transparent 0,#000 14%,#000 82%,transparent 100%)!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #plxHx .hr-row>.hr-b .hr-bt{z-index:2}
+}
+@media (max-width:760px){
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #plxHx .hr-row>.hr-b>video.hr-v{height:210px!important;max-height:210px!important;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 62%,transparent 100%),linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%)!important;-webkit-mask-composite:source-in!important;mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 62%,transparent 100%),linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%)!important;mask-composite:intersect!important}
+}
+
+/* ===================== V18e footer (owner 13 Dec «الفوتر محتاج تحسين وتنظيم») — phones only; desktop keeps its footer ===================== */
+footer .mx-ftline,footer .mx-fthome,footer .mx-ftct{display:none}
+@media (max-width:760px){
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body footer{padding-bottom:calc(56px + 28px + env(safe-area-inset-bottom,0px))!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body footer>.wrap{padding-inline:16px!important;padding-top:24px!important;display:flex!important;flex-direction:column!important;gap:20px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body footer>.wrap>*{margin:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body footer :is(.ft-news,.ft-lic,.mx-ftorig,#ftHours){display:none!important}
+/* brand + one line */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body footer .fgrid2.plx-acc{display:flex!important;flex-direction:column!important;gap:0!important;padding:0!important;border:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body footer .fgrid2.plx-acc>div:first-child{display:contents!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body footer .fgrid2.plx-acc .logo{order:0;width:128px!important;max-width:128px!important;height:auto!important;margin:0 auto 6px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body footer .mx-ftline{display:block!important;order:1;margin:0 0 16px!important;text-align:center!important;font-size:14px!important;line-height:1.6!important;opacity:.75}
+/* nav: «الرئيسية» row + accordions, plain rows with dividers */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body footer .mx-fthome{display:flex!important;order:2;align-items:center;min-height:48px;font-size:16px;font-weight:600;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);color:inherit!important;text-decoration:none}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body footer .fgrid2.plx-acc>.plx-ftc{order:3;border:0!important;border-bottom:1px solid rgba(255,255,255,.12)!important;padding:0!important;margin:0!important;background:none!important;box-shadow:none!important;border-radius:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body footer .fgrid2.plx-acc>.plx-ftc.mx-more{order:4}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body footer .fgrid2.plx-acc>.plx-ftc>h6{display:flex!important;align-items:center!important;justify-content:space-between!important;min-height:48px!important;margin:0!important;padding:0!important;font-size:16px!important;font-weight:600!important;cursor:pointer;border:0!important;background:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body footer .fgrid2.plx-acc>.plx-ftc>h6::before{content:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body footer .fgrid2.plx-acc>.plx-ftc>h6::after{content:""!important;display:block!important;width:8px!important;height:8px!important;border:solid currentColor!important;border-width:0 2px 2px 0!important;transform:rotate(45deg) translateY(-2px)!important;transition:transform .2s;opacity:.7;margin:0!important;background:none!important;font-size:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body footer .fgrid2.plx-acc>.plx-ftc.plx-open>h6::after{transform:rotate(-135deg) translateY(-2px)!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body footer .fgrid2.plx-acc>.plx-ftc>ul{display:none!important;grid-template-columns:1fr!important;flex-direction:column!important;gap:0!important;padding:0 0 8px!important;margin:0!important;columns:auto!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body footer .fgrid2.plx-acc>.plx-ftc.plx-open>ul{display:flex!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body footer .fgrid2.plx-acc>.plx-ftc>ul>li{margin:0!important;padding:0!important;border:0!important;border-top:1px solid rgba(255,255,255,.07)!important;background:none!important;width:100%!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body footer .fgrid2.plx-acc>.plx-ftc>ul>li :is(a,button){display:flex!important;align-items:center!important;justify-content:flex-start!important;width:100%!important;min-height:44px!important;padding:0 12px!important;margin:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;font-size:15px!important;font-weight:400!important;text-align:start!important;color:inherit!important;opacity:.85;white-space:normal!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body footer .mx-morebtn{display:none!important}
+/* contact block */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body footer .mx-ftct{display:flex!important;order:5;flex-direction:column;gap:0;margin-top:20px}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body footer .mx-ftct>h6{margin:0 0 6px!important;font-size:16px!important;font-weight:600!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body footer .mx-ftct>.mx-ftr{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.07);color:inherit;text-decoration:none;font-size:15px;line-height:1.5}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body footer .mx-ftct>.mx-ftr>svg{flex:none;opacity:.8}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body footer .mx-ftct>.mx-ftr>bdi{margin-inline-start:auto;font-weight:600;letter-spacing:.02em}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body footer .mx-ftct small{font-size:14px;opacity:.75}
+/* payments + promises: compact, no box */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body footer .plx-ftx{padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body footer .plx-ftx .fx-pay{padding:0!important;border:0!important;background:none!important;box-shadow:none!important;width:100%!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body footer .plx-ftx .fx-pay>h6{margin:0 0 10px!important;font-size:16px!important;font-weight:600!important;text-align:start!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body footer .plx-ftx .fx-pl{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:6px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body footer .plx-ftx .fx-pl>*{min-width:0!important;height:32px!important;min-height:0!important;padding:0 4px!important;font-size:11px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body footer .plx-ftx .fx-pl>* :is(img,svg){max-height:16px!important;max-width:100%!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body footer .plx-ftx .fx-pay>ul{margin-top:10px!important;gap:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body footer .plx-ftx .fx-pay>ul>li{min-height:36px!important;padding:4px 0!important;font-size:14px!important}
+/* social + legal */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body footer .plx-soc{justify-content:center!important;padding:0!important;border:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body footer .legal{display:flex!important;flex-direction:column!important;align-items:center!important;gap:4px!important;padding:16px 0 0!important;border-top:1px solid rgba(255,255,255,.12)!important;text-align:center!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body footer .legal .mx-legal2{white-space:nowrap!important}
+}
+@media (max-width:760px){
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body footer .fgrid2.plx-acc .logo{order:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body footer .mx-ftline{order:1!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body footer .mx-fthome{order:2!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body footer .fgrid2.plx-acc>.plx-ftc{order:3!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body footer .fgrid2.plx-acc>.plx-ftc.mx-more{order:4!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body footer .fgrid2.plx-acc>.mx-ftct{order:5!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body footer .mx-ftct>.mx-ftr>span{text-align:start!important}
+}
+@media (max-width:760px){
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body footer .mx-fthome{align-self:stretch!important;width:100%!important;box-sizing:border-box}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body footer .mx-ftct>h6::after,html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body footer .mx-ftct>h6::before{content:none!important;display:none!important}
+}
+@media (max-width:760px){
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body footer>.wrap{gap:16px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body footer .mx-ftct{margin-top:12px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body footer .legal{padding-top:8px!important}
+}
+/* ===================== V18e-2 (هالة) ===================== */
+@media (max-width:760px){
+/* BMI InBody band: picture on top (≤200px, fades), text under it — never on the photo */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body main .bm-ib{display:flex!important;flex-direction:column!important;min-height:0!important;height:auto!important;padding:0!important;overflow:hidden!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body main .bm-ib>img{position:static!important;inset:auto!important;transform:none!important;width:100%!important;height:200px!important;max-height:200px!important;object-fit:cover!important;object-position:center 30%!important;opacity:1!important;-webkit-mask-image:linear-gradient(to bottom,#000 65%,transparent)!important;mask-image:linear-gradient(to bottom,#000 65%,transparent)!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body main .bm-ib>div{position:static!important;inset:auto!important;transform:none!important;background:none!important;padding:8px 16px 20px!important;text-align:center!important;max-width:none!important;width:auto!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body main .bm-ib>div>small{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body main .bm-ib::before,html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body main .bm-ib::after{content:none!important;display:none!important}
+/* BMI steppers: − field + fit inside the box */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body main .bm-in{grid-template-columns:26px minmax(0,1fr) 26px!important;gap:0!important;padding-inline:2px!important;box-sizing:border-box!important;overflow:hidden!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body main .bm-in>input{min-width:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body main .bm-in>button{width:26px!important}
+/* «كيف نحسبها؟»: plain divider list, no numbered circles (rule 43) */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body main .bm-hw{display:flex!important;flex-direction:column!important;gap:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body main .bm-hw>div{border:0!important;border-bottom:1px solid rgba(127,127,127,.22)!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding:12px 0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body main .bm-hw>div:last-child{border-bottom:0!important}
+}
+/* every width: no numbered circles in «كيف نحسبها؟» */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body main .bm-hw>div>i{display:none!important}
+@media (max-width:760px){
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body main .bm-ib>div,html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body main .bm-ib>div>*{margin-top:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body main .bm-ib>div{padding-top:16px!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:10px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body main .bm-ib>img{-webkit-mask-image:linear-gradient(to bottom,#000 75%,transparent)!important;mask-image:linear-gradient(to bottom,#000 75%,transparent)!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body main .bm-ib h2{color:#F4F1EA!important;text-shadow:none!important;font-size:22px!important;line-height:1.4!important}
+}
+/* V18e-3: «Mifflin-St Jeor» on one line */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body bdi.mx-nw{white-space:nowrap!important;unicode-bidi:isolate}
+
+/* ===================== ACCT2 — Noon-style account hub on phones (desktop unchanged) ===================== */
+#acct .mx-ah,#acct .mx-aback,#mxHelp{display:none}
+@media (max-width:760px){
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #acct{--ag:rgba(255,255,255,.045);--al:rgba(255,255,255,.09);--am:rgba(237,235,228,.62);--ar:#E0565D}
+html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #acct{--ag:#fff;--al:rgba(14,58,51,.10);--am:rgba(14,58,51,.6);--ar:#C8323A}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #acct .ppx>header.pp-top,html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #acct .ppx>nav.pp-nav{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #acct:not(.mx-adet) .ppx{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #acct.mx-adet .mx-ah{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #acct:not(.mx-adet) .mx-ah{display:flex!important;flex-direction:column;gap:16px;padding:16px 16px 120px;box-sizing:border-box}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #acct.mx-adet .mx-aback{display:flex!important;align-items:center;gap:8px;min-height:44px;margin:8px 16px 0;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #acct.mx-adet .mx-aback::before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg)}
+html[dir="rtl"]:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #acct.mx-adet .mx-aback::before{transform:rotate(-45deg)}
+html[dir="ltr"]:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #acct.mx-adet .mx-aback::before{transform:rotate(135deg)}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #acct .mx-ag{background:var(--ag);border:0;border-radius:16px;padding:0 14px;margin:0;color:inherit;font:inherit;text-align:start;box-shadow:none}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #acct .mx-agh{margin:8px 0 -6px;font-size:15px;font-weight:600;color:var(--am)}
+/* profile */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #acct .mx-apf{display:flex;align-items:center;gap:12px;padding:16px 14px}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #acct .mx-aav{flex:none;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;color:var(--ar);background:color-mix(in srgb,var(--ar) 14%,transparent)}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #acct .mx-apt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #acct .mx-apt b{font-size:18px;font-weight:600;line-height:1.4}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #acct .mx-apt small{font-size:14px;color:var(--am);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #acct .mx-aed{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--al);background:none;color:inherit;display:flex;align-items:center;justify-content:center;cursor:pointer}
+/* two tiles */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #acct .mx-atl{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #acct .mx-at{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:14px;min-height:120px;cursor:pointer}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #acct .mx-at>b{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #acct .mx-at>b>svg{color:var(--ar)}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #acct .mx-ath{display:flex;gap:6px}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #acct .mx-ath img{width:44px;height:44px;border-radius:10px;object-fit:contain;background:#fff;padding:3px;box-sizing:border-box}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #acct .mx-aem{font-size:14px;color:var(--am);line-height:1.5}
+/* rows */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #acct .mx-ar{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:6px 0;margin:0;border:0;border-bottom:1px solid var(--al);background:none;color:inherit;font:inherit;font-size:16px;text-align:start;cursor:pointer;box-sizing:border-box}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #acct .mx-ag>.mx-ar:last-child{border-bottom:0}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #acct .mx-ar>svg{flex:none;opacity:.8}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #acct .mx-al{flex:1;min-width:0}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #acct .mx-av{font-size:14px;color:var(--am);white-space:nowrap}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #acct .mx-ach{flex:none;width:7px;height:7px;border:solid currentColor;border-width:0 1.8px 1.8px 0;opacity:.5;transform:rotate(135deg)}
+html[dir="ltr"]:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #acct .mx-ach{transform:rotate(-45deg)}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #acct .mx-aflag{flex:none;width:20px;text-align:center;font-size:17px}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #acct .mx-aout{color:var(--ar);font-weight:600}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #acct .mx-aout>svg{opacity:1}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #acct .mx-aseg{display:inline-flex;border:1px solid var(--al);border-radius:999px;padding:2px}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #acct .mx-aseg>button{min-height:34px;padding:0 12px;border:0;border-radius:999px;background:none;color:inherit;font:inherit;font-size:14px;cursor:pointer}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #acct .mx-aseg>button[aria-pressed="true"]{background:var(--ar);color:#fff;font-weight:600}
+/* bottom */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #acct .mx-apol{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;font-size:14px;margin-top:4px}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #acct .mx-apol a{color:var(--am);text-decoration:underline;text-underline-offset:3px;min-height:32px;display:inline-flex;align-items:center}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #acct .mx-asoc{display:flex;justify-content:center;gap:12px}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #acct .mx-asoc a{width:44px;height:44px;border-radius:50%;border:1px solid var(--al);display:flex;align-items:center;justify-content:center;color:inherit}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #acct .mx-acp{text-align:center;font-size:13px;color:var(--am);margin:0}
+/* floating help above the tab bar */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #mxHelp:not([hidden]){display:inline-flex;position:fixed;z-index:79;inset-inline-end:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:#C8323A;color:#fff;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+}
+@media (max-width:760px){
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #acct:not(.mx-adet) .mx-ah{width:100%!important;max-width:100%!important;padding:16px 0 120px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #acct .mx-ah>*,html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #acct .mx-atl>*{min-width:0!important;max-width:100%!important;box-sizing:border-box}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #acct .mx-at{overflow:hidden}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #acct.mx-adet .mx-aback{margin-inline:0!important}
+}
+@media (max-width:760px){html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2) body #acct:not(.mx-adet) .mx-ah{padding-bottom:16px!important}}
+
+/* V18e (flicker loops): «3 أيام» stays on one line inside footer promise links without changing their text (shop-x owns that text) */
+footer .sx-fta span.mx-nw{white-space:nowrap}

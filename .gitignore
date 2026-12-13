@@ -1,0 +1,5 @@
+.DS_Store
+*.zip
+ba-local.js
+_private/
+assets/data/sa-d-*.json

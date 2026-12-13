@@ -1,0 +1,114 @@
+/* nav-x.css — mobile floating tab bar (owner 13 Dec) */
+#rbTab{display:none}
+@media (max-width:760px){
+html:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6):not(#n7):not(#n8):not(#n9):not(#n10):not(#n11):not(#n12) body div.mbar.mbar{display:none!important}
+#rbTab{position:fixed;z-index:80;inset-inline:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));height:62px;display:flex;align-items:center;justify-content:space-between;gap:4px;padding:0 8px;border-radius:999px;background:rgba(16,36,30,.86);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);border:1px solid rgba(255,255,255,.08);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+html[data-theme="light"] #rbTab,html.light #rbTab,body.light #rbTab{background:rgba(255,255,255,.9);border-color:rgba(0,0,0,.06);box-shadow:0 10px 30px rgba(0,0,0,.12)}
+#rbTab .rbt{position:relative;flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:8px;height:46px;min-width:46px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .25s ease,padding .25s ease,color .25s ease}
+#rbTab .rbt i{display:flex;width:24px;height:24px}
+#rbTab .rbt svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#rbTab .rbt span{display:none;white-space:nowrap}
+#rbTab .rbt.on{background:#c8403f;color:#fff;padding:0 18px}
+#rbTab .rbt.on span{display:inline}
+#rbTab .rbt:focus-visible{outline:2px solid rgba(255,255,255,.6);outline-offset:2px}
+#rbTab .rbt-n{position:absolute;top:4px;inset-inline-end:4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#c8403f;color:#fff;font-size:11px;font-style:normal;font-weight:700;line-height:18px;text-align:center}
+#rbTab .rbt.on .rbt-n{background:#fff;color:#c8403f}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#mx2):not(#mx3):not(#nvx) body{padding-bottom:0!important}
+html:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6):not(#n7):not(#n8):not(#n9):not(#n10):not(#n11):not(#n12) body>footer{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))!important;margin-bottom:0!important}
+html:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6):not(#n7):not(#n8):not(#n9):not(#n10):not(#n11):not(#n12) body>footer *:last-child{margin-bottom:0!important}
+}
+@media (max-width:760px){#rbTab.over{z-index:310}}
+/* mobile header: logo centred; search + cart live in the tab bar; dark/light toggle */
+.rb-theme{display:none}
+@media (max-width:760px){
+html:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6):not(#n7):not(#n8):not(#n9):not(#n10):not(#n11):not(#n12) body header.hdr :is(#hSearch,#hCart){display:none!important}
+html:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6):not(#n7):not(#n8):not(#n9):not(#n10):not(#n11):not(#n12) body header.hdr>.wrap{position:relative!important}
+html:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6):not(#n7):not(#n8):not(#n9):not(#n10):not(#n11):not(#n12) body header.hdr>.wrap>a.logo{position:absolute!important;left:50%!important;right:auto!important;top:50%!important;transform:translate(-50%,-50%)!important;margin:0!important;z-index:1}
+html:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6):not(#n7):not(#n8):not(#n9):not(#n10):not(#n11):not(#n12) body header.hdr .rb-theme{display:flex!important;flex:none!important;visibility:visible!important;opacity:1!important;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
+.rb-theme svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+}
+/* the tab bar steps aside while any sheet/modal is open (region sheet lives inside the sticky header) */
+@media (max-width:760px){
+html:has(header details.dd[open]) #rbTab,html:has(#modal.open) #rbTab,html:has(#modal:not([hidden]):not(.modal)) #rbTab,html:has(#plxDv:not([hidden])) #rbTab,html:has(#drawer.open) #rbTab,html:has(#srch.open) #rbTab{display:none!important}
+/* side menu: compact sizes */
+html:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6):not(#n7):not(#n8):not(#n9):not(#n10):not(#n11):not(#n12) body #mnav{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+html:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6):not(#n7):not(#n8):not(#n9):not(#n10):not(#n11):not(#n12) body #mnav :is(summary,.mn-h,.mn-top>a,details>summary){font-size:17px!important;min-height:50px!important;padding-block:10px!important;line-height:1.4!important}
+html:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6):not(#n7):not(#n8):not(#n9):not(#n10):not(#n11):not(#n12) body #mnav details a,html:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6):not(#n7):not(#n8):not(#n9):not(#n10):not(#n11):not(#n12) body #mnav li a{font-size:15px!important;min-height:44px!important;padding-block:8px!important}
+html:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6):not(#n7):not(#n8):not(#n9):not(#n10):not(#n11):not(#n12) body #mnav .btn{min-height:46px!important;height:46px!important;font-size:15px!important;padding-block:0!important}
+}
+@media (max-width:760px){
+html:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6):not(#n7):not(#n8):not(#n9):not(#n10):not(#n11):not(#n12) body #modal #bkStep{overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-y!important;min-height:0!important;overscroll-behavior:contain!important}
+html:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6):not(#n7):not(#n8):not(#n9):not(#n10):not(#n11):not(#n12) body #modal #bkStep :is(.opts,.bk-tabs,.opt){touch-action:pan-y!important}
+}
+/* clinic «زورونا»: the old dark-map filter (invert) must not touch the real clinic photo that replaced the map */
+html:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6):not(#n7):not(#n8):not(#n9):not(#n10):not(#n11):not(#n12) body main .map{filter:none!important}
+/* «أهدِ الثقة / بطاقات الهدايا»: there is no gift-card product yet, so the promo card is hidden (no dead ends) */
+html:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6):not(#n7):not(#n8):not(#n9):not(#n10):not(#n11):not(#n12) body main .gift:has(>.in){display:none!important}
+/* mobile header mirrors by language: menu button at the start side, theme + language at the end side, logo centred */
+@media (max-width:760px){
+html:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6):not(#n7):not(#n8):not(#n9):not(#n10):not(#n11):not(#n12) body header.hdr>.wrap{display:flex!important;align-items:center!important;justify-content:space-between!important}
+html:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6):not(#n7):not(#n8):not(#n9):not(#n10):not(#n11):not(#n12) body header.hdr>.wrap>.cta{order:1!important;margin:0!important}
+html:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6):not(#n7):not(#n8):not(#n9):not(#n10):not(#n11):not(#n12) body header.hdr>.wrap>.hctl{order:3!important;margin-inline-start:auto!important;margin-inline-end:0!important}
+}
+@media (max-width:760px){
+html[dir]:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6):not(#n7):not(#n8):not(#n9):not(#n10):not(#n11):not(#n12):not(#n13) body header.hdr>.wrap{position:relative!important}
+html[dir]:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6):not(#n7):not(#n8):not(#n9):not(#n10):not(#n11):not(#n12):not(#n13) body header.hdr>.wrap>a.logo{position:absolute!important;left:50%!important;right:auto!important;inset-inline-start:auto;top:50%!important;transform:translate(-50%,-50%)!important;margin:0!important}
+/* call / WhatsApp buttons: label + number always fit inside the button */
+html[dir]:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6):not(#n7):not(#n8):not(#n9):not(#n10):not(#n11):not(#n12):not(#n13) body main :is(a[href^="tel:"],a[href*="wa.me"]):is(.btn,[class*="btn"]){min-width:0!important;max-width:100%!important;padding-inline:12px!important;font-size:14px!important;gap:6px!important;white-space:nowrap!important;overflow:hidden!important;justify-content:center!important}
+}
+/* no sideways page movement on mobile (owner 13 Dec 16:53) */
+@media (max-width:1023px){
+html,body{overflow-x:clip!important;max-width:100%!important;overscroll-behavior-x:none!important}
+@supports not (overflow:clip){html,body{overflow-x:hidden!important}}
+#mnav,#mnav *,footer,main,header{max-width:100vw}
+#mnav,main,footer{overflow-x:clip!important}
+}
+/* devices: goal + device pills as one sideways-scroll row (owner 13 Dec 17:29) */
+@media (max-width:1023px){
+html:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6):not(#n7):not(#n8):not(#n9):not(#n10):not(#n11):not(#n12):not(#n13) body .dxs-groups>div,
+html:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6):not(#n7):not(#n8):not(#n9):not(#n10):not(#n11):not(#n12):not(#n13) body .dxs-nav .dxs-navin{display:flex!important;flex-wrap:nowrap!important;grid-template-columns:none!important;gap:8px!important;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y;margin-inline:-16px!important;padding:4px 16px!important;width:auto!important;max-width:none!important;scroll-padding-inline:16px}
+html:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6):not(#n7):not(#n8):not(#n9):not(#n10):not(#n11):not(#n12):not(#n13) body .dxs-groups>div::-webkit-scrollbar,
+html:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6):not(#n7):not(#n8):not(#n9):not(#n10):not(#n11):not(#n12):not(#n13) body .dxs-nav .dxs-navin::-webkit-scrollbar{display:none}
+html:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6):not(#n7):not(#n8):not(#n9):not(#n10):not(#n11):not(#n12):not(#n13) body .dxs-groups>div>a,
+html:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6):not(#n7):not(#n8):not(#n9):not(#n10):not(#n11):not(#n12):not(#n13) body .dxs-nav .dxs-navin>a{flex:0 0 auto!important;width:auto!important;min-width:0!important;height:44px!important;padding:0 18px!important;white-space:nowrap!important;scroll-snap-align:start;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;font-size:15px!important}
+html:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6):not(#n7):not(#n8):not(#n9):not(#n10):not(#n11):not(#n12):not(#n13) body .dxs-groups,html:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6):not(#n7):not(#n8):not(#n9):not(#n10):not(#n11):not(#n12):not(#n13) body .dxs-nav{overflow:visible!important}
+}
+/* hero title second word: solid, no outline stroke (owner 13 Dec 17:31) */
+html:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6) body .hx-t :is(.outline,.o,em,.ol){-webkit-text-stroke:0!important;color:#16755A!important;-webkit-text-fill-color:#16755A!important;background:none!important;text-shadow:none!important;filter:none!important}
+html[data-theme="dark"]:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6) body .hx-t :is(.outline,.o,em,.ol){color:#7FE0B8!important;-webkit-text-fill-color:#7FE0B8!important}
+/* device page «خدمات أخرى قد تهمك»: grid container shares the .dxs-svc pill class; its red hover stuck on touch (owner 13 Dec 18:10) */
+html:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6):not(#n7) body div.dxs-svc,html:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6):not(#n7) body div.dxs-svc:hover,html:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6):not(#n7) body div.dxs-svc:active{background:none!important;border:0!important;border-radius:0!important;padding:0!important;color:inherit!important;box-shadow:none!important;transform:none!important}
+/* service page price cards: buttons inset from card edge (13 Dec) */
+html:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6):not(#n7):not(#n8):not(#n9):not(#n10):not(#n11):not(#n12):not(#n13):not(#n14) body main .sv-prices>.sv-pc .sv-pa{padding:0 14px 14px!important;box-sizing:border-box!important;width:100%!important;gap:10px!important}
+/* service page tabs: one sideways-scroll strip (owner 13 Dec 20:05) */
+@media (max-width:1023px){
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15) body .sv-tabbar{display:flex!important;flex-wrap:nowrap!important;grid-template-columns:none!important;gap:8px!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-snap-type:x proximity;margin-inline:-16px!important;padding:4px 16px!important;scroll-padding-inline:16px;width:auto!important;max-width:none!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15) body .sv-tabbar::-webkit-scrollbar{display:none}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15) body .sv-tabbar>:is(button,a),html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15) body .sv-tabbar>:is(.px-span2,.px-span3){flex:0 0 auto!important;grid-column:auto!important;width:auto!important;min-width:0!important;height:40px!important;padding:0 18px!important;white-space:nowrap!important;scroll-snap-align:start}
+}
+/* dark theme: hero title always light */
+html[data-theme="dark"]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15) body .hero.hx h1.hx-t,html[data-theme="dark"]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15) body .hero.hx h1.hx-t *{color:#EAF2EE!important;-webkit-text-fill-color:#EAF2EE!important;-webkit-text-stroke:0!important;background:none!important}
+/* ticker keeps moving on every page (owner 13 Dec 20:08); CSS animation writes no DOM mutations */
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #marq.plx-mqcss{animation:plxMq 38s linear infinite!important;animation-play-state:running!important}
+@media (prefers-reduced-motion:reduce){html:not(#q1):not(#q2):not(#q3):not(#q4) body #marq.plx-mqcss{animation-duration:90s!important}}
+/* home hero copy above any banner fade layer (iOS) */
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15) body .hero.hx .hx-copy{position:relative!important;z-index:5!important;isolation:isolate}
+/* PDP: «طريقة الاستخدام» pill under gallery removed — it lives in the tab strip (owner 20:23) */
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15) body .pdp-quick{display:none!important}
+/* footer tagline centred, slightly larger */
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15) body footer .mx-ftline{text-align:center!important;font-size:15px!important}
+/* shop banner scenes: keep products in view */
+@media (max-width:760px){
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15) body #phx .phx-bn-hero.px-img[data-pxbg$="-pl"]{background-position:22% 35%,center!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15) body #phx .phx-bn-hero.px-img:not([data-pxbg$="-pl"]){background-position:78% 35%,center!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15) body #phx .phx-bn-mini.px-img{background-position:center 20%,center!important;background-size:135% auto,auto!important}
+}
+@media (min-width:761px){
+html[dir=rtl]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15) body #phx .phx-bn-mini.px-img{background:var(--px-bg) left 30% / auto 135% no-repeat,var(--tone)!important}
+html[dir=ltr]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15) body #phx .phx-bn-mini.px-img{background:var(--px-bg) right 30% / auto 135% no-repeat,var(--tone)!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15) body #phx .phx-bn-mini.px-img .phx-bt{background:none!important}
+}
+/* desktop short product rows fill the full width (owner: no empty space) */
+@media (min-width:1024px){html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15) body main .ofx-pfit{grid-template-columns:repeat(auto-fill,minmax(220px,260px))!important}html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15) body main .ofx-pfit:has(>:nth-child(3)){grid-template-columns:repeat(auto-fit,minmax(220px,1fr))!important}html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15) body main .ofx-pfit:has(>:nth-child(3))>*{max-width:none!important;width:auto!important}}
+/* home page: no delivery line on cards (owner 21:02) */
+html[data-page="home"]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15) body main .ofx-dl{display:none!important}

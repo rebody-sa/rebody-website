@@ -1,0 +1,385 @@
+/* =====================================================================
+   Rebody Shop (#prime) home — Dr. Nutrition-style layout (13 Dec 2026, طارق). Pairs with prime-home.js.
+   Thmanyah only (inherits; no font-family here). Logical properties for AR/EN. Dark = default, light via html[data-theme=light].
+   Selectors carry extra :not(#id) weight because older layers use very strong selectors.
+   ===================================================================== */
+/* the old #prime body stays in the DOM (app.js cart buttons + detail window live there) but is not shown */
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #primeSec>.wrap:has(>#phx)>:not(#phx):not(.px-note){display:none!important}
+/* owner order: WhatsApp banner, then the footer — the shared consult banner would sit right under it */
+html[data-page="prime"]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body:has(#phx) #plx-b3{display:none!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx{display:block;--ph-tx:#EEF5F1;--ph-mu:rgba(238,245,241,.72);--ph-card:rgba(255,255,255,.045);--ph-line:rgba(255,255,255,.09);--ph-glow:rgba(114,196,161,.20);color:var(--ph-tx);margin-block-end:56px}
+html[data-theme="light"]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx{--ph-tx:#0F2A23;--ph-mu:#4E625A;--ph-card:#FFFFFF;--ph-line:rgba(14,58,51,.11);--ph-glow:rgba(22,87,76,.10)}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx *{box-sizing:border-box}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx img{display:block;max-width:100%}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-sec{margin-block-start:56px!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-h{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-block-end:16px}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-h h2{margin:0!important;font-size:clamp(26px, 1.2vw + 16px, 34px)!important;font-weight:700!important;line-height:1.3!important;letter-spacing:0!important;text-transform:none!important;white-space:nowrap;overflow:hidden;color:var(--ph-tx)!important;min-width:0;flex:1;text-align:start!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-h3{margin:28px 0 12px!important;font-size:20px!important;font-weight:700!important;line-height:1.4!important;letter-spacing:0!important;color:var(--ph-tx)!important}
+
+/* ---------- banners (hero slides, side minis, full promo, halves, WhatsApp): 70% picture / 30% text, fade, no seam ---------- */
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bn{--tone:#134A40;--tone2:#1B6656;position:relative;display:block;overflow:hidden;border-radius:22px;background:radial-gradient(70% 90% at var(--gx,72%) 55%, var(--tone2) 0%, var(--tone) 70%);color:#fff;text-decoration:none;isolation:isolate;height:100%}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx[dir="ltr"] .phx-bn{--gx:28%}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bn::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx[dir="ltr"] .phx-bn::before{background:linear-gradient(to right, var(--tone) 0%, var(--tone) 26%, transparent 46%)}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx[dir="rtl"] .phx-bn::before{background:linear-gradient(to left, var(--tone) 0%, var(--tone) 26%, transparent 46%)}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-stage{position:absolute;inset-block:0;inset-inline-end:0;width:70%;display:flex;align-items:flex-end;justify-content:center;padding:18px 3% 14px;z-index:0}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx[dir="rtl"] .phx-stage{-webkit-mask-image:linear-gradient(to right, #000 70%, transparent 100%);mask-image:linear-gradient(to right, #000 70%, transparent 100%)}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx[dir="ltr"] .phx-stage{-webkit-mask-image:linear-gradient(to left, #000 70%, transparent 100%);mask-image:linear-gradient(to left, #000 70%, transparent 100%)}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-stage img{flex:0 0 auto;height:86%;width:auto;max-width:46%;object-fit:contain;margin-inline:-3%;filter:drop-shadow(0 18px 22px rgba(0,0,0,.35));position:relative;z-index:calc(10 - var(--i))}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-stage[data-n="2"] img:nth-child(2){height:76%}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-stage[data-n="3"] img{max-width:36%}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-stage[data-n="3"] img:nth-child(1),html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-stage[data-n="3"] img:nth-child(3){height:72%}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-stage[data-n="4"] img,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-stage[data-n="5"] img{max-width:28%;height:70%}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-stage[data-n="4"] img:nth-child(2),html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-stage[data-n="5"] img:nth-child(3){height:84%}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bt{position:absolute;inset-block:0;inset-inline-start:0;width:34%;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:10px;padding:28px;padding-inline-end:0;text-align:start}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bt :is(h1,h2,h3,b){margin:0!important;color:inherit!important;font-weight:700!important;line-height:1.25!important;letter-spacing:0!important;text-transform:none!important;white-space:nowrap;overflow:hidden;max-width:100%;display:block}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bn-hero .phx-bt :is(h1,h2){font-size:clamp(24px, 1.6vw + 12px, 38px)!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bs{font-size:15px;line-height:1.6;opacity:.86;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bs.phx-bs-m{display:none}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-cta{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 18px;border-radius:999px;background:#C8403F;color:#fff;font-size:14px;font-weight:700;white-space:nowrap;margin-block-start:4px;transition:transform .25s}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bn:hover .phx-cta,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-fill:hover .phx-cta{transform:translateY(-2px)}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bn:focus-visible{outline:2px solid #C8403F;outline-offset:3px}
+
+/* tones (brand colours, dark) */
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-sl:nth-child(2) .phx-bn{--tone:#5A1F27;--tone2:#7E2E38}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-sl:nth-child(3) .phx-bn{--tone:#0F3B33;--tone2:#1F6A57}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-sl:nth-child(4) .phx-bn{--tone:#4A1D24;--tone2:#6E2A33}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-sl:nth-child(5) .phx-bn{--tone:#123E36;--tone2:#25705C}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-side .phx-bn:nth-child(2){--tone:#5B2A1E;--tone2:#80402C}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-halves .phx-bn:nth-child(2){--tone:#4F1E25;--tone2:#742C35}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bn-wa{--tone:#0E3A33;--tone2:#1A6152}
+/* light theme: light tones, dark text */
+html[data-theme="light"]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bn{--tone:#E0F6EC;--tone2:#F4FBF7;color:#0F2A23}
+html[data-theme="light"]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-sl:nth-child(2) .phx-bn,html[data-theme="light"]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-sl:nth-child(4) .phx-bn,html[data-theme="light"]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-halves .phx-bn:nth-child(2){--tone:#F6E4E5;--tone2:#FDF6F6}
+html[data-theme="light"]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-side .phx-bn:nth-child(2){--tone:#FCE6DD;--tone2:#FFF6F1}
+html[data-theme="light"]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-sl:nth-child(3) .phx-bn,html[data-theme="light"]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-sl:nth-child(5) .phx-bn,html[data-theme="light"]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bn-wa{--tone:#DDEFE6;--tone2:#F3FAF6}
+html[data-theme="light"]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-stage img{filter:drop-shadow(0 16px 18px rgba(14,58,51,.22))}
+html[data-theme="light"]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-cta{background:#B5383A}
+
+/* ---------- 1. hero: slider (2/3) + 2 stacked banners ---------- */
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-hero{display:grid;grid-template-columns:2fr 1fr;gap:16px;height:clamp(380px, 22vw + 120px, 450px)}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-slider{position:relative;border-radius:22px;overflow:hidden;min-width:0}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-track{position:absolute;inset:0}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-sl{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s linear .6s}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-sl.on{opacity:1;visibility:visible;transition:opacity .6s ease,visibility 0s}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-nav{position:absolute;z-index:3;inset-block-end:16px;inset-inline-start:28px;display:flex;align-items:center;gap:10px}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-dots{display:flex;gap:6px}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-dots button{width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.4);padding:0;transition:width .3s,background .3s}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-dots button[aria-current="true"]{width:22px;background:#fff}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-arr{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);color:#fff;font-size:20px;line-height:1}
+html[data-theme="light"]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-dots button{background:rgba(15,42,35,.25)}html[data-theme="light"]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-dots button[aria-current="true"]{background:#0F2A23}html[data-theme="light"]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-arr{background:rgba(15,42,35,.08);color:#0F2A23}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-side{display:grid;grid-template-rows:1fr 1fr;gap:16px;min-width:0}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bn-mini .phx-bt{width:44%;padding:20px;padding-inline-end:0;gap:6px}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bn-mini .phx-stage{width:58%}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bn-mini .phx-bt h3{font-size:clamp(19px, 0.8vw + 12px, 24px)!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bn-mini .phx-bs{font-size:13px;-webkit-line-clamp:2}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bn-mini .phx-cta{min-height:34px;padding:0 14px;font-size:13px}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bn-hero .phx-bt{padding-block-end:56px}
+
+/* ---------- 2. category circles ---------- */
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-cats{margin-block-start:40px!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-cr{display:flex;justify-content:center;gap:clamp(16px, 2.4vw, 40px);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;padding-block:4px}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-cr::-webkit-scrollbar{display:none}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-c{flex:0 0 auto;width:118px;display:flex;flex-direction:column;align-items:center;gap:10px;text-decoration:none;color:var(--ph-tx)}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-ci{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%, rgba(224,246,236,.22), rgba(22,87,76,.55));border:2px solid rgba(114,196,161,.55);overflow:hidden;transition:transform .25s,border-color .25s}
+html[data-theme="light"]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-ci{background:radial-gradient(circle at 50% 40%, #FFFFFF, #E0F6EC);border-color:#16574C}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-ci img{width:74%!important;height:74%!important;object-fit:contain;-webkit-mask-image:radial-gradient(circle, #000 62%, transparent 74%);mask-image:radial-gradient(circle, #000 62%, transparent 74%)}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-c:hover .phx-ci{transform:translateY(-3px);border-color:#C8403F}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-c b{font-size:14px;font-weight:500;line-height:1.4;text-align:center;white-space:nowrap}
+
+/* ---------- 3. product rails: 4 per row, «عرض المزيد» ---------- */
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-grid{display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:20px;align-items:stretch}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-grid[data-open="0"]>.phx-card:nth-child(n+5){display:none}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-card{display:flex;flex-direction:column;min-width:0;border-radius:20px;overflow:hidden;background:var(--ph-card);border:1px solid var(--ph-line);transition:transform .25s,box-shadow .25s}
+html[data-theme="light"]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-card{box-shadow:0 14px 30px -24px rgba(14,58,51,.4)}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-card:hover{transform:translateY(-3px)}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-fig{position:relative;display:flex;align-items:center;justify-content:center;height:190px;padding:14px 14px 4px;background:radial-gradient(60% 70% at 50% 45%, var(--ph-glow), transparent 75%)}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-fig img{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;-webkit-mask-image:linear-gradient(to bottom, #000 80%, transparent 100%);mask-image:linear-gradient(to bottom, #000 80%, transparent 100%);transition:transform .35s}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-card:hover .phx-fig img{transform:scale(1.04)}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bdgs{position:absolute;inset-block-start:10px;inset-inline-start:10px;display:flex;gap:6px;flex-wrap:wrap}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bdg{font-style:normal;font-size:12px;font-weight:500;line-height:1;padding:6px 10px;border-radius:999px;background:#C8403F;color:#fff;white-space:nowrap}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bdg.new{background:#16574C;color:#fff}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bdg.off{background:#972E39;color:#fff}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-tx{display:flex;flex-direction:column;gap:4px;padding:10px 14px 12px;min-width:0}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-cat{font-size:13px;font-weight:500;color:var(--ph-mu);letter-spacing:0;text-transform:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-n{display:block;font-size:15px;font-weight:700;line-height:1.5;color:var(--ph-tx);white-space:nowrap;overflow:hidden;text-overflow:clip!important;text-decoration:none}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-i{display:block;font-size:13px;line-height:1.5;color:var(--ph-mu);white-space:nowrap;overflow:hidden;text-overflow:clip}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-pr{font-size:17px;font-weight:700;color:var(--ph-tx);margin-block-start:2px}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-pr s{font-size:13px;font-weight:400;color:var(--ph-mu);margin-inline-start:8px}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-act{margin-block-start:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 14px 14px}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-arw{font-style:normal}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-act button{min-height:40px;border-radius:999px;font-size:14px;font-weight:700;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-add{background:#C8403F;color:#fff}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-add.on{background:#16574C}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-go{border:1.5px solid rgba(255,255,255,.28)!important;color:var(--ph-tx)}
+html[data-theme="light"]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-go{border-color:rgba(14,58,51,.28)!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-go:hover{background:var(--ph-tx);color:var(--ph-card)}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-det{grid-column:1 / -1;background:transparent;color:var(--ph-tx);border:1.5px solid rgba(255,255,255,.28)!important;font-weight:700!important}
+html[data-theme="light"]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-det{border-color:rgba(14,58,51,.28)!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-det:hover{border-color:#C8403F!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-more{display:flex;align-items:center;justify-content:center;line-height:1;margin:18px auto 0;min-height:44px;padding:0 28px;border-radius:999px;border:1.5px solid var(--ph-line);color:var(--ph-tx);font-size:15px;font-weight:700;background:transparent;cursor:pointer}
+html[data-theme="light"]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-more{border-color:rgba(14,58,51,.28)}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-more:hover{border-color:#C8403F}
+/* filler tile: a short rail still fills its row (photos of other products) */
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-fill{--tone:#123E36;--tone2:#1D6253;grid-column:span var(--span);position:relative;display:block;overflow:hidden;border-radius:20px;min-height:300px;background:radial-gradient(70% 90% at var(--gx,70%) 55%, var(--tone2), var(--tone) 72%);color:#fff;text-decoration:none;isolation:isolate}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx[dir="ltr"] .phx-fill{--gx:30%}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-fill .phx-stage{width:100%;inset-block-start:auto;height:62%;-webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 30%);mask-image:linear-gradient(to bottom, transparent 0, #000 30%)}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-fill .phx-bt{width:100%;inset-block-end:auto;justify-content:flex-start;padding:20px}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-fill .phx-bt b{font-size:20px!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-fill .phx-bs{font-size:14px;-webkit-line-clamp:2;white-space:normal}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-fill[style*="--span:1"] .phx-bt b{font-size:17px!important}
+html[data-theme="light"]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-fill{--tone:#E0F6EC;--tone2:#F6FCF9;color:#0F2A23}
+
+/* ---------- 4/5. full promo and two halves ---------- */
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bn-full{height:300px}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bn-full .phx-bt h2{font-size:clamp(24px, 1.4vw + 12px, 36px)!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-halves{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bn-half{height:240px}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bn-half .phx-bt{width:40%}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bn-half .phx-stage{width:66%}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bn-half .phx-bt h3{font-size:clamp(20px, 0.8vw + 13px, 26px)!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bn-half .phx-bs{font-size:14px;-webkit-line-clamp:2}
+
+/* ---------- 6. shop by discount (real old prices only) ---------- */
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-dg{display:grid;grid-template-columns:repeat(var(--n), minmax(0, 1fr));gap:20px}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-dt{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:var(--ph-card);border:1px solid var(--ph-line);text-decoration:none;color:var(--ph-tx)}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-dfig{position:relative;display:block;height:170px;background:radial-gradient(60% 75% at 50% 50%, rgba(151,46,57,.32), transparent 76%)}
+html[data-theme="light"]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-dfig{background:radial-gradient(60% 75% at 50% 50%, rgba(151,46,57,.07), transparent 76%)}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-dfig .phx-stage{width:100%;-webkit-mask-image:linear-gradient(to bottom, #000 90%, transparent);mask-image:linear-gradient(to bottom, #000 90%, transparent)}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-dfig .phx-stage img{height:92%}
+html[data-theme="light"]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-dfig .phx-stage img{filter:drop-shadow(0 10px 14px rgba(14,58,51,.28)) contrast(1.04)}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-dfig .phx-bdg{position:absolute;inset-block-start:12px;inset-inline-start:12px;font-size:14px;padding:8px 12px;z-index:2}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-dtx{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px 16px}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-dtx b{font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-dtx .phx-cta{margin:0;min-height:36px;font-size:13px}
+
+/* ---------- 7. brands ---------- */
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-own{display:grid;grid-template-columns:repeat(5, minmax(0, 1fr));gap:16px}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-ob{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:var(--ph-card);border:1px solid var(--ph-line);text-decoration:none;color:var(--ph-tx);min-width:0}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-ob .phx-stage{position:relative;inset:auto;width:100%;height:130px;padding:12px 8px 0;background:radial-gradient(60% 70% at 50% 50%, var(--ph-glow), transparent 76%);-webkit-mask-image:linear-gradient(to bottom, #000 80%, transparent);mask-image:linear-gradient(to bottom, #000 80%, transparent)}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-ob .phx-stage img{height:90%}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-obt{padding:10px 12px 14px;text-align:center}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-obt b{display:block;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bbg{display:grid;grid-template-columns:repeat(6, minmax(0, 1fr));gap:12px}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bbg[data-open="0"] .phx-xtra{display:none}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bb{display:flex;align-items:center;justify-content:center;min-height:56px;padding:0 12px;border-radius:14px;border:1px solid var(--ph-line);background:var(--ph-card);color:var(--ph-tx);font-size:15px;font-weight:500;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:border-color .2s}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bb:hover{border-color:#C8403F}
+
+/* ---------- 8. WhatsApp ---------- */
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bn-wa{height:230px}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bn-wa .phx-bt{width:40%}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bn-wa .phx-bt h3{font-size:clamp(22px, 1vw + 13px, 30px)!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bn-wa bdi{font-weight:700}
+
+/* ---------- tablet ---------- */
+@media (max-width: 1100px){
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-own{grid-template-columns:repeat(3, minmax(0, 1fr))}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bbg{grid-template-columns:repeat(4, minmax(0, 1fr))}
+}
+@media (max-width: 900px){
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-grid{grid-template-columns:repeat(2, minmax(0, 1fr));gap:12px}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-fill{grid-column:span 1}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-fill[style*="--span:2"],html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-fill[style*="--span:3"]{grid-column:1 / -1}
+}
+/* ---------- phone: compact (16px sides, 40px gaps, banners ≤ 200px) ---------- */
+@media (max-width: 760px){
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx {margin-block-end:40px}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-sec{margin-block-start:40px!important}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-h{margin-block-end:12px}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-h h2{font-size:22px!important}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-h3{font-size:18px!important;margin:20px 0 10px!important}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-hero{grid-template-columns:1fr;height:auto;gap:12px}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-slider{height:190px;border-radius:18px}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bn{border-radius:18px}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bt{width:46%;padding:16px;padding-inline-end:0;gap:6px}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bn-hero .phx-bt{padding-block-end:36px}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bn-hero .phx-bt :is(h1,h2){font-size:21px!important}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bn-hero .phx-stage{width:56%}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bn-hero .phx-bs{font-size:12px;-webkit-line-clamp:3}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bs{font-size:13px;line-height:1.5;-webkit-line-clamp:2}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-cta{min-height:32px;padding:0 12px;font-size:12px}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-nav{inset-block-end:10px;inset-inline-start:16px;gap:6px}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-arr{display:none}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-side{grid-template-rows:none;grid-template-columns:1fr 1fr;gap:12px}
+  /* small banners: text on top, packshots below with a fade, no seam */
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-cats{margin-block-start:24px!important}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-ci{width:68px;height:68px}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-c b{font-size:12px}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-fig{height:132px;padding:10px 10px 2px}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bdgs{inset-block-start:8px;inset-inline-start:8px}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bdg{font-size:11px;padding:5px 8px}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-tx{padding:8px 10px 10px;gap:2px}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-cat,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-i{font-size:12px}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-n{font-size:14px}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-pr{font-size:15px}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-act{padding:0 10px 10px;gap:6px}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-arw{font-style:normal}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-act button{min-height:36px;font-size:12px;padding:0 4px}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-arw{display:none}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-fill{min-height:250px}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-fill .phx-bt{padding:12px}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-fill .phx-bt b{font-size:16px!important}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-fill .phx-bs{font-size:12px;-webkit-line-clamp:5}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-halves{gap:12px}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-dg{gap:10px}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-dfig{height:96px}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-dfig .phx-bdg{font-size:11px;padding:5px 8px;inset-block-start:8px;inset-inline-start:8px}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-dtx{flex-direction:column;align-items:stretch;padding:8px 10px 10px;gap:6px;text-align:center}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-dtx b{font-size:13px;white-space:normal;line-height:1.35;min-height:2.7em;display:flex;align-items:center;justify-content:center}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-dtx .phx-cta{min-height:30px;font-size:12px}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-own::-webkit-scrollbar{display:none}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-ob .phx-stage{height:96px}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-obt b{font-size:13px}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bbg{grid-template-columns:repeat(2, minmax(0, 1fr));gap:8px}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bb{min-height:44px;font-size:13px;padding:0 6px;border-radius:12px}
+}
+@media (max-width: 760px){
+  /* small screens: picture on top, text centred under it (no text over packshots) */
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx :is(.phx-bn-full,.phx-bn-wa,.phx-bn-half,.phx-bn-mini){height:auto!important;display:flex;flex-direction:column;background:radial-gradient(90% 70% at 50% 30%, var(--tone2) 0%, var(--tone) 80%)}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx :is(.phx-bn-full,.phx-bn-wa,.phx-bn-half,.phx-bn-mini)::before{display:none}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx :is(.phx-bn-full,.phx-bn-wa,.phx-bn-half,.phx-bn-mini) .phx-stage{position:relative;inset:auto;width:100%;height:180px;padding:14px 16px 2px;-webkit-mask-image:linear-gradient(to bottom, #000 82%, transparent)!important;mask-image:linear-gradient(to bottom, #000 82%, transparent)!important}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx :is(.phx-bn-full,.phx-bn-wa,.phx-bn-half,.phx-bn-mini) .phx-bt{position:relative;inset:auto;width:100%;align-items:center;text-align:center;padding:4px 16px 16px;gap:6px}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx :is(.phx-bn-full,.phx-bn-wa,.phx-bn-half) .phx-bt :is(h2,h3){font-size:20px!important}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx :is(.phx-bn-full,.phx-bn-wa,.phx-bn-half) .phx-bs{text-align:center;-webkit-line-clamp:2}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bn-mini .phx-stage{height:120px;padding:10px 8px 0}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bn-mini .phx-bt{padding:2px 8px 12px;gap:6px}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bn-mini .phx-bt h3{font-size:15px!important}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bn-mini .phx-bs{display:none}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bn-mini .phx-cta{min-height:30px;padding:0 12px;font-size:12px;margin:0}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-side{align-items:stretch}
+  /* category circles: 3 per row, nothing sideways */
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-cr{display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:14px 8px;overflow:visible}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-c{width:auto;gap:6px}
+  /* Rebody lines: 2 per row, a lone last tile spans the row */
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-own{display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:10px}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-own>.phx-ob:last-child:nth-child(odd){grid-column:1 / -1}
+}
+@media (max-width: 760px){
+  /* hero slides: picture on top, text centred under it */
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-slider{height:350px}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bn-hero{display:flex;flex-direction:column;background:radial-gradient(90% 60% at 50% 28%, var(--tone2) 0%, var(--tone) 80%)}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bn-hero::before{display:none}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bn-hero .phx-stage{position:relative;inset:auto;width:100%!important;height:180px;flex:0 0 180px;padding:14px 16px 2px;-webkit-mask-image:linear-gradient(to bottom, #000 82%, transparent)!important;mask-image:linear-gradient(to bottom, #000 82%, transparent)!important}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bn-hero .phx-bt{position:relative;inset:auto;width:100%;align-items:center;text-align:center;padding:2px 16px 36px;gap:6px}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bn-hero .phx-bs{text-align:center;-webkit-line-clamp:2;font-size:13px}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-nav{inset-inline-start:0;inset-inline-end:0;justify-content:center}
+  /* rail-end tiles: picture on top, text centred under it */
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-fill{display:flex;flex-direction:column;min-height:0}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-fill .phx-stage{position:relative;inset:auto;order:-1;width:100%;height:150px;flex:0 0 150px;padding:12px 10px 0;-webkit-mask-image:linear-gradient(to bottom, #000 82%, transparent)!important;mask-image:linear-gradient(to bottom, #000 82%, transparent)!important}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-fill .phx-bt{position:relative;inset:auto;width:100%;align-items:center;text-align:center;justify-content:flex-start;padding:6px 12px 14px;gap:6px;flex:1}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-fill .phx-bs{text-align:center}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-fill .phx-cta{margin-block-start:auto}
+  /* shop by discount: one column, label on one line */
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-dg{grid-template-columns:1fr;gap:12px}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-dfig{height:130px}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-dtx{flex-direction:row;align-items:center;justify-content:space-between;text-align:start;padding:10px 14px 14px}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-dtx b{font-size:15px;white-space:nowrap;min-height:0;display:block}
+}
+@media (max-width: 760px){
+  /* phone: short slide line, never cut a sentence */
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bs.phx-bs-d{display:none}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bs.phx-bs-m{display:block;-webkit-line-clamp:unset;overflow:visible;font-size:13px;line-height:1.5;max-width:100%}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx :is(.phx-bn-full,.phx-bn-wa,.phx-bn-half,.phx-fill) .phx-bs{display:block;-webkit-line-clamp:unset;overflow:visible}
+}
+@media (prefers-reduced-motion: reduce){
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-sl,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-card,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-fig img,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-cta,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-ci{transition:none!important}
+}
+
+/* =====================================================================
+   Calm pass (owner 13 Dec night, rules 34–44, colours unchanged per owner): layout only — surface OR border,
+   no box inside a box, tidy equal rows, readable text sizes (body 16/17px, line height 1.7 AR / 1.6 EN), titles 600.
+   ===================================================================== */
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-h h2,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-h3,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bt :is(h1,h2,h3,b){font-weight:600!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bs{font-size:17px;line-height:1.6}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx[dir="rtl"] .phx-bs{line-height:1.7}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bn-mini .phx-bs,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bn-half .phx-bs,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-fill .phx-bs{font-size:15px}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-card,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-dt,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-ob{border:0!important;box-shadow:none!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-n{font-weight:600}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-i{font-size:14px}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bb{border:0!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx button.phx-bb{width:100%;cursor:pointer;color:var(--ph-tx)}
+@media (max-width: 760px){
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bs{font-size:16px}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bs.phx-bs-m{font-size:15px}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bn-mini .phx-bs,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bn-half .phx-bs,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-fill .phx-bs{font-size:14px}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-i{font-size:13px}
+}
+
+/* ---------- brand sheet (no dead end: WhatsApp ask) ---------- */
+html.phx-lock:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5),html.phx-lock:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body{overflow:hidden!important;overscroll-behavior:none}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phxSheet{position:fixed;inset:0;z-index:2147483000;display:grid;align-items:end;justify-items:center;--sh-bg:#10291F;--sh-tx:#EEF5F1;--sh-mu:rgba(238,245,241,.72)}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phxSheet[hidden]{display:none!important}
+html[data-theme="light"]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phxSheet{--sh-bg:#FFFFFF;--sh-tx:#0F2A23;--sh-mu:#4E625A}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phxSheet .phx-sh-b{position:absolute;inset:0;background:rgba(5,15,12,.55)}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phxSheet .phx-sh-p{position:relative;width:min(440px, 100%);background:var(--sh-bg);color:var(--sh-tx);border-radius:22px 22px 0 0;padding:28px 20px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;max-width:100vw;overflow:hidden}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phxSheet .phx-sh-p h3{margin:6px 0 0!important;font-size:24px!important;font-weight:600!important;line-height:1.3!important;color:var(--sh-tx)!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phxSheet .phx-sh-p p{margin:0!important;font-size:16px;line-height:1.7;color:var(--sh-mu)}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phxSheet .phx-sh-wa{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:8px;border-radius:999px;background:#C8403F;color:#fff;font-size:16px;font-weight:700;text-decoration:none}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phxSheet .phx-sh-x{position:absolute;inset-block-start:10px;inset-inline-end:10px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:transparent;color:var(--sh-mu);font-size:18px;cursor:pointer}
+@media (min-width: 761px){ html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phxSheet{align-items:center} html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phxSheet .phx-sh-p{border-radius:22px;padding:32px 28px 28px} }
+
+/* =====================================================================
+   #shop (all products) — layout-only overrides of prime-more/shop-x, scoped to #shop. Colours unchanged.
+   ===================================================================== */
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #shop.pm-shop .pm-hero::before,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #shop.pm-shop .pm-hero::after{display:none!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #shop.pm-shop .pm-hv span{background:transparent!important;box-shadow:none!important;border:0!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #shop.pm-shop .pm-hv img{-webkit-mask-image:linear-gradient(to bottom, #000 82%, transparent);mask-image:linear-gradient(to bottom, #000 82%, transparent)}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #shop.pm-shop .pm-h1{font-weight:600!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #shop.pm-shop .pm-sub{font-size:17px!important;line-height:1.6!important}
+html[dir="rtl"]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #shop.pm-shop .pm-sub{line-height:1.7!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #shop.pm-shop .pm-count{font-size:14px!important;font-weight:500!important}
+/* one filter bar, no box around it; equal one-line pills */
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #shop.pm-shop .pm-tools{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #shop.pm-shop .pm-chips{display:grid!important;grid-template-columns:repeat(5, minmax(0, 1fr))!important;gap:8px!important;flex-wrap:nowrap!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #shop.pm-shop .pm-chip{width:100%!important;min-width:0!important;min-height:44px!important;justify-content:center!important;white-space:nowrap!important;font-weight:500!important;padding:0 10px!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #shop.pm-shop .pm-chip small{display:none!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #shop.pm-shop :is(.pm-srch,.pm-range,.pm-sort){background:transparent!important;border-width:1px!important;border-radius:12px!important;box-shadow:none!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #shop.pm-shop :is(#pmQ,#pmMin,#pmMax,#pmSort){border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important}
+/* cards: surface only, one-line name and info */
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #shop.pm-shop .pm-card{border:0!important;box-shadow:none!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #shop.pm-shop .pm-n{white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important;font-weight:600!important;font-size:15px}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #shop.pm-shop .pm-pk{display:block!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important;-webkit-line-clamp:unset!important}
+@media (max-width: 760px){
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #shop.pm-shop .pm-chips{grid-template-columns:repeat(2, minmax(0, 1fr))!important}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #shop.pm-shop .pm-chips>.pm-chip:first-child{grid-column:1 / -1!important}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #shop.pm-shop .pm-chips>.pm-chip:not(:first-child){grid-column:auto!important}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #shop.pm-shop .pm-sub{font-size:16px!important}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #shop.pm-shop .pm-n{font-size:14px}
+}
+
+/* ---------- round 5 (هالة): one filter bar = category pills → one row [search | sort] → small inline price row ---------- */
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #shop.pm-shop .pm-bar2{display:grid!important;grid-template-columns:minmax(0, 1fr) minmax(0, 240px)!important;grid-template-areas:"q s" "p p"!important;gap:10px 10px!important;margin-top:12px!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #shop.pm-shop .pm-srch{grid-area:q!important;width:auto!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #shop.pm-shop .pm-sort{grid-area:s!important;width:auto!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #shop.pm-shop .pm-range{grid-area:p!important;width:auto!important;border:0!important;border-radius:0!important;padding:0!important;min-height:0!important;justify-content:flex-start!important;gap:10px!important;background:none!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #shop.pm-shop .pm-range>span{font-size:14px!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #shop.pm-shop .pm-range :is(#pmMin,#pmMax){flex:0 0 96px!important;width:96px!important;min-height:36px!important;height:36px!important;padding:0 6px!important;border:0!important;border-bottom:1px solid rgba(127,160,148,.5)!important;border-radius:0!important;text-align:center}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #shop.pm-shop .pm-range i{flex:0 0 10px!important}
+@media (max-width: 760px){
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #shop.pm-shop .pm-bar2{grid-template-columns:minmax(0, 1fr) 132px!important}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #shop.pm-shop .pm-sort>span{display:none!important}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #shop.pm-shop .pm-sort{padding:0 8px!important}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #shop.pm-shop .pm-sort select,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #shop.pm-shop .pm-sort #pmSort{width:100%!important;padding:0 4px!important;font-size:14px!important}
+  /* shop banner: picture on top (≤200px block), title centred under it */
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #shop.pm-shop .pm-hero{display:flex!important;flex-direction:column!important;align-items:center!important;gap:6px!important;padding:12px 16px 16px!important;min-height:0!important;max-height:200px!important;overflow:hidden!important}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #shop.pm-shop .pm-hv{order:-1!important;position:relative!important;width:100%!important;height:110px!important;flex:0 0 110px!important;margin:0!important;inset:auto!important}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #shop.pm-shop .pm-ht{gap:4px!important;align-items:center!important;text-align:center!important}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #shop.pm-shop .pm-sub{display:none!important}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #shop.pm-shop .pm-h1{font-size:26px!important;margin:0!important;line-height:1.3!important}
+  html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #shop.pm-shop .pm-count{margin:0!important}
+}
+
+/* ---------- round 5: brand tiles = tidy surface tiles with a generic skincare icon; sheet CTA one border ---------- */
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bbg{gap:10px}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx button.phx-bb{display:flex!important;align-items:center;justify-content:flex-start;gap:10px;min-height:60px;padding:0 14px!important;border:0!important;border-radius:14px!important;background:var(--ph-card)!important;box-shadow:none!important;outline-offset:2px;text-align:start}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bbi{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--ph-glow);color:var(--ph-tx)}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bbn{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:clip;font-size:15px;font-weight:500}
+@media (max-width: 760px){ html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx button.phx-bb{min-height:56px;padding:0 12px!important} html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phx .phx-bbn{font-size:14px} }
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phxSheet .phx-sh-p:focus{outline:none}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #phxSheet .phx-sh-wa{border:0!important;box-shadow:none!important;outline-offset:3px}
+
+/* round 6: #shop pictures sit on the card surface (packshots are transparent): no white-to-clear band, same look as the #prime cards */
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #shop.pm-shop .pm-fig{background:radial-gradient(60% 70% at 50% 45%, rgba(114,196,161,.20), transparent 75%)!important}
+html[data-theme="light"]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #shop.pm-shop .pm-fig{background:radial-gradient(60% 70% at 50% 45%, rgba(22,87,76,.10), transparent 75%)!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #shop.pm-shop .pm-fig::before,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #shop.pm-shop .pm-fig::after{display:none!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #shop.pm-shop .pm-fig img{-webkit-mask-image:linear-gradient(to bottom, #000 85%, transparent 100%)!important;mask-image:linear-gradient(to bottom, #000 85%, transparent 100%)!important}

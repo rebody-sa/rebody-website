@@ -1,0 +1,23 @@
+{
+ "frames": 60,
+ "pattern": "f_%03d.webp",
+ "width": 1600,
+ "height": 1600,
+ "fps": 12,
+ "deviceImage": "assets/parts/cristal_full.webp",
+ "deviceRectPx": {
+  "x": 384.9,
+  "y": 755.0,
+  "w": 430.2,
+  "h": 493.0
+ },
+ "deviceRectPct": {
+  "x": 0.2406,
+  "y": 0.4719,
+  "w": 0.2689,
+  "h": 0.3081
+ },
+ "floorYPx": 1248.0,
+ "notes": "Frame 0 = device fully covered, last frame = sheet crumpled on the floor right of the device. Transparent everywhere except cloth + its floor shadow. Place the square so cristal_full.webp fills deviceRectPx exactly (scale = drawn device width / 430.2). Areas where the sheet passes behind the device are already cut out (holdout).",
+ "totalBytes": 4268516
+}

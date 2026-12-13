@@ -1,0 +1,11 @@
+/* r21 — AR / EN switch (a small pill in the header, both languages) */
+.lang-pill { flex: none; display: inline-grid; place-items: center; min-inline-size: 40px; block-size: 40px; padding-inline: 12px; box-sizing: border-box;
+  border-radius: 999px; border: 1.5px solid color-mix(in srgb, currentColor 38%, transparent); background: color-mix(in srgb, currentColor 9%, transparent);
+  color: inherit; font: 700 14px/1 "Manrope Variable", "RB Sans EN", system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: .06em; text-decoration: none;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: background .25s, border-color .25s; }
+.lang-pill[lang="ar"] { font-family: "RB Sans", "thmanyah sans", "Geeza Pro", "Noto Sans Arabic", system-ui, sans-serif; font-size: 18px; letter-spacing: 0; padding-block-end: 3px; }
+.lang-pill:hover, .lang-pill:focus-visible { background: color-mix(in srgb, currentColor 18%, transparent); border-color: color-mix(in srgb, currentColor 60%, transparent); }
+.topbar .lang-pill { margin-inline: 4px 8px; }
+@media (max-width: 720px) { .lang-pill { min-inline-size: 34px; block-size: 34px; padding-inline: 9px; font-size: 12.5px; } .lang-pill[lang="ar"] { font-size: 16px; } .topbar .lang-pill { margin-inline: 2px 6px; } }
+/* lp header: the phone rule hides every nav link except the booking pill — keep the language pill */
+@media (max-width: 720px) { .topnav a.lang-pill { display: inline-grid; } }

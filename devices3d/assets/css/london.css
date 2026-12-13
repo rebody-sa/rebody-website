@@ -1,0 +1,12 @@
+/* Rebody London build of the devices journey: London's own font files (one Arabic font: Thmanyah Sans) */
+@font-face{font-family:"RB Sans";font-weight:300;font-display:swap;src:url(../../../assets/fonts/thmanyahsans-Light.otf)}
+@font-face{font-family:"RB Sans";font-weight:400;font-display:swap;src:url(../../../assets/fonts/thmanyahsans-Regular.otf)}
+@font-face{font-family:"RB Sans";font-weight:500;font-display:swap;src:url(../../../assets/fonts/thmanyahsans-Medium.otf)}
+@font-face{font-family:"RB Sans";font-weight:700;font-display:swap;src:url(../../../assets/fonts/thmanyahsans-Bold.otf)}
+@font-face{font-family:"RB Sans";font-weight:900;font-display:swap;src:url(../../../assets/fonts/thmanyahsans-Black.otf)}
+@font-face{font-family:"RB Display";font-weight:400 900;font-display:swap;src:url(../../../assets/fonts/thmanyahsans-Bold.otf)}
+.topnav .ld-back{font-size:14px;opacity:.85;white-space:nowrap}
+.ld-cta .ld-sub{max-width:34em;margin:14px auto 0;opacity:.78;line-height:1.7;text-align:center}
+.ld-cta .cta-actions a.btn{text-decoration:none}
+html,body{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
+@media (max-width:560px){.topnav .ld-back span{display:none}}

@@ -1,0 +1,124 @@
+/* 12-05 round: CTA glow/pulse, gold «بدلاً من», guarantee certificate, mid-page booking bands */
+
+/* ---- booking buttons: bigger, always glowing + breathing */
+@keyframes bk-pulse-mint { 0%, 100% { box-shadow: 0 0 18px rgba(127, 232, 207, .45), 0 0 0 0 rgba(127, 232, 207, .55); scale: 1; }
+  50% { box-shadow: 0 0 38px rgba(127, 232, 207, .85), 0 0 0 10px rgba(127, 232, 207, 0); scale: 1.06; } }
+@keyframes bk-pulse-hot { 0%, 100% { box-shadow: 0 10px 40px rgba(247, 119, 79, .45), 0 0 0 0 rgba(247, 119, 79, .6), 0 0 0 1px rgba(255, 255, 255, .15) inset; scale: 1; }
+  50% { box-shadow: 0 10px 56px rgba(247, 119, 79, .8), 0 0 0 14px rgba(247, 119, 79, 0), 0 0 0 1px rgba(255, 255, 255, .25) inset; scale: 1.05; } }
+@keyframes bk-sheen { 0% { translate: -120% 0; } 60%, 100% { translate: 320% 0; } }
+.topnav .pill { padding: 12px 26px; font-size: 16.5px; text-decoration: none !important; animation: bk-pulse-mint 2.2s ease-in-out infinite; position: relative; overflow: hidden; }
+.topnav .pill:hover, .topnav .pill:focus-visible { text-decoration: none !important; }
+.btn-main, .gs-btn, .hw-btn, .p-cta { position: relative; overflow: hidden; }
+.btn-main { animation: bk-pulse-hot 2.2s ease-in-out infinite; }
+.topnav .pill::after, .btn-main::after, .gs-btn::after { content: ''; position: absolute; inset: -20% auto -20% 0; inline-size: 32%; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .55), transparent); animation: bk-sheen 3.2s 1s ease-in-out infinite; }
+@media (max-width: 720px) { .topnav .pill { padding: 9px 17px; font-size: 14px; } }
+@media (prefers-reduced-motion: reduce) { .topnav .pill, .btn-main, .gs-btn { animation: none; } .topnav .pill::after, .btn-main::after, .gs-btn::after { display: none; } }
+
+/* ---- gold box: «بدلاً من ١٥٠» on its own line */
+.hw-gold-t { white-space: normal; text-align: center; }
+.hw-gold-was { display: block; margin-block-start: .1em; font-size: .62em; font-weight: 900; color: #3A2306; white-space: nowrap; }
+.hw-gold-was s { text-decoration-thickness: .09em; text-decoration-color: #7A2E16; }
+.hw-gold-was s b { font-size: 1em; }
+.hw-gold-was .rs { block-size: .78em; }
+
+/* ---- guarantee: shield + certificate card */
+.gs-stage { gap: clamp(14px, 3vh, 26px); }
+.gs-card { position: relative; display: grid; justify-items: center; gap: 6px; inline-size: min(100%, 620px); padding: clamp(22px, 3.4vh, 34px) clamp(22px, 4vw, 46px);
+  border-radius: 28px; background: linear-gradient(160deg, rgba(246, 215, 122, .1), rgba(4, 32, 28, .55) 45%, rgba(246, 215, 122, .06));
+  border: 1px solid rgba(246, 215, 122, .38); box-shadow: 0 30px 80px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 246, 201, .18); backdrop-filter: blur(6px); }
+.gs-card::before, .gs-card::after { content: ''; position: absolute; inline-size: 26px; block-size: 26px; border: 2px solid rgba(246, 215, 122, .7); pointer-events: none; }
+.gs-card::before { inset-block-start: 12px; inset-inline-start: 12px; border-inline-end: 0; border-block-end: 0; border-start-start-radius: 14px; }
+.gs-card::after { inset-block-end: 12px; inset-inline-end: 12px; border-inline-start: 0; border-block-start: 0; border-end-end-radius: 14px; }
+.gs-card .gs-eb { margin: 0; }
+.gs-card .gs-title { font-size: clamp(38px, 8.6vw, 76px); white-space: nowrap; }
+.gs-rule { display: flex; align-items: center; justify-content: center; inline-size: min(70%, 320px); block-size: 12px; margin-block: -4px 4px;
+  background: linear-gradient(90deg, transparent, #F3CF6B 30%, #F3CF6B 70%, transparent) center / 100% 1px no-repeat; }
+.gs-rule i { inline-size: 10px; block-size: 10px; rotate: 45deg; background: #F6D77A; box-shadow: 0 0 14px rgba(246, 215, 122, .8); }
+.gs-card .gs-text { margin: 0; max-inline-size: none; font-size: clamp(20px, 4.6vw, 30px); }
+.gs-btn { margin-block-start: 14px; padding: 14px 30px; font-size: 17px; color: #2A1A04; border: 0;
+  background: linear-gradient(135deg, #FFF0B8, #F3CF6B 40%, #C08A2E); animation: bk-pulse-gold 2.4s ease-in-out infinite; }
+@keyframes bk-pulse-gold { 0%, 100% { box-shadow: 0 8px 30px rgba(243, 207, 107, .35), 0 0 0 0 rgba(243, 207, 107, .5); scale: 1; }
+  50% { box-shadow: 0 8px 46px rgba(243, 207, 107, .7), 0 0 0 12px rgba(243, 207, 107, 0); scale: 1.05; } }
+@media (min-width: 900px) and (min-aspect-ratio: 4/3) {
+  .gs-stage { grid-template-columns: auto auto; align-items: center; column-gap: clamp(40px, 6vw, 100px); }
+  .gs-art { inline-size: min(26vw, 340px, 50vh); grid-column: 2; grid-row: 1; }
+  .gs-card { grid-column: 1; grid-row: 1; }
+}
+@media (max-width: 899px), (max-aspect-ratio: 4/3) { .gs-art { inline-size: min(40vw, 220px, 26vh); } }
+
+/* ---- mid-page booking bands */
+.mcta { position: relative; padding-block: clamp(80px, 14vh, 150px); padding-inline: var(--pad); text-align: center; overflow: hidden;
+  background: radial-gradient(ellipse 60% 55% at 50% 50%, rgba(127, 232, 207, .12), transparent 70%), #03140F; }
+.mcta::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+  background: radial-gradient(circle at 20% 30%, rgba(246, 215, 122, .08), transparent 30%), radial-gradient(circle at 80% 70%, rgba(247, 119, 79, .08), transparent 30%); }
+.mcta-in { position: relative; display: grid; justify-items: center; gap: clamp(12px, 2vh, 20px); max-inline-size: 980px; margin-inline: auto; }
+.mcta-eb { margin: 0; }
+.mcta-t { margin: 0; font-family: var(--f-display); font-weight: 900; font-size: clamp(40px, 7vw, 92px); line-height: 1.4; color: var(--cream, #F4EFE6);
+  text-shadow: 0 0 50px rgba(127, 232, 207, .3); white-space: nowrap; }
+.mcta-offer { margin: 0; font-family: var(--f-display); font-weight: 700; font-size: clamp(19px, 2.6vw, 28px); line-height: 1.7; color: #F6D77A; }
+.mcta-offer > b { font-size: 1.2em; }
+.mcta-offer .rs { block-size: .8em; fill: currentColor; vertical-align: -.05em; }
+.mcta-was { color: rgba(244, 239, 230, .72); font-size: .82em; white-space: nowrap; }
+.mcta-was s { text-decoration-color: #F7774F; text-decoration-thickness: .1em; }
+.mcta-actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-block-start: 8px; }
+.mcta-btn { padding: 18px 40px; font-size: 20px; }
+@media (max-width: 720px) {
+  .mcta-t { font-size: clamp(28px, 9.4vw, 52px); }
+  .mcta-actions { inline-size: 100%; gap: 8px; }
+  .mcta-actions .btn { flex: 1 1 40%; justify-content: center; padding: 11px 10px; font-size: 14px; }
+  .mcta-actions .mcta-btn { flex: 1 1 100%; font-size: 17px; padding-block: 15px; }
+}
+
+/* ---- newspaper masthead: dates never run into «ملف الصحة» (phone) */
+.pp-mast .pp-name { flex: none; }
+.pp-mast .pp-date { flex: 1 1 0; min-inline-size: 0; inline-size: auto; white-space: normal; line-height: 1.35; text-wrap: balance; }
+
+/* ---- phone: girl → covered device crossfade — she is gone before the device rises (never "standing on it") */
+@media (max-width: 899px) {
+  .bodyfx .bfx-canvas { filter: opacity(clamp(0, calc(1 - var(--out, 0) * 2.4), 1)); translate: 0 calc(var(--out, 0) * -8vh); }
+}
+
+/* ---- products: first pack sits in front of the next one, so each juice glass shows (Control > Ananas > Green Coffee) */
+.p-row .p-item:nth-child(1) { z-index: 4; }
+.p-row .p-item:nth-child(2) { z-index: 3; }
+.p-row .p-item:nth-child(3) { z-index: 2; }
+.p-row .p-item:nth-child(4) { z-index: 1; }
+
+/* ---- top booking pill: always on screen, switching on/off in mint then orange (owner 12-05) */
+@keyframes bk-pill-om {
+  0%, 100% { background-color: #7FE8CF; box-shadow: 0 0 8px rgba(127, 232, 207, .2), 0 0 0 0 rgba(127, 232, 207, 0); }
+  18% { background-color: #7FE8CF; box-shadow: 0 0 36px rgba(127, 232, 207, .95), 0 0 0 7px rgba(127, 232, 207, .22); }
+  38% { background-color: #7FE8CF; box-shadow: 0 0 8px rgba(127, 232, 207, .2), 0 0 0 0 rgba(127, 232, 207, 0); }
+  50% { background-color: #FF8A4C; box-shadow: 0 0 8px rgba(255, 138, 76, .2), 0 0 0 0 rgba(255, 138, 76, 0); }
+  68% { background-color: #FF8A4C; box-shadow: 0 0 36px rgba(255, 138, 76, .95), 0 0 0 7px rgba(255, 138, 76, .22); }
+  88% { background-color: #FF8A4C; box-shadow: 0 0 8px rgba(255, 138, 76, .2), 0 0 0 0 rgba(255, 138, 76, 0); }
+}
+.topnav .pill { animation: bk-pill-om 3.4s ease-in-out infinite !important; opacity: 1 !important; visibility: visible !important; color: #04201C !important; }
+.topnav a.pill, .topnav a.pill:link, .topnav a.pill:visited, .topnav a.pill:hover, .topnav a.pill:focus, .topnav a.pill * { text-decoration: none !important; -webkit-text-decoration: none !important; }
+
+/* ---- «وش يميزنا»: off → switches on with a short flicker, then keeps a soft glow */
+.why-list li.why-off { opacity: .26; filter: saturate(.35) brightness(.75); transition: opacity .45s, filter .45s, border-color .45s; }
+.why-list li.why-on { opacity: 1; filter: none; border-color: rgba(127, 232, 207, .55); animation: why-flick .9s ease-out 1, why-glow 3s .9s ease-in-out infinite; }
+.why-list li.why-on i { background: #7FE8CF; color: #04201C; border-color: #7FE8CF; box-shadow: 0 0 16px rgba(127, 232, 207, .8); transition: background .3s, color .3s; }
+@keyframes why-flick {
+  0% { opacity: .26; } 10% { opacity: 1; box-shadow: 0 0 60px rgba(127, 232, 207, .6), inset 0 0 30px rgba(127, 232, 207, .25); }
+  20% { opacity: .4; } 32% { opacity: 1; } 42% { opacity: .7; }
+  60%, 100% { opacity: 1; box-shadow: 0 0 34px rgba(127, 232, 207, .3), inset 0 0 18px rgba(127, 232, 207, .12), 0 20px 50px rgba(0, 0, 0, .25); }
+}
+@keyframes why-glow {
+  0%, 100% { box-shadow: 0 0 34px rgba(127, 232, 207, .3), inset 0 0 18px rgba(127, 232, 207, .12), 0 20px 50px rgba(0, 0, 0, .25); }
+  50% { box-shadow: 0 0 52px rgba(127, 232, 207, .48), inset 0 0 26px rgba(127, 232, 207, .2), 0 20px 50px rgba(0, 0, 0, .25); }
+}
+
+/* ---- before/after → results: the scene shrinks while the cream fades to the night, videos slide in from both sides */
+.ba2res .ba::after { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: #03140F; opacity: var(--fade, 0); }
+.ba2res .ba-inner { z-index: 1; transform-origin: 50% 50%; }
+.ba2res .pin-spacer:has(> #results), .ba2res #results { z-index: 3; }
+.ba2res .pin-spacer:has(> #results) { position: relative; }
+.ba2res #results { margin-top: calc(-1 * var(--ovl, 100vh)); }
+.ba2res #results { overflow-x: clip; overflow-y: visible; }
+.ba2res .results::before { display: none; }
+
+/* ---- top bar (logo + booking pill): pinned on screen at all times, scrolling down or up (owner 12-05) */
+.topbar, .topbar.mo-hide { transform: none !important; opacity: 1 !important; visibility: visible !important; }

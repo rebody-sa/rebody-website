@@ -1,0 +1,30 @@
+/* 12-05 zero-seams pass — linked LAST. One dark base everywhere: #03140F (rgb 3,20,15). */
+
+/* #bodyfx tail → #story: while the girl fades out (--out from bodyfx.js), the section's own dark bg fades too,
+   so the covered device on the #gl canvas behind rises in at the same time — no empty dark frames. */
+.bodyfx { background-color: rgba(3, 20, 15, calc(1 - var(--out, 0))); }
+.bodyfx::before { opacity: calc(1 - var(--out, 0)); }
+.bfx-scanbg { opacity: calc(1 - var(--out, 0)); }
+
+/* 1) the boundary "camera" script (bodyfx.js init3D) dims the outgoing section with filter:brightness() —
+   that dimmed block next to the undimmed one IS the straight line the owner sees. No dimming anywhere. */
+main > section, main > .pin-spacer { filter: none !important; }
+
+/* 2) one dark base for every dark surface: #03140F */
+html, body { background: #03140F; }
+.wa { background: #03140F; }
+.wa-stage { background: radial-gradient(ellipse 80% 60% at 50% 60%, rgba(22, 87, 76, .55), transparent 70%), #03140F; }
+.cls { background: #03140F; }
+.foot { background: #03140F; border-block-start: 0; }
+.mcta { background: radial-gradient(ellipse 60% 55% at 50% 50%, rgba(127, 232, 207, .12), transparent 70%), #03140F; }
+
+/* 3) news → meet: meet's stage starts in the news stage's final (veiled) colour and ends in the base */
+.mt12 { background: #030a08; }
+.mt12 .mt-stage { background: linear-gradient(180deg, #030a08 0%, #0a1412 18%, #0c1c18 55%, #062019 82%, #03140F 100%); }
+
+/* 4) dive (mint end) → products, products → before/after: the joins are drawn OVER the slide content */
+.products::before { background:
+  linear-gradient(#D3EEE2, rgba(211, 238, 226, .82) 22%, rgba(211, 238, 226, .5) 48%, rgba(211, 238, 226, .2) 74%, rgba(211, 238, 226, 0)) 0 0 / 100% 16vh no-repeat,
+  radial-gradient(70% 60% at 50% 55%, #F4FFFA 0%, var(--cream) 55%, #CDEBDD 100%); }
+.products::after { z-index: 2; block-size: 20vh;
+  background: linear-gradient(rgba(203, 227, 214, 0), rgba(203, 227, 214, .12) 26%, rgba(203, 227, 214, .4) 52%, rgba(203, 227, 214, .78) 78%, #CBE3D6); }

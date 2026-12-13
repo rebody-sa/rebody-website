@@ -1,0 +1,83 @@
+/* 5 Dec v12 — #meet: dark seamless stage + harms one box at a time (photo + title + line), sourced.
+   Loaded after style.css; everything is scoped to .mt12 so the old .mt-harm rules never apply. */
+.mt12 { block-size: 720vh; block-size: 720svh; background: #070b0a; }
+.mt12 .mt-stage { --veil: 0; --gx: 50%;
+  background: linear-gradient(180deg, #070b0a 0%, #0a1412 18%, #0c1c18 55%, #062019 86%, var(--ink) 100%); }
+/* soft studio pool of light behind the girl; fades to the page ink on every edge, so no band above or below */
+.mt12 .mt-stage::before { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 34% 46% at var(--gx) 44%, rgba(176, 184, 186, .5), rgba(118, 132, 132, .22) 48%, rgba(60, 80, 76, .08) 72%, transparent 88%); }
+.mt12 .mt-body { filter: drop-shadow(0 0 26px rgba(214, 226, 222, .14)) drop-shadow(0 22px 30px rgba(0, 0, 0, .5)); }
+.mt12 .mt-line { color: #F4EFE6; text-shadow: 0 2px 18px rgba(0, 0, 0, .55); }
+
+/* the pin that walks over the body, one organ per box */
+.mh-pin { position: absolute; left: 50%; top: 42%; z-index: 2; inline-size: 22px; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; opacity: 0; pointer-events: none;
+  background: radial-gradient(circle, #fff 0 22%, #F7774F 26% 58%, rgba(247, 119, 79, 0) 62%); box-shadow: 0 0 24px 6px rgba(247, 119, 79, .55); }
+.mh-pin::before, .mh-pin::after { content: ''; position: absolute; inset: -10px; border-radius: 50%; border: 2px solid rgba(255, 180, 140, .7); animation: mhRing 1.8s ease-out infinite; }
+.mh-pin::after { animation-delay: -.9s; }
+@keyframes mhRing { from { transform: scale(.4); opacity: .9; } to { transform: scale(2.2); opacity: 0; } }
+
+/* the harms layer */
+.mh { position: absolute; inset: 0; z-index: 4; pointer-events: none; color: #F4EFE6; }
+.mh-head { position: absolute; inset-inline-start: var(--pad); inset-block-start: 76px; inline-size: 48%; opacity: 0; }
+.mh-k { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.6; color: #FFB48C; }
+.mh-t { margin: 2px 0 0; font-family: var(--f-display); font-weight: 900; font-size: clamp(25px, 7.2vw, 34px); line-height: 1.4; color: #fff; }
+.mh-dots { position: absolute; inset-inline-start: var(--pad); inset-block-start: calc(76px + 104px); display: flex; gap: 6px; opacity: 0; }
+.mh-dots i { inline-size: 14px; block-size: 4px; border-radius: 4px; background: rgba(244, 239, 230, .22); }
+.mh-dots i.on { inline-size: 26px; background: #F7774F; box-shadow: 0 0 10px rgba(247, 119, 79, .6); }
+/* phone: the girl shrinks to the top-left, the box takes the lower half */
+.mh-deck { position: absolute; inset-inline: var(--pad); inset-block-start: calc(78px + .6 * (100vh - 242px)); inset-block-start: calc(78px + .6 * (100svh - 242px)); inset-block-end: 54px; }
+.mh-card { position: absolute; inset: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; overflow: hidden; border-radius: 22px; opacity: 0; visibility: hidden;
+  background: linear-gradient(165deg, rgba(14, 44, 38, .92), rgba(4, 22, 18, .96)); border: 1px solid rgba(255, 180, 140, .3);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .06); }
+.mh-ph { position: relative; margin: 0; overflow: hidden; min-block-size: 0; }
+.mh-ph img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: 50% 45%; }
+.mh-ph::after { content: ''; position: absolute; inset: auto 0 0; block-size: 46%; background: linear-gradient(transparent, rgba(4, 22, 18, .96)); }
+.mh-tx { position: relative; padding: 0 18px 15px; margin-block-start: -30px; }
+.mh-n { margin: 0; font-size: 12.5px; font-weight: 700; letter-spacing: .04em; color: rgba(244, 239, 230, .6); }
+.mh-n b { color: #FFB48C; font-size: 15px; }
+.mh-h { margin: 2px 0 4px; font-family: var(--f-display); font-weight: 900; font-size: clamp(21px, 5.9vw, 30px); line-height: 1.4; color: #fff; }
+.mh-p { margin: 0; font-size: clamp(15px, 4.1vw, 18px); font-weight: 500; line-height: 1.7; color: rgba(244, 239, 230, .88); }
+.mh-src { position: absolute; inset-inline: var(--pad); inset-block-end: 8px; margin: 0; opacity: 0; font-size: 10.5px; line-height: 1.6; text-align: center; color: rgba(244, 239, 230, .58); }
+@media (max-height: 760px) and (max-width: 899.98px) {
+  .mh-head { inset-block-start: 70px; }
+  .mh-k { font-size: 13.5px; }
+  .mh-t { font-size: 24px; }
+  .mh-dots { inset-block-start: calc(70px + 92px); }
+  .mh-tx { padding: 0 15px 12px; margin-block-start: -26px; }
+  .mh-h { font-size: 20px; }
+  .mh-p { font-size: 14.5px; line-height: 1.6; }
+}
+@media (min-width: 900px) {
+  .mt12 .mt-stage { --gx: 30%; }
+  .mh-head { inset-inline-start: 6vw; inset-block-start: 12vh; inline-size: min(40vw, 560px); }
+  .mh-k { font-size: 18px; }
+  .mh-t { font-size: clamp(34px, 3vw, 48px); }
+  .mh-dots { inset-inline-start: 6vw; inset-block-start: calc(12vh + 118px); }
+  .mh-deck { inset-inline: 6vw auto; inset-block: calc(12vh + 146px) 11vh; inline-size: min(40vw, 560px); }
+  .mh-tx { padding: 0 28px 22px; margin-block-start: -40px; }
+  .mh-h { font-size: clamp(26px, 2.2vw, 36px); }
+  .mh-p { font-size: clamp(17px, 1.3vw, 20px); }
+  .mh-src { inset-inline: 6vw auto; inline-size: min(40vw, 560px); inset-block-end: 4vh; font-size: 12px; text-align: start; }
+}
+@media (prefers-reduced-motion: reduce) { .mh-pin::before, .mh-pin::after { animation: none; } }
+/* phone: keep the box, the sources and the question clear of the floating WhatsApp button (bottom-left) */
+@media (max-width: 899.98px) {
+  .mh-deck { inset-block-end: 66px; }
+  .mh-src { inset-inline: var(--pad) 62px; inset-block-end: 10px; text-align: start; }
+  .mt12 .mt-line { inset-block-end: max(84px, 10vh); }
+}
+
+/* 12-05 owner: tidier box text — number badge, accent rule, balanced lines, word-by-word scrub */
+.mh-tx { display: grid; justify-items: start; gap: 6px; }
+.mh-n { display: inline-flex; align-items: baseline; gap: 4px; padding: 3px 12px; border-radius: 999px; direction: rtl;
+  background: rgba(4, 22, 18, .75); border: 1px solid rgba(255, 180, 140, .45); line-height: 1.5; }
+.mh-h { margin: 0; text-wrap: balance; }
+.mh-h::after { content: ''; display: block; inline-size: 44px; block-size: 3px; margin-block-start: 6px; border-radius: 3px; background: linear-gradient(90deg, #F7774F, #FFB48C); }
+.mh-p { text-wrap: pretty; color: #F4EFE6; max-inline-size: 34ch; }
+.mh-w { display: inline; }
+
+/* 12-05 owner: «توصلك لجسم أحلامك» bigger + clearer orange (no grey haze on the dark stage) */
+.mt12 .mt-line .hot { font-size: 1.28em; line-height: 1.35; background: linear-gradient(90deg, #FF7A2E, #FF9A4D 50%, #FFB070); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 22px rgba(255, 122, 46, .55)) drop-shadow(0 3px 8px rgba(0, 0, 0, .5)); }
+
+.mt-line .mt-l { display: inline-block; white-space: nowrap; }

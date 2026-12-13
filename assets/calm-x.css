@@ -1,0 +1,385 @@
+/* calm-x.css — calm layout layer (owner 13 Dec, rules 34–38, 40), from لمى's spec /tmp/mob/lama-calm.md.
+   LAYOUT ONLY: spacing, fewer nested boxes, tidy cards and lists, reading size, the bar shape.
+   No colour, red or palette change here (rule 39 as updated by the owner). Never a font-family rule.
+   Loaded last; selectors carry :not(#calm) so they win over mobile-x. */
+
+/* ===== reading comfort (rule 37), every width ===== */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body :is(main,#modal,.drawer,#plxDv) :is(h1,h2,h3,h4,.h2):not(.mx-keep),
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #mnav .mx-gh{font-weight:600!important;letter-spacing:0!important}
+html[lang="ar"]:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body :is(main,footer,#modal,#plxDv) :is(p,li,dd){line-height:1.7}
+html[lang="en"]:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body :is(main,footer,#modal,#plxDv) :is(p,li,dd){line-height:1.6}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body :is(main,#modal,#plxDv) p{max-inline-size:62ch}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body :is(.phero-tx,.sec-head,.plx-bn-tx,.hx-copy,.sv-end-tx,.pm-ht,.sx-ht,.hx2-ht,.xo-top,.dxs-hero-txt) p{margin-inline:auto}
+@media (min-width:761px){
+  html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body :is(.phero-tx,.sec-head,.plx-bn-tx,.sv-end-tx,.abt-tx2,.pm-ht,.sx-ht,.hx2-ht) p{font-size:17px}
+}
+
+/* ===== fewer boxes (rule 38): a card is a surface, never surface + border; nothing boxed inside a card ===== */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body :is(.gcard,.plx-uc,.px-card,.sh-card,.ccard,.pcard,.ocard,.hx2-card,.sv-end-c,.pt-mm){border-color:transparent!important;box-shadow:none!important;border-radius:20px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body :is(.gcard,.ccard,.pcard,.ocard)::after{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body :is(.gcard,.plx-uc,.ccard,.pcard,.sv-end-c,.pt-mm) :is(.tag,.tgs>*,.xo-tag,.gc-top .lab){border:0!important;box-shadow:none!important;padding-inline:0!important;background:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body :is(.gcard,.ccard) .bigglass{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body :is(.gcard,.plx-uc) :is(.facts2>*,.xo-m>i,.pk-meta>*){border:0!important;box-shadow:none!important;background:none!important;padding:0!important;border-radius:0!important}
+/* sessions · duration as ONE line (rule 35) */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body :is(.xo-m,.pk-meta){display:flex!important;flex-wrap:wrap!important;gap:0!important;align-items:baseline!important;font-size:13px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body :is(.xo-m>i,.pk-meta>*)+:is(i,span)::before{content:"·";margin-inline:.5em;opacity:.6}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .plx-uc .xo-m>i{font-style:normal;white-space:nowrap}
+/* max 3 included items (rule 35) */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body :is(.plx-uc .xo-inc,#pks>.pcard>ul)>li:nth-child(n+4){display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #pks>.pcard>.pk-meta{display:flex!important;margin-top:6px!important}
+/* buttons at the bottom, one line across a row */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body :is(.plx-uc,.pcard,.ocard){display:flex!important;flex-direction:column!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body :is(.plx-uc,.pcard,.ocard)>.plx-ua{margin-top:auto!important}
+
+/* ===== divider lists instead of outlined rows ===== */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body :is(.abt-pr2,.pt-steps)>li{border:0!important;border-bottom:1px solid rgba(127,127,127,.18)!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding:12px 0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body :is(.abt-pr2,.pt-steps)>li:last-child{border-bottom:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .hx2 .hxc-card{border-width:0 0 1px!important;border-style:solid!important;border-color:rgba(127,127,127,.18)!important;border-radius:0!important;box-shadow:none!important;padding:14px 4px!important}
+
+/* ===== ONE filter bar (rule 34): no box around it; segmented type tabs, equal one-line pills, one sort field ===== */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body :is(.xo-fl,.pm-tools,.pm-bar2){background:none!important;border:0!important;box-shadow:none!important;padding-inline:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body :is(.xo-fl .xo-cats>*,.pm-chips>*,[id="offTabs"]>*,.jx-cats>*){min-height:44px!important;border-radius:999px!important;font-size:14px!important;font-weight:500!important;white-space:nowrap!important;padding-inline:14px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body :is(.xo-fl .xo-cats>*,.pm-chips>*) :is(sup,small,.n,em){font-size:12px!important;opacity:.7;margin-inline-start:4px;vertical-align:baseline!important;position:static!important;background:none!important;border:0!important;padding:0!important}
+/* type tabs = segmented control */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .xo-fl .xo-row{display:flex!important;flex-wrap:wrap!important;gap:8px!important;align-items:center!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .xo-fl .xo-row>.xo-t{flex:1 1 0!important;min-width:0!important;min-height:44px!important;border-radius:999px!important;justify-content:center!important;text-align:center!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .xo-fl .xo-row>.xo-sort{flex:1 1 100%!important}
+@media (min-width:761px){
+  html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body :is(.xo-fl .xo-cats,.pm-chips){display:flex!important;flex-wrap:wrap!important;gap:8px!important}
+  html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .xo-fl .xo-row>.xo-sort{flex:0 0 280px!important;margin-inline-start:auto!important}
+  html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .xo-fl .xo-row>.xo-t{flex:0 0 auto!important;padding-inline:20px!important}
+}
+
+/* ===== one radius scale ===== */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body :is(.plx-phm,.hr-b,#modal .mbox,#plxDv .artv-p,.ft-news,.mx-toast){border-radius:20px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body :is(.ft-lic>span,.fx-pl>span,input:not([type=checkbox]):not([type=radio]),select,textarea){border-radius:12px!important}
+
+/* ===== phones ===== */
+@media (max-width:760px){
+  /* body 16px (rule 37) */
+  html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body :is(.phero-tx,.plx-bn-tx,.sec-head,.hx-copy,.sh-bt,.xo-bt,.sx-st,.sx-ht,.sv-end-tx,.abt-tx2,.jx-st,.pt-hero,.pt-col,.pt-ft,.hx2-ph,.sx-blk,.pm-ht,.hx2-ht,.dxs-hero-txt) p{font-size:16px!important}
+  /* air inside wide cards: 20px */
+  html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body :is(.sv-end-c>.sv-end-tx,.ft-news,.ac-card){padding:20px!important}
+  html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #cats>.ccard>:not(.gc-img):not(.plx-hid){margin-inline:20px!important}
+  html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #cats>.ccard>ul{margin-inline:20px!important}
+  html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #cats>.ccard{padding-bottom:20px!important}
+  /* filter pills: 2 per row, one line */
+  html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body :is(.xo-fl .xo-cats,.pm-chips){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;overflow:visible!important}
+  html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body :is(.xo-fl .xo-cats,.pm-chips)>*{width:100%!important;min-width:0!important;padding-inline:8px!important;font-size:13px!important;grid-column:auto!important}
+  html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body :is(.xo-fl .xo-cats,.pm-chips)>:last-child:nth-child(odd){grid-column:1 / -1!important}
+  html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .xo-fl{padding-inline:0!important}
+  /* bottom bar: thin, full width, small labels (shape only; colours unchanged) */
+  html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .mbar{inset:auto 0 0 0!important;border-radius:0!important;height:calc(56px + env(safe-area-inset-bottom))!important;padding:0 10px env(safe-area-inset-bottom)!important;display:grid!important;grid-template-columns:1fr 1fr 1.3fr!important;align-items:center!important;gap:8px!important;box-shadow:none!important;border-width:1px 0 0!important}
+  html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .mbar :is(a,button){min-height:44px!important;height:44px!important;font-size:13px!important;font-weight:500!important;border-radius:999px!important}
+  html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm){--mx-bar:calc(68px + env(safe-area-inset-bottom))}
+  html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .mx-toast{bottom:calc(68px + env(safe-area-inset-bottom))!important}
+}
+/* ONE card (rule 35): packages read like the shop and offer cards (start-aligned) */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #pks>.pcard>:not(.gc-img):not(.plx-ua):not(.tag){text-align:start!important;justify-content:flex-start!important;align-self:stretch!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #pks>.pcard{align-items:stretch!important}
+@media (min-width:761px){
+  html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #pks>.pcard>.mo{margin-inline:18px!important;padding:0!important;width:auto!important;box-sizing:border-box}
+}
+/* numbered step markers (clinic «how it works»): no numbers (rule 43), a small neutral dot instead */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .hj-steps>li>i{font-size:0!important;width:10px!important;height:10px!important;min-width:10px!important;border-radius:50%!important;padding:0!important}
+@media (max-width:760px){
+  html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm):is([data-page="cart"],[data-page="account"]) body .mbar{display:none!important}
+}
+/* offers filter order (rule 34): title → type tabs (no counts) → category pills → sort LAST */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .xo-fl{display:flex!important;flex-wrap:wrap!important;gap:10px!important;align-items:center!important;padding-top:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .xo-fl>.xo-top{order:0;flex:1 1 100%!important;margin:0 0 6px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .xo-fl>.xo-row{display:contents!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .xo-fl .xo-t{order:1}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .xo-fl .xo-t :is(sup,small,em,i,.n){display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .xo-fl>.xo-cats{order:2;flex:1 1 100%!important;margin:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .xo-fl .xo-sort{order:3;flex:1 1 100%!important;margin:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .xo-fl>.xo-top :is(h1,p){text-align:center!important;margin-inline:auto!important}
+@media (min-width:761px){
+  html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .xo-fl>.xo-top :is(h1,p){text-align:start!important;margin-inline:0!important}
+  html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .xo-fl .xo-sort{flex:0 0 320px!important;margin-inline-start:0!important}
+}
+/* packages (rules 4d, 14, 35): start-aligned in both languages, up to 3 included items with small ticks, the save note on its own (no separator) */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #pks>.pcard>.tag{text-align:start!important;align-self:stretch!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #pks>.pcard>ul{display:flex!important;flex-direction:column!important;gap:4px!important;height:auto!important;max-height:none!important;overflow:visible!important;margin:6px 18px 0!important;padding:0!important;list-style:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #pks>.pcard>ul>li{display:flex!important;align-items:center!important;gap:8px!important;min-height:0!important;height:auto!important;font-size:14px!important;line-height:1.5!important;padding:0!important;border:0!important;background:none!important;text-align:start!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #pks>.pcard>ul>li:nth-child(n+4){display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #pks>.pcard .pk-meta>.pk-save{flex:1 1 100%!important;margin-top:2px}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #pks>.pcard .pk-meta>.pk-save::before{content:none!important}
+/* device detail: no big-number stat tiles, no doubled maker line; «other devices» cards follow the one card (fixed photo, plain caption) */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .dxs-det .dxs-big{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .dxs-det .dxs-maker>b{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .dxs-rc{background:rgba(127,127,127,.08)!important;border:0!important;box-shadow:none!important;border-radius:20px!important;overflow:hidden!important;display:flex!important;flex-direction:column!important;height:auto!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .dxs-rc>img{height:180px!important;width:100%!important;object-fit:contain!important;background:#fff!important;-webkit-mask-image:linear-gradient(180deg,#000 75%,transparent 100%)!important;mask-image:linear-gradient(180deg,#000 75%,transparent 100%)!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .dxs-rc>.dxs-rc-n{position:static!important;background:none!important;border:0!important;box-shadow:none!important;padding:12px 16px 16px!important;margin:0!important;color:inherit!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+@media (max-width:760px){html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .dxs-relg.mrow{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+/* devices band heading readable (weight/opacity only) */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .dxs-cta :is(h2,h3,p){opacity:1!important;font-weight:700}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .dxs-cta p{font-weight:400}
+/* plan steps: plain titles with a small dot, no numbers (rule 43) */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .plx-steps>li>b{font-size:0!important;width:10px!important;height:10px!important;min-width:10px!important;padding:0!important;border-radius:50%!important}
+/* footer: «المزيد / More» is the last group (rule 20) */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body footer .fgrid2>.mx-more{order:99!important}
+/* account order cards: the product name on one line */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #acct .pp-order-h b{display:block!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .dxs-rc>.dxs-rc-n{opacity:1!important;visibility:visible!important;transform:none!important;display:block!important}
+@media (max-width:760px){html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .dxs-relg.mrow>:last-child:nth-child(odd){grid-column:1 / -1!important}}
+/* device detail «more services»: never wider than the page */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .dxs-det div.dxs-svc{max-width:100%!important;flex-wrap:wrap!important}
+@media (min-width:761px){html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .dxs-det div.dxs-svc{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))!important;width:100%!important;gap:14px!important}}
+
+/* ===== V18b (13 Dec) ===== */
+/* devices «Not sure which device» band: the text always sits on its own designed band (same colours as devices-scroll.css), any theme */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .dxs-cta{background:linear-gradient(120deg,#16574C,#0E3A33)!important;color:#fff!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .dxs-cta :is(h2,h3,.h2){color:#fff!important;font-weight:700!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .dxs-cta :is(p,.dxs-ctad){color:rgba(255,255,255,.9)!important}
+@media (max-width:760px){
+  html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .dxs-cta{justify-content:center!important;text-align:center}
+  html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .dxs-cta>.btn{margin-inline:auto!important}
+}
+/* dv-* «other devices» cards: photo on top (in the flow, not over the caption), then name, then one line; same in AR and EN */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .dxs-rc{aspect-ratio:auto!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .dxs-rc>img{position:static!important;inset:auto!important;flex:0 0 auto!important;order:0!important;transform:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .dxs-rc>.dxs-rc-n{order:1!important;display:flex!important;flex-direction:column!important;gap:4px!important;text-align:start}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .dxs-rc>.dxs-rc-n>:is(b,small){display:block!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:100%}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .dxs-rc>.dxs-rc-n>b{font-size:15px!important;font-weight:600!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .dxs-rc>.dxs-rc-n>small{font-size:13px!important;color:inherit!important;opacity:.72}
+/* package cards: nothing in the card shrinks (the 3rd included line was drawn over «sessions · weeks», «وفّر» was clipped) */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #pks>.pcard>*{flex-shrink:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #pks>.pcard>.pk-meta{height:auto!important;max-height:none!important;overflow:visible!important;row-gap:4px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #pks>.pcard>ul{height:auto!important;overflow:visible!important}
+/* struck old price next to the price; the separate «value» line and haji's struck copy are hidden (badges stay) */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #pks>.pcard>.mx-pprow{display:flex!important;align-items:baseline!important;flex-wrap:wrap!important;gap:4px 12px!important;margin-bottom:16px}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #pks>.pcard>.mx-pprow>.pp{margin:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #pks>.pcard>.mx-pprow>.mx-was{font-size:15px;font-weight:500;opacity:.6;text-decoration-thickness:1.5px;white-space:nowrap}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #pks>.pcard:has(.mx-was)>.pk-val{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #pks>.pcard:has(.mx-was) .hj-pko>s{display:none!important}
+/* no count chips next to titles or tabs (offers «11», shop «23 products», journal tab counts and row numbers, category «14 services») */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body :is(.sh-cnt,.pm-count,.gc-cnt,.jx-n,.jx-cat>sup){display:none!important}
+/* account «Watch & apps»: the synced pill keeps its size and its live dot; the header row wraps instead of squeezing it */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #acct .pp-k{flex-wrap:wrap!important;row-gap:8px!important;align-items:center!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #acct .pp-k>.pp-pill{flex:0 0 auto!important;max-width:100%!important;align-items:center!important;gap:6px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #acct .pp-pill.live::before{flex:0 0 8px!important;width:8px!important;height:8px!important;min-width:8px!important;border-radius:50%!important}
+/* plan page goal cards: photo on top, title and line UNDER the photo (the text sat on faces) */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .plx-goals .plx-goal{display:flex!important;flex-direction:column!important;height:auto!important;aspect-ratio:auto!important;color:inherit!important;padding:0 0 12px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .plx-goals .plx-goal::after{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .plx-goals .plx-goal>img{position:static!important;inset:auto!important;width:100%!important;height:150px!important;flex:0 0 auto!important;object-fit:cover!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .plx-goals .plx-goal>.plx-gt{position:static!important;inset:auto!important;padding:8px 14px 0!important;gap:2px!important;min-width:0}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .plx-goals .plx-goal>.plx-gt>b{font-size:15px!important;font-weight:600!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .plx-goals .plx-goal>.plx-gt>small{font-size:13px!important;opacity:.72!important}
+@media (max-width:760px){html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .plx-goals .plx-goal>img{height:110px!important}}
+@media (min-width:761px){html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .plx-goals .plx-goal>.plx-gt{padding-inline:6px!important}html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .plx-goals .plx-goal>.plx-gt>b{font-size:14px!important}}
+/* offers: the «وفّر» badge sits in the lower end corner of the photo (it covered the doctor's head at the top) */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .xo-ph>.xo-off{top:auto!important;bottom:14px!important;inset-inline-start:auto!important;inset-inline-end:10px!important;left:auto;right:auto}
+html[dir="rtl"]:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .xo-ph>.xo-off{left:10px!important;right:auto!important}
+html[dir="ltr"]:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .xo-ph>.xo-off{right:10px!important;left:auto!important}
+
+/* ===== V18b-2 (هالة round 2) ===== */
+/* pounds conversion note: hidden at the source selector too, so a re-render never flashes it */
+html body .sar-note{display:none!important}
+/* devices hero group chips: no counts at any width */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .dxs-hero a[data-grp]>span{display:none!important}
+/* «Your clinician recommends…» line stays inside the page container */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .dxs>p.dv-note{max-inline-size:none!important;margin-inline:auto!important}
+/* dv-* title block: compact, gaps ≤ 24px on desktop */
+@media (min-width:761px){
+  html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .dxs-det .dxs-info{justify-content:center!important;gap:16px!important}
+  html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .dxs-det .dxs-info>*{margin-block:0!important}
+}
+/* EN body text: no justify, no hyphens */
+html[lang="en"]:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body :is(.dxs-txt,.arj,.dxs-det p){text-align:start!important;hyphens:manual!important;-webkit-hyphens:manual!important}
+/* area chips: consistent capitals in EN */
+html[lang="en"]:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .dxs-achips>span{text-transform:capitalize!important}
+/* 360 box fallback photo: edges fade into the box (no hard white rectangle) */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .dxs-rot[data-mxtt="w"]>img.dxs-a{-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 100%)!important;mask-image:radial-gradient(closest-side,#000 62%,transparent 100%)!important;object-fit:contain!important}
+/* package «خصم X%» badge on the picture, same corner as the offers cards */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #pks>.pcard>.gc-img{position:relative}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #pks>.pcard>.gc-img>.mx-pkoff{position:absolute;bottom:14px;z-index:2;font-style:normal;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:#C8323A;color:#fff;white-space:nowrap}
+html[dir="rtl"]:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #pks>.pcard>.gc-img>.mx-pkoff{left:10px}
+html[dir="ltr"]:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #pks>.pcard>.gc-img>.mx-pkoff{right:10px}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #pks>.pcard:has(.mx-pkoff) .hj-pko{display:none!important}
+/* guarantee band: no bare-body photo (rule 45) — the clinic InBody photo (clothed client, framed so no face sits under the shield) */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #guarantee.plx-gban .gwrap{--img:url('media/rebody/journey/hb_inbody.webp')!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #guarantee.plx-gban .gwrap::before{background-image:url('media/rebody/journey/hb_inbody.webp')!important;background-position:78% 50%!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .dxs-rot[data-mxtt="w"]>img.dxs-a{width:auto!important;max-width:100%!important;height:100%!important;margin-inline:auto!important;inset-inline:0!important;-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent 100%)!important;mask-image:radial-gradient(closest-side,#000 70%,transparent 100%)!important}
+/* footer contact rows: icon on the same (start) side for phone, email and address, in RTL and LTR */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body footer :is(#fPhone,#fMail,#fAddr){flex-direction:row!important;justify-content:flex-start!important;align-items:center!important}
+/* guarantee band: the loop video shows a bare abdomen (rule 45) — hidden; the clinic photo on the band shows */
+html body #guarantee video{display:none!important}
+/* light theme: the 360 fallback photo's white background blends into the light box */
+html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .dxs-rot[data-mxtt="w"]>img.dxs-a{mix-blend-mode:multiply!important}
+/* account order card: name gets the full row (one line), price under it */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #acct .pp-order-h{flex-wrap:wrap!important;row-gap:4px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #acct .pp-order-h>div{flex:1 1 100%!important;min-width:0!important}
+/* partner page hero with a device packshot (Venus): show the whole device on its white */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .sx-hero .sx-hi img.mx-dvph{object-fit:contain!important;background:#fff!important}
+/* cart «قسّط التكلفة» block: an unnamed finance partner and 3/6/12-month terms are not confirmed business rules (rule 15); tabby/tamara stay */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .spread{display:none!important}
+/* «Details» window: no numbered items or step numbers (rule 43) — a small dot instead */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #plxDv .pk2-list>li>i{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #plxDv .pk2-steps>li>b{font-size:0!important;width:10px!important;height:10px!important;min-width:10px!important;padding:0!important;border-radius:50%!important}
+/* «إضافة / Add» and the other card buttons never cut their word */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body :is(.plx-ua,.pk-act)>.btn{text-overflow:clip!important;padding-inline:10px!important;min-width:0}
+/* clinic area chips: no negative side margin (page was 396px wide), equal pills in a 2-column grid on phones (rule 10) */
+@media (max-width:760px){
+  html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .rv .chips{margin-inline:0!important;max-width:100%!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+  html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .rv .chips>*{width:auto!important;min-width:0!important;justify-content:center;text-align:center;white-space:nowrap}
+}
+/* account header (≥761): stats card under the name, each stat on one line (was squeezed into a 220px column) */
+@media (min-width:761px){
+  html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #acct .pp-top{grid-template-columns:minmax(0,1fr) auto!important;grid-auto-rows:auto!important}
+  html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #acct .pp-top>.pp-id{grid-column:1!important;grid-row:1!important}
+  html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #acct .pp-top>.pp-top-a{grid-column:2!important;grid-row:1!important;align-self:start}
+  html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #acct .pp-top>.pp-stats{grid-column:1 / -1!important;grid-row:2!important;justify-self:start!important;width:auto!important;max-width:100%;grid-template-columns:repeat(4,auto)!important;column-gap:0!important}
+  html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #acct .pp-top>.pp-stats>div{padding-inline:18px!important;min-width:0}
+  html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #acct .pp-top>.pp-stats :is(small,b){white-space:nowrap!important}
+  html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #acct .pp-top>.pp-prog{grid-column:1 / -1!important;grid-row:3!important}
+}
+/* clinic promise cards + authenticity checks: no «01 / 02 / 03» counter badges (rule 43) */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .prom>div::before,
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .pm-checks li::after{content:none!important;display:none!important}
+/* #x phone tiles: poster fills the frame like the video */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .xo-ph9 video{object-fit:cover!important}
+
+/* ===== V18b round 4 (هالة) ===== */
+/* account hero: secondary buttons get their own surface so they read over the bright photo, both themes */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #acct .pp-top-a .btn-line{background:rgba(10,32,27,.78)!important;color:#fff!important;border-color:rgba(255,255,255,.28)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #acct .pp-top-a .btn-line{background:rgba(255,255,255,.9)!important;color:#0F2A23!important;border-color:rgba(15,58,48,.18)!important}
+/* clinic cards: no curved border line between photo and text (rule 4c) */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .prom>div>.gc-img{border:0!important;border-radius:0!important;box-shadow:none!important}
+/* account tabs ≥761: every tab visible, no sideways scroll */
+@media (min-width:761px){
+  html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #acct .pp-nav{flex-wrap:nowrap!important;justify-content:space-between!important;overflow:visible!important;gap:2px!important}
+  html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #acct .pp-nav [data-dt]{padding-inline:8px!important;flex:0 1 auto!important;font-size:14px!important;gap:5px!important;white-space:nowrap!important;min-width:0}
+}
+/* sign-in note uses the full card width (balance left two half lines) */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #acct .ac-card p{text-wrap:wrap!important;max-inline-size:none!important;font-size:14px!important}
+/* «المطلوب منك / To do»: no count badge */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #acct .pp-k>.pp-pill.mx-cnt{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .prom>div p{text-wrap:pretty!important;max-inline-size:none!important;hyphens:manual!important}
+/* ===== V18b round 5 ===== */
+/* watch cards: label and goal each on ONE line (restacked) */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #acct .pp-wri>div{flex:1 1 auto!important;min-width:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #acct .pp-wri>div>small{display:block!important;white-space:nowrap!important;overflow:hidden;text-overflow:clip}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #acct .pp-wri>div>small>span{display:block!important;white-space:nowrap!important;opacity:.85}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #acct .pp-wri{gap:8px!important}
+@media (max-width:760px){html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #acct .pp-wri>div>small{font-size:13px!important;letter-spacing:0!important}html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #acct .pp-wri{padding-inline:10px!important}html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #acct .pp-wri .pp-mini{flex:0 0 44px!important;width:44px!important;height:44px!important}}
+/* clinic page: no eyebrows/pills above titles (rule 1); gift card «coming soon» button was empty (dead end, rule 44) → removed */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main :is(.hj-eb,.badge.hj-cb){display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .gift [data-i="gift_cta"]{display:none!important}
+/* ===== V18b round 6 ===== */
+/* «كل القياسات» table: every value aligned with its own header (an LTR «%» cell hugged the far edge), one line per cell */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #acct table :is(th,td){text-align:center!important;white-space:nowrap!important}
+@media (max-width:760px){html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #acct table :is(th,td){padding-inline:6px!important;font-size:13px!important}}
+/* AR reading date: native field keeps working, its US-format text is covered by «13 ديسمبر 2026» */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #acct input[type="date"].mx-dhide{color:transparent!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body #acct input[type="date"].mx-dhide::-webkit-datetime-edit{color:transparent!important}
+/* ===== V18c ===== */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .mx-rdot{margin-inline-start:-.3em}
+/* service pages: no eyebrow above «جاهزون متى كنت جاهزًا» (rule 1) */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .sv-end-k{display:none!important}
+/* phones: «عرض المزيد» lists really hide the extra cards (the card display:flex above was winning) */
+@media (max-width:760px){html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .mx-hide{display:none!important}}
+/* V18c cards: same structure everywhere */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .hr-cards>.pcard>.mx-pprow{display:flex!important;align-items:baseline!important;flex-wrap:wrap!important;gap:2px 10px!important;margin:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .hr-cards>.pcard>.mx-pprow>.pp{margin:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .hr-cards>.pcard .mx-was{font-size:13px;opacity:.6;white-space:nowrap}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main :is(#pks,.hr-cards)>.pcard>.pk-val{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main :is(#pks,.hr-cards)>.pcard .hj-pko>s{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main :is(.pk-meta,.xo-m)>.mx-first::before{content:none!important;display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main p.mx-1l{white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important;-webkit-line-clamp:unset!important;display:block!important;max-height:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main small.mx-1l,html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main span.mx-1l{white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important;display:block!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main :is(.hr-in,.sh-row,#pks,#offers,#xGrid,#pxGrid,#cats,.sv-prices) img.mx-dvph{object-fit:contain!important;background:#fff!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .pk-meta>.pk-save{flex:1 1 100%!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .pk-meta>.pk-save::before{content:none!important}
+/* home «نتائجنا»: the before/after sliders hold generic stock photos, not real results → hidden until real photos (rule 45) */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .hr-rail:has(.hr-ba){display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .hr-rail:has(.hr-ba)+.mx-morebtn,html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .hr-in:has(>.hr-ba)+.mx-morebtn{display:none!important}
+@media (max-width:760px){
+  html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main :is(.hr-cards,.sh-row,.xo-grid,#xGrid) :is(.pk-meta,.xo-m)>*{flex:1 1 100%!important}
+  html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main :is(.hr-cards,.sh-row,.xo-grid,#xGrid) :is(.pk-meta,.xo-m)>*::before{content:none!important;display:none!important}
+}
+/* badges: logical sides (the page direction comes from CSS, not the html dir attribute) */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .gc-img>.mx-pkoff{left:auto!important;right:auto!important;inset-inline-start:auto!important;bottom:14px!important;top:auto!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .xo-ph>.xo-off{left:auto!important;right:auto!important;inset-inline-start:auto!important;inset-inline-end:10px!important}
+@media (max-width:760px){
+  html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main :is(.hr-cards,.sh-row,#xGrid) .sh-pr>s,html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main :is(.hr-cards,.sh-row,#xGrid) .mx-was{display:block!important;flex:1 1 100%!important;margin-top:2px}
+}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .pcard:has(.mx-pkoff) .plx-bdgs .off{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .pcard>.gc-img{position:relative}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .pcard>.gc-img>.mx-pkoff{position:absolute!important;bottom:14px;z-index:2;font-style:normal;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:#C8323A;color:#fff;white-space:nowrap}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .sh-fig:not(:has(.plx-bdgs))>.mx-xsave{display:block!important;position:absolute!important;top:10px!important;bottom:auto!important;inset-inline-end:10px!important;inset-inline-start:auto!important;left:auto!important;right:auto!important;z-index:2;font-style:normal;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:#C8323A;color:#fff;white-space:nowrap}
+@media (max-width:760px){html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main :is(.abt-fam,.xo-grid,#pmGrid,.sh-row)>:not(.mx-hide):last-child:nth-child(odd),html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .abt-fam>:nth-child(3):last-child{grid-column:1 / -1!important}}
+/* #x: the old bundle grid repeats the 9 product offers shown above (already hidden on desktop) → hidden on phones too */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main #xGrid,html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main #xGrid+.mx-morebtn{display:none!important}
+/* plan page: no eyebrow above the title (rule 1) */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .plx-k{display:none!important}
+/* product page tabs on phones: equal pills in a grid, nothing off-screen (rule 10) */
+@media (max-width:760px){
+  html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .pdp-tabh{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;overflow:visible!important}
+  html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .pdp-tabh>button{width:100%!important;min-width:0!important;white-space:nowrap;justify-content:center;text-align:center}
+}
+@media (max-width:760px){html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .pdp-tabh>:last-child:nth-child(odd){grid-column:1 / -1!important}}
+/* home article row on phones: one column (wide cards, rule 25) so each title fits on one line */
+@media (max-width:760px){html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .hr-in:has(>a[href^="#j-a"]){grid-template-columns:minmax(0,1fr)!important}html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .hr-in:has(>a[href^="#j-a"])>:last-child:nth-child(odd){grid-column:auto!important}}
+/* journal «مختارات المحرر»: text column gets the free space (the hidden number kept a 34px column for the text) */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .jx-side .jx-row{grid-template-columns:minmax(0,1fr) 86px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .jx-side .jx-row>.jx-n{display:none!important}
+/* about: no big-number stat tiles (rule 43); founder photo placeholder (photo file missing) hidden instead of an empty circle */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .tr-r.nums{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .hj-lead figure.hj-ph:not(:has(img)){display:none!important}
+/* plan: no count chips next to the groups */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .qg-h>em{display:none!important}
+/* ===== V18c-2 (هالة) ===== */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main img.mx-dvph{object-fit:contain!important;background:#fff!important}
+/* about: invented number tiles never show, any width */
+html body :is(.tr-r.nums,.hj-sph,#abtNums,.abt-nums){display:none!important}
+/* article cards: numbered eyebrow gone, reading time muted under the title */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .gcard.mx-hasrt>.gc-top{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .gcard>.mx-rt{display:block;font-size:13px;opacity:.65;margin:2px 0 6px}
+/* «قبل وبعد»: no «النتائج تختلف…» line; video row stacked, ad/promise cards hidden; calmer before/after tags */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main p.vary{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .vd-grid>.mx-adhide,html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .rb-stories.mx-empty{display:none!important}
+@media (max-width:760px){html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .vd-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;overflow:visible!important;gap:12px!important}html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .vd-grid>*{width:auto!important;min-width:0!important;flex:none!important}}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .cmp .lab{font-size:12px!important;font-weight:500!important;padding:3px 10px!important;background:rgba(15,42,35,.55)!important;color:#fff!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+/* plan: no counts under the category tiles */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .plx-gt>small{display:none!important}
+/* home: package cards = offer card design (category line, name, meta, red price, struck under, «وفّر» on the photo) */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .hr-cards>.pcard>.tag{display:block!important;order:1;font-size:13px!important;color:var(--mx-acc,#E0565B)!important;margin:10px 0 2px!important;padding:0!important;background:none!important;border:0!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .hr-cards>.pcard>.gc-img{order:0}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .hr-cards>.pcard>h3{order:2}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .hr-cards>.pcard>.pk-meta{order:3}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .hr-cards>.pcard>.mx-pprow{order:4;margin-top:auto!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .hr-cards>.pcard>.plx-ua{order:5}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .hr-cards>.pcard .pk-save{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .hr-cards>.pcard .plx-bdgs{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .hr-cards .gc-img>.mx-pkoff{top:10px!important;bottom:auto!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .hr-cards>.pcard>h3{font-size:18px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .hr-cards>.pcard .pp{font-size:18px!important;font-weight:700!important;color:#E0565D!important}
+html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .hr-cards>.pcard .pp{color:#C8323A!important}html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .hr-cards>.pcard>.tag{color:#2F7D63!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .hr-cards>.pcard.mx-hascat>.tag{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .hr-cards>.pcard>.mx-cat{display:block;order:1;font-size:13px;color:#E0565B;margin:10px 0 2px}
+html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .hr-cards>.pcard>.mx-cat{color:#2F7D63}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .hr-cards .gc-img>.mx-pkoff{inset-inline-end:31px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .hr-cards .gc-img>.mx-pkoff{inset-inline-end:auto!important;inset-inline-start:31px!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .hr-cards .sh-fig>.mx-xsave{inset-inline-end:auto!important;inset-inline-start:10px!important}
+@media (max-width:760px){html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body main .plx-goals .plx-goal.mx-hide{display:none!important}}
+
+/* V18e (طارق, 13 Dec): device stage — no white oval behind the device. Real transparent cut-outs sit on a calm surface:
+   dark = deep green card with a soft green glow that fades into it; light = soft light surface. No blend tricks, no masks. */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .dxs .dxs-stage.hj-dk{background:radial-gradient(62% 56% at 50% 46%,rgba(114,196,161,.16) 0%,rgba(22,87,76,.10) 48%,rgba(13,35,30,0) 78%),#0d231e!important;box-shadow:inset 0 0 0 1px rgba(114,196,161,.10)!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .dxs .dxs-stage.hj-dk .dxs-glow{inset:0!important;mix-blend-mode:normal!important;animation:none!important;background:radial-gradient(40% 36% at 50% 48%,rgba(114,196,161,.14),rgba(114,196,161,0) 72%)!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .dxs .dxs-stage.hj-dk .dxs-sheen{display:none!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .dxs .dxs-stage.hj-dk .dxs-rot>img{-webkit-mask-image:none!important;mask-image:none!important;mix-blend-mode:normal!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .dxs .dxs-stage.hj-dk .dxs-rot>img.cut{filter:drop-shadow(0 18px 22px rgba(0,0,0,.35))!important}
+html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .dxs .dxs-stage.hj-dk{background:radial-gradient(62% 56% at 50% 44%,#ffffff 0%,#F3FAF6 55%,#E0F6EC 100%)!important;box-shadow:inset 0 0 0 1px rgba(22,87,76,.08)!important}
+html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .dxs .dxs-stage.hj-dk .dxs-glow{background:radial-gradient(40% 36% at 50% 48%,rgba(114,196,161,.14),rgba(114,196,161,0) 72%)!important}
+html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .dxs .dxs-stage.hj-dk .dxs-floor{background:radial-gradient(closest-side,rgba(22,87,76,.18),rgba(22,87,76,.05) 60%,transparent)!important}
+html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .dxs .dxs-stage.hj-dk .dxs-rot>img.cut{filter:drop-shadow(0 14px 18px rgba(22,87,76,.16))!important}
+html[data-theme="light"]:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .dxs .dxs-stage.hj-dk .dxs-tag{background:rgba(255,255,255,.85)!important;color:#16574C!important;border:1px solid rgba(22,87,76,.14)!important}
+/* the viewer: vertical swipe scrolls the page, horizontal drag turns the device (also inside the smooth-scroll library) */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .dxs .dxs-stage{touch-action:pan-y!important;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .dxs .dxs-stage img,html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .dxs .dxs-stage canvas{-webkit-user-drag:none;pointer-events:none}
+/* CRISTAL Pro real 360° frames: the frames carry their own bright spotlight; fade it slowly into the dark card so no pale oval edge shows */
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .dxs .dxs-stage.hj-tt{background:radial-gradient(62% 56% at 50% 46%,rgba(114,196,161,.12) 0%,rgba(13,35,30,0) 75%),#06120f!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .dxs .dxs-stage.hj-tt canvas{-webkit-mask-image:radial-gradient(closest-side,#000 30%,rgba(0,0,0,.55) 62%,transparent 100%)!important;mask-image:radial-gradient(closest-side,#000 30%,rgba(0,0,0,.55) 62%,transparent 100%)!important;filter:brightness(.9)!important}
+html:not(#hj):not(#hj2):not(#hj3):not(#mx):not(#calm) body .dxs .dxs-stage.hj-tt :is(.dxs-sheen,.dxs-glow){display:none!important}

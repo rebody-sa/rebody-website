@@ -1,0 +1,602 @@
+/* polish-x.css — mobile polish layer (طارق, 13 Dec 2026). Loaded last.
+   Prefix P = html:not(#p1)…:not(#p13) body  (beats mobile-x / plan-x / calm-x). */
+
+/* =========================================================
+   A. SERVICE PAGES (#t-*) — owner from iPhone, «صلحها وعممها على الكل»
+   ========================================================= */
+@media (max-width: 760px) {
+
+  /* A1. Content cards full width with the page's 16px sides (no double inset) */
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .sv-panes .sv-pane > section,
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .sv-panes .sv-pane > section > .wrap,
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .sv-panes .sv-pane .vd-grid {
+    padding-inline: 0 !important; margin-inline: 0 !important; max-width: none !important; width: 100% !important;
+  }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .sv-panes .sv-pane :is(.gcard, .sv-ben, .sv-suit, .sv-steps, .sv-split, .sv-tables, .fq) {
+    margin-inline: 0 !important; max-width: none !important;
+  }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .sv-panes .sv-pane .gcard {
+    padding-inline: 16px !important;
+  }
+
+  /* A6. In-page tab pills: compact equal 3-column grid, 40px, 14px text */
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .sv-tabbar {
+    display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important;
+    overflow: visible !important; mask-image: none !important; -webkit-mask-image: none !important;
+    padding: 0 !important; margin: 0 0 8px !important; border: 0 !important; background: none !important;
+  }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .sv-tabbar > :is(button, a) {
+    min-height: 40px !important; height: 40px !important; padding: 0 6px !important; font-size: 14px !important; font-weight: 500 !important;
+    line-height: 1.2 !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important;
+    width: 100% !important; min-width: 0 !important; border-radius: 999px !important; display: flex !important; align-items: center !important; justify-content: center !important;
+  }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .sv-tabbar > :is(button, a)[aria-pressed="true"] {
+    background: #C8323A !important; border-color: #C8323A !important; color: #fff !important;
+  }
+  /* lone last item spans the row (computed on VISIBLE buttons by polish-x.js: .px-span2 / .px-span3) */
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .sv-tabbar > :is(button, a) { grid-column: auto !important; }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .sv-tabbar > .px-span3 { grid-column: 1 / -1 !important; }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .sv-tabbar > .px-span2 { grid-column: span 2 !important; }
+}
+
+/* A2. Card titles inside service panes: no red dot, start-aligned, 20px / 600, heading colour */
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .sv-panes .gc-top {
+  justify-content: flex-start !important; text-align: start !important; gap: 10px !important;
+}
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .sv-panes .gc-top > .ico-w { display: none !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .sv-panes .gc-top .lab {
+  font-size: 20px !important; font-weight: 600 !important; letter-spacing: 0 !important; text-transform: none !important;
+  color: var(--green-d, #0E3A33) !important; justify-content: flex-start !important; text-align: start !important;
+  padding: 0 !important; margin: 0 !important; background: none !important; border: 0 !important; line-height: 1.4 !important; gap: 0 !important;
+}
+html[data-theme="dark"]:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .sv-panes .gc-top .lab { color: #E6EFEA !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .sv-panes .gc-top .lab > i { display: none !important; }
+
+/* A3. Tick lists → clean divider list (full-width rows, tick at start, no pills) */
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .sv-list {
+  display: block !important; margin: 8px 0 0 !important; padding: 0 !important; gap: 0 !important;
+}
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .sv-list > li {
+  display: flex !important; align-items: flex-start !important; gap: 10px !important; width: 100% !important; max-width: none !important;
+  padding: 12px 0 !important; margin: 0 !important; background: none !important; border: 0 !important; border-radius: 0 !important;
+  border-bottom: 1px solid var(--line2, rgba(14,58,51,.18)) !important; box-shadow: none !important;
+  font-size: 15px !important; line-height: 1.6 !important; text-align: start !important; justify-content: flex-start !important;
+}
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .sv-list > li:last-child { border-bottom: 0 !important; padding-bottom: 0 !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .sv-list > li::before {
+  content: "" !important; flex: none !important; width: 16px !important; height: 16px !important; margin: 4px 0 0 !important;
+  border-radius: 0 !important; box-shadow: none !important; border: 0 !important;
+  background: currentColor !important; color: var(--green, #16574C) !important;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat !important;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat !important;
+}
+html[data-theme="dark"]:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .sv-list > li::before { color: #72C4A1 !important; }
+
+/* A4. Comparison tables → stacked cards on phones (labels added by polish-x.js as data-px-l) */
+@media (max-width: 760px) {
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .px-stack :is(.cmp-h, .df-h) { display: none !important; }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .px-stack:is(.cmp-g, .df-g) {
+    display: block !important; gap: 0 !important; margin-top: 8px !important;
+  }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .px-stack > :is(.cmp-r, .df-r) {
+    display: block !important; grid-template-columns: none !important; background: none !important;
+    padding: 12px 0 !important; margin: 0 !important; border: 0 !important; border-radius: 0 !important;
+    border-bottom: 1px solid var(--line2, rgba(14,58,51,.18)) !important; opacity: 1 !important; transform: none !important;
+  }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .px-stack > :is(.cmp-r, .df-r):last-child { border-bottom: 0 !important; padding-bottom: 0 !important; }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .px-stack > :is(.cmp-r, .df-r) > b {
+    display: block !important; padding: 0 0 6px !important; margin: 0 !important; font-size: 16px !important; font-weight: 600 !important;
+    text-align: start !important; background: none !important; border: 0 !important; width: auto !important;
+  }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .px-stack > :is(.cmp-r, .df-r) > span {
+    display: block !important;
+    padding: 3px 0 !important; margin: 0 !important; min-height: 0 !important; height: auto !important; width: auto !important;
+    background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+    font-size: 15px !important; line-height: 1.6 !important; text-align: start !important; color: var(--muted, #55605A) !important;
+  }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .px-stack > :is(.cmp-r, .df-r) > span[data-px-l]::before {
+    content: attr(data-px-l) ":\00a0"; font-weight: 500; color: var(--ink, #14261F);
+  }
+  html[data-theme="dark"]:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .px-stack > :is(.cmp-r, .df-r) > span[data-px-l]::before { color: #E6EFEA; }
+  html[data-theme="dark"]:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .px-stack > :is(.cmp-r, .df-r) > span { color: #B9C7C0 !important; }
+  /* highlighted (Rebody / this service) column */
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .px-stack > :is(.cmp-r, .df-r) > span.hl {
+    color: var(--ink, #14261F) !important; font-weight: 600 !important;
+  }
+  html[data-theme="dark"]:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .px-stack > :is(.cmp-r, .df-r) > span.hl { color: #E6EFEA !important; }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .px-stack > :is(.cmp-r, .df-r) > span > :is(i, svg) {
+    order: -1 !important; position: static !important; flex: none !important; width: auto !important; height: auto !important;
+    background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important;
+    font-style: normal !important; font-size: 15px !important; line-height: 1 !important; color: inherit !important; display: inline !important; margin-inline-end: 4px !important;
+  }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .px-stack > :is(.cmp-r, .df-r) > span[data-px-l]:empty::after { content: "—"; }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .px-stack > :is(.cmp-r, .df-r) > span > svg { width: 15px !important; height: 15px !important; }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .px-stack > :is(.cmp-r, .df-r) > span.hl > i.ok { color: #C8323A !important; font-weight: 700 !important; }
+  /* the red highlight column frame/background of the old table */
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .px-stack::before,
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .px-stack::after { display: none !important; }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .sv-panes .cmpc { padding: 18px 16px !important; overflow: visible !important; }
+}
+
+/* A5. Timeline «ماذا تتوقع»: dots + line inside the card, start side (RTL-safe) */
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .tline {
+  padding: 0 !important; padding-inline-start: 26px !important; margin-top: 12px !important; gap: 16px !important; text-align: start !important;
+}
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .tline::before {
+  left: auto !important; right: auto !important; inset-inline-start: 5px !important;
+}
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .tline > div { text-align: start !important; justify-items: start !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .tline > div > i {
+  left: auto !important; right: auto !important; inset-inline-start: -26px !important; top: 8px !important;
+}
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .tline > div > b {
+  font-size: 18px !important; font-weight: 600 !important; line-height: 1.5 !important; text-align: start !important;
+}
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .tline > div > span { font-size: 15px !important; line-height: 1.6 !important; text-align: start !important; }
+
+/* A8. «قسّط التكلفة»: no floating red bar; amount + line centred */
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .sv-fin > .rule { display: none !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .sv-fin > :is(h3, p) { text-align: center !important; align-self: center !important; width: 100% !important; margin-inline: 0 !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .sv-fin > .btn { align-self: center !important; }
+
+/* A9. Same blocks, same calm rules: no big «01» numbers (rule 43), no floating red rule bars, no outline tooth icons over text (rule 36) */
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .sv-panes :is(.sv-ben, .sv-steps) .sv-num,
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .sv-panes :is(.sv-ben, .sv-steps) .rule,
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .sv-panes .sv-ben > .gcard > svg { display: none !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .sv-panes :is(.sv-ben, .sv-steps) > .gcard { text-align: start !important; align-items: flex-start !important; gap: 6px !important; padding-block: 16px !important; min-height: 0 !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .sv-panes :is(.sv-ben, .sv-steps) > .gcard > :is(h3, p) { text-align: start !important; margin: 0 !important; width: 100% !important; max-width: none !important; min-width: 0 !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .sv-panes :is(.sv-ben, .sv-steps) { gap: 10px !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .sv-panes .sv-steps > .gcard { display: flex !important; flex-direction: column !important; }
+
+/* =========================================================
+   B. ONE BACK BUTTON everywhere (owner 16:47 «زرار الرجوع مش واضح»)
+   40px soft circle + bold chevron toward the start side + parent label.
+   ========================================================= */
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body :is(#acct.mx-adet .mx-aback, .hx2 .hxc-back, .hj-dg-back) {
+  display: inline-flex !important; align-items: center !important; gap: 10px !important; align-self: flex-start !important;
+  min-height: 40px !important; height: auto !important; width: auto !important; padding: 0 !important; margin: 8px 0 12px !important;
+  margin-inline: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important;
+  font-size: 15px !important; font-weight: 600 !important; line-height: 1.3 !important; color: var(--green-d, #0E3A33) !important;
+  opacity: 1 !important; text-decoration: none !important; cursor: pointer; justify-content: flex-start !important; text-align: start !important;
+}
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #acct.mx-adet .mx-aback { margin-inline: 0 !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body :is(#acct.mx-adet .mx-aback, .hx2 .hxc-back, .hj-dg-back)::before,
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body :is(#axView .ax-back, .pdpx-back)::after {
+  content: "" !important; flex: none !important; width: 40px !important; height: 40px !important; border-radius: 50% !important;
+  border: 0 !important; margin: 0 !important; transform: none !important; position: static !important; display: block !important;
+  background: rgba(14, 58, 51, .08) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230E3A33' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.5 6l-6 6 6 6'/%3E%3C/svg%3E") center / 20px 20px no-repeat !important;
+}
+html[data-theme="dark"]:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body :is(#acct.mx-adet .mx-aback, .hx2 .hxc-back, .hj-dg-back)::before,
+html[data-theme="dark"]:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body :is(#axView .ax-back, .pdpx-back)::after {
+  background: rgba(255, 255, 255, .12) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E6EFEA' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.5 6l-6 6 6 6'/%3E%3C/svg%3E") center / 20px 20px no-repeat !important;
+}
+html[data-theme="dark"]:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body :is(#acct.mx-adet .mx-aback, .hx2 .hxc-back, .hj-dg-back) { color: #E6EFEA !important; }
+/* chevron points to the START side: ‹ in EN, › in AR */
+html[dir="rtl"]:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body :is(#acct.mx-adet .mx-aback, .hx2 .hxc-back, .hj-dg-back)::before,
+html[dir="rtl"]:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body :is(#axView .ax-back, .pdpx-back)::after { transform: scaleX(-1) !important; }
+/* icon-only back buttons: hide the old thin glyph, show the circle */
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body :is(#axView .ax-back, .pdpx-back) {
+  width: 40px !important; height: 40px !important; min-width: 40px !important; padding: 0 !important; margin: 0 !important; margin-inline-start: 0 !important;
+  border: 0 !important; border-radius: 50% !important; background: none !important; box-shadow: none !important; display: inline-flex !important; align-items: center; justify-content: center; flex: none !important;
+}
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body :is(#axView .ax-back, .pdpx-back) > :is(i, svg),
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .hx2 .hxc-back > svg { display: none !important; }
+
+/* Need help? → no longer floats over rows; sits as a normal full-width button at the end of the account page (moved by polish-x.js) */
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #acct #mxHelp.px-inline:not([hidden]) {
+  position: static !important; inset: auto !important; display: flex !important; justify-content: center !important; align-items: center !important; gap: 8px !important;
+  width: auto !important; min-height: 48px !important; margin: 16px 16px 8px !important; border-radius: 999px !important; box-shadow: none !important; z-index: auto !important;
+}
+
+/* Thmanyah draws «–» between numbers as «إلى»; inside an LTR <bdi> that reads backwards («2 3 إلى»). In Arabic let the range flow RTL → «2 إلى 3». */
+html[dir="rtl"]:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body :is(.cmp-r, .df-r, .tline, .sv-list) bdi[dir="ltr"] { direction: rtl !important; unicode-bidi: isolate !important; }
+
+/* =========================================================
+   C. #clinic — referral steps as a clean divider list with ticks; visit card without the empty band
+   ========================================================= */
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .refer ol.hj-steps {
+  display: block !important; width: 100% !important; align-self: stretch !important; margin: 4px 0 16px !important; padding: 0 !important; gap: 0 !important; list-style: none !important;
+}
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .refer ol.hj-steps > li {
+  display: flex !important; align-items: center !important; justify-content: flex-start !important; gap: 10px !important; width: 100% !important;
+  padding: 12px 0 !important; margin: 0 !important; background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  border-bottom: 1px solid var(--line2, rgba(14,58,51,.18)) !important; font-size: 15px !important; line-height: 1.5 !important; text-align: start !important;
+}
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .refer ol.hj-steps > li:last-child { border-bottom: 0 !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .refer ol.hj-steps > li > i {
+  flex: none !important; width: 16px !important; height: 16px !important; font-size: 0 !important; color: transparent !important; border-radius: 0 !important; box-shadow: none !important; border: 0 !important;
+  background: #16574C !important;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat !important;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat !important;
+}
+html[data-theme="dark"]:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .refer ol.hj-steps > li > i { background: #72C4A1 !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .refer ol.hj-steps > li > span { flex: 1 1 auto !important; text-align: start !important; background: none !important; padding: 0 !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .refer .hj-rm { align-items: stretch !important; text-align: start !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .refer .hj-rm > :is(h3, p) { text-align: start !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .refer .hj-rm > #refBtn { align-self: flex-start !important; }
+
+/* visit card: photo starts at the card's top edge (the 30px top padding left a white band) */
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .clinic { padding-top: 0 !important; overflow: hidden !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .clinic > .map { margin-top: 0 !important; border-radius: inherit !important; border-end-start-radius: 0 !important; border-end-end-radius: 0 !important; }
+
+/* =========================================================
+   D. #about — quote: the line sits right beside the text; licences: one compact divider card
+   ========================================================= */
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body p.abt-q {
+  text-align: start !important; text-align-last: auto !important; padding: 0 !important; padding-inline-start: 14px !important; margin-top: 16px !important;
+  border: 0 !important; border-inline-start: 3px solid #C8323A !important; width: auto !important; max-width: 100% !important;
+}
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .hj-lead { padding: 20px 16px !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .abt-lic {
+  display: block !important; padding: 4px 16px !important; border-radius: 20px !important; gap: 0 !important;
+}
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .abt-lic > div {
+  display: flex !important; align-items: baseline !important; gap: 10px !important; padding: 12px 0 !important; min-height: 0 !important; height: auto !important;
+  border: 0 !important; border-top: 1px solid var(--line2, rgba(14,58,51,.18)) !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; margin: 0 !important;
+}
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .abt-lic > div:first-child { border-top: 0 !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .abt-lic > div > small { font-size: 14px !important; line-height: 1.6 !important; text-align: start !important; }
+
+/* =========================================================
+   E. ENGLISH type scale on phones (owner 16:53 «الفونتات في الإنجلش راجع مقاسات صح»)
+   Thmanyah stays (no font-family here). Arabic untouched.
+   ========================================================= */
+@media (max-width: 760px) {
+  html[lang="en"]:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body main h1 {
+    font-size: clamp(28px, 7.6vw, 32px) !important; line-height: 1.25 !important; letter-spacing: -0.01em !important;
+  }
+  html[lang="en"]:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body main :is(h2, .h2) {
+    font-size: clamp(24px, 6vw, 30px) !important; font-weight: 700 !important; line-height: 1.3 !important; letter-spacing: -0.005em !important;
+  }
+  html[lang="en"]:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body main h3 {
+    font-size: 17px !important; font-weight: 600 !important; line-height: 1.35 !important;
+  }
+  html[lang="en"]:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body main :is(.gcard, [class*="card"], article, li) h3 {
+    font-size: 16px !important;
+  }
+  html[lang="en"]:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body main p {
+    font-size: 15px !important; line-height: 1.55 !important; font-weight: 400;
+  }
+  /* section subtitles / leads that were ~20px */
+  html[lang="en"]:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body main :is(.lead, .sub, .sv-d, .sec-head p, [class*="lead"], [class*="-sub"], .ph-sub) {
+    font-size: 16px !important; line-height: 1.55 !important;
+  }
+  html[lang="en"]:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body main :is(small, .meta, .muted, figcaption) {
+    font-size: 13px !important; line-height: 1.45 !important; font-weight: 500;
+  }
+  html[lang="en"]:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body main :is(.btn, a.btn, button.btn) {
+    font-size: 15px !important; font-weight: 700 !important; line-height: 1.2 !important;
+  }
+  /* side menu + footer in English: calm sizes */
+  html[lang="en"]:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #mnav :is(a, button, summary) { font-size: 16px !important; line-height: 1.35 !important; }
+  html[lang="en"]:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body footer :is(p, a, li, span, small) { font-size: 14px !important; line-height: 1.5 !important; }
+  html[lang="en"]:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body footer :is(h3, h4, summary) { font-size: 16px !important; line-height: 1.35 !important; }
+  /* English is never right-aligned leftovers from RTL */
+  html[lang="en"]:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body main :is(p, li, h3, dd, dt):not([style*="center"]) { text-align: start; }
+}
+
+/* =========================================================
+   F. Home hero copy — clean 3-line hierarchy (owner 17:31): title 30–34, subtitle 20–22, ONE accent word (red «بلمسة أرقى»)
+   ========================================================= */
+@media (max-width: 760px) {
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .hero.hx .hx-copy { text-align: center !important; }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .hero.hx h1.hx-t {
+    font-size: clamp(30px, 8.4vw, 34px) !important; font-weight: 600 !important; line-height: 1.3 !important;
+    justify-content: center !important; flex-wrap: wrap !important; column-gap: 0.28em !important; row-gap: 0 !important; margin: 0 0 8px !important;
+  }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .hero.hx h1.hx-t :is(.solid, .outline, .outline *) {
+    color: var(--green-d, #0E3A33) !important; -webkit-text-stroke: 0 !important; -webkit-text-fill-color: currentColor !important;
+    background: none !important; font-size: inherit !important; font-weight: inherit !important; line-height: inherit !important;
+  }
+  html[data-theme="dark"]:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .hero.hx h1.hx-t :is(.solid, .outline, .outline *) { color: #EAF2EE !important; }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .hero.hx .hx-sub {
+    font-size: clamp(20px, 5.6vw, 22px) !important; font-weight: 500 !important; line-height: 1.5 !important; margin: 0 0 18px !important; text-align: center !important;
+  }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .hero.hx .hx-sub > em { font-style: normal !important; font-weight: 600 !important; color: #C8323A !important; }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .hero.hx .hx-sub > span:last-of-type { display: block !important; font-size: 17px !important; font-weight: 400 !important; color: var(--muted, #55605A) !important; margin-top: 2px !important; }
+  html[data-theme="dark"]:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .hero.hx .hx-sub > span:last-of-type { color: #B9C7C0 !important; }
+  html[data-theme="dark"]:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .hero.hx .hx-sub > span:first-child { color: #EAF2EE !important; }
+}
+
+/* =========================================================
+   G. Partner pages (#pt-*) — logo tile + code row centred, equal 48px heights
+   ========================================================= */
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .pxp-codeb .pxp-lg { display: flex !important; justify-content: center !important; align-items: center !important; text-align: center !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .pxp-codeb .pxp-lw { margin: 0 auto !important; display: flex !important; justify-content: center !important; align-items: center !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .pxp-codeb .pxp-lw > img { margin: 0 auto !important; display: block !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .pxp-codeb .sx-st { align-items: center !important; text-align: center !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .pxp-code {
+  display: flex !important; justify-content: center !important; align-items: stretch !important; gap: 8px !important; width: 100% !important; max-width: 340px !important; margin: 0 auto !important; padding: 0 !important; border: 0 !important; background: none !important;
+}
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .pxp-code > code {
+  flex: 1 1 auto !important; min-width: 0 !important; height: 48px !important; min-height: 48px !important; padding: 0 12px !important; margin: 0 !important;
+  display: flex !important; align-items: center !important; justify-content: center !important; border-radius: 999px !important; font-size: 15px !important; letter-spacing: .04em !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; direction: ltr !important;
+}
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .pxp-code > :is(button, .btn) {
+  flex: none !important; height: 48px !important; min-height: 48px !important; padding: 0 18px !important; margin: 0 !important; border-radius: 999px !important; align-self: stretch !important;
+}
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body p.pxp-terms { text-align: center !important; margin: 12px auto 0 !important; max-width: 320px !important; font-size: 14px !important; line-height: 1.6 !important; }
+
+/* EN: fact boxes on service pages — label and value both on the start side (RTL leftover) */
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .sv-hero .sv-facts > span { text-align: start !important; justify-items: start !important; justify-content: start !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .sv-hero .sv-facts > span > :is(b, small) { text-align: start !important; justify-self: start !important; }
+
+/* Saudi rewrite (offers-x): the replaced UK text (.ofx-ksa-h) must stay hidden everywhere — footer/about showed both glued */
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .ofx-ksa-h { display: none !important; }
+/* footer promise links were flex → spaces around «14 days» collapsed («within14 daysof») */
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body a.sx-fta { display: inline !important; white-space: normal !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body a.sx-fta .mx-nw { white-space: nowrap !important; }
+
+/* =========================================================
+   H. RED ONLY (owner 17:49 «مش شغالين بالاحمر») — last coral/orange leftovers → brand red #C8403F (light #B5383A)
+   ========================================================= */
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #mnav :is(.mx-gl a.cur, .mx-g.cur > .mx-gh) { color: #C8403F !important; background: rgba(200, 64, 63, .10) !important; }
+html[data-theme="light"]:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #mnav :is(.mx-gl a.cur, .mx-g.cur > .mx-gh) { color: #B5383A !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .dx-warm .dx-stage { background: radial-gradient(70% 60% at 50% 58%, rgba(200, 64, 63, .24), transparent 70%), linear-gradient(180deg, #1a1011, #0b0606 80%) !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .dx-warm .dx-glow { background: radial-gradient(closest-side, rgba(200, 64, 63, .40), transparent) !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .dx-warm .dx-ghost { background-image: linear-gradient(180deg, rgba(200, 64, 63, .55), rgba(200, 64, 63, 0)) !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .dx-warm .dx-stat { background: rgba(200, 64, 63, .07) !important; border-color: rgba(200, 64, 63, .22) !important; }
+html[data-theme="light"]:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .dx-warm :is(.dx-specs i, .dx-hd b, .dx-stat b) { color: #B5383A !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .app-intro .ai-ring.r2 { border-color: rgba(200, 64, 63, .3) !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .hx2 .hxc-chip[data-t="mid"] { background: rgba(200, 64, 63, .12) !important; color: #B5383A !important; }
+html[data-theme="dark"]:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .hx2 .hxc-chip[data-t="mid"] { color: #F08A8E !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .hx2 .hxc-care { background: rgba(200, 64, 63, .08) !important; border-color: rgba(200, 64, 63, .30) !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .badge.soon { background: rgba(200, 64, 63, .10) !important; color: #B5383A !important; }
+
+/* =========================================================
+   I. Device detail «خدمات أخرى قد تهمك» — one tidy row card, equal heights; no red dash under the title
+   ========================================================= */
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .dxs-sh::after { display: none !important; content: none !important; }
+@media (max-width: 760px) {
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body div.dxs-svc > a.dxs-sc {
+    display: grid !important; grid-template-columns: 112px minmax(0, 1fr) !important; align-items: stretch !important;
+    height: 124px !important; min-height: 124px !important; padding: 0 !important; gap: 0 !important; overflow: hidden !important;
+    border-radius: 18px !important; border: 0 !important; box-shadow: none !important; background: #fff !important;
+  }
+  html[data-theme="dark"]:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body div.dxs-svc > a.dxs-sc { background: rgba(255, 255, 255, .05) !important; }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body div.dxs-svc > a.dxs-sc > img {
+    width: 112px !important; height: 124px !important; max-height: none !important; object-fit: cover !important; border-radius: 0 !important; margin: 0 !important; background: #E3ECE6 !important;
+  }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body div.dxs-svc > a.dxs-sc > .dxs-sc-b {
+    display: flex !important; flex-direction: column !important; justify-content: center !important; align-items: flex-start !important; gap: 3px !important;
+    width: auto !important; min-width: 0 !important; padding: 10px 14px !important; text-align: start !important;
+  }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body div.dxs-svc > a.dxs-sc > .dxs-sc-b > * { width: 100% !important; text-align: start !important; margin: 0 !important; }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body div.dxs-svc > a.dxs-sc > .dxs-sc-b > b { white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; font-size: 16px !important; font-weight: 600 !important; }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body div.dxs-svc > a.dxs-sc > .dxs-sc-b > small { white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; font-size: 13px !important; }
+}
+
+/* Sticky hover on touch phones: hover colours only where a real pointer can hover */
+@media (hover: none) {
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body a.dxs-svc:hover { background: transparent !important; color: #C8323A !important; border-style: dashed !important; }
+}
+
+/* Nothing under the floating tab bar: room at the end of the footer */
+@media (max-width: 760px) {
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body > footer { padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important; }
+}
+@media (hover: none) {
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body :is(a.link, .plx-more, .trust2 .tr-lic > div, .mnav .mn-links a):hover { background: transparent !important; }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .mnav .mn-links a:hover { padding-inline: revert !important; }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body :is(.plx-nav .pn-b, .mn-close):hover { transform: none !important; }
+}
+
+/* Device page «المناطق»: equal-width pills in a neat grid (rule 10), lone last one spans */
+@media (max-width: 760px) {
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .dxs-achips {
+    display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; width: 100% !important;
+  }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .dxs-achips > * {
+    width: 100% !important; min-width: 0 !important; margin: 0 !important; display: flex !important; align-items: center !important; justify-content: center !important;
+    min-height: 40px !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; grid-column: auto !important;
+  }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .dxs-achips > :last-child:nth-child(3n + 1) { grid-column: 1 / -1 !important; }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .dxs-achips > :last-child:nth-child(3n + 2) { grid-column: span 2 !important; }
+}
+
+/* =========================================================
+   J. Round 3 — #results video cards fill the 2 columns; #bmi activity pills equal height
+   ========================================================= */
+@media (max-width: 760px) {
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .rb-stories .vd-grid.hj-vrow {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; width: 100% !important; margin-inline: 0 !important; padding-inline: 0 !important;
+  }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .rb-stories .vd-grid.hj-vrow > figure {
+    width: 100% !important; max-width: none !important; min-width: 0 !important; margin: 0 !important; justify-self: stretch !important; height: auto !important;
+  }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .rb-stories .vd-grid.hj-vrow > figure :is(video, img) {
+    width: 100% !important; aspect-ratio: 9 / 14 !important; height: auto !important; object-fit: cover !important;
+  }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .rb-stories .vd-grid.hj-vrow > figure figcaption { padding: 10px 12px !important; }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .rb-stories .vd-grid.hj-vrow > figure figcaption b { width: auto !important; font-size: 15px !important; line-height: 1.4 !important; }
+
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .bm-act { grid-auto-rows: 1fr !important; gap: 8px !important; }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .bm-act > button {
+    min-height: 48px !important; height: 100% !important; font-size: 14px !important; line-height: 1.3 !important; padding: 6px 10px !important; text-align: center !important;
+  }
+}
+
+/* Article (#j-*): summary bullets one size (the one-line shrink made them 13.5 / 14 / 16px); section titles start-aligned like the body */
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .jxa-key li {
+  font-size: 15px !important; line-height: 1.6 !important; white-space: normal !important; letter-spacing: 0 !important; transform: none !important;
+}
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .jxa-body > :is(h2, h3) { text-align: start !important; }
+
+/* #shipping / #returns: tinted boxes inside the white card → divider rows (no box inside a box, rule 38) */
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body :is(ul.sx-zones, ul.sx-list) { gap: 0 !important; width: 100% !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body :is(ul.sx-zones, ul.sx-list) > li {
+  background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  border-bottom: 1px solid var(--line2, rgba(14,58,51,.18)) !important; padding: 12px 0 !important; margin: 0 !important; text-align: start !important;
+}
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body :is(ul.sx-zones, ul.sx-list) > li:last-child { border-bottom: 0 !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body :is(ul.sx-zones, ul.sx-list) > li * { text-align: start !important; }
+
+/* =========================================================
+   K. متجر ريبودي (#prime) banners — premium, Noon-style in our identity (owner 20:12 «البانرات دي محتاجة تطوير»)
+   Rich deep green / deep brand-red surfaces in BOTH themes, soft texture, bigger floating packshots,
+   title + one-line subtitle + red CTA pill. Each banner can take a designed scene image
+   assets/media/shopbn/<key>.webp (polish-x.js adds .px-img + --px-bg); until then the packshot composition shows.
+   ========================================================= */
+@keyframes pxFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-bn { --tone: #0B332C; --tone2: #1A6656; --tone3: #72C4A1; color: #fff !important; isolation: isolate; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-bn.px-red { --tone: #4A161C; --tone2: #8E2A33; --tone3: #E5484D; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-bn:not(.px-img) {
+  background:
+    radial-gradient(60% 70% at 50% 30%, color-mix(in srgb, var(--tone3) 28%, transparent), transparent 70%),
+    radial-gradient(120% 90% at 50% 110%, var(--tone) 30%, transparent 75%),
+    linear-gradient(160deg, var(--tone2) 0%, var(--tone) 78%) !important;
+}
+/* fine texture (no image file): soft diagonal sheen + dotted grain */
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-bn::after {
+  content: "" !important; position: absolute !important; inset: 0 !important; z-index: 0 !important; pointer-events: none !important; display: block !important;
+  background:
+    repeating-linear-gradient(125deg, rgba(255,255,255,.035) 0 2px, transparent 2px 14px),
+    radial-gradient(rgba(255,255,255,.06) 1px, transparent 1.4px) 0 0 / 12px 12px !important;
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent 85%); mask-image: linear-gradient(180deg, #000, transparent 85%);
+}
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-bn.px-img::after { display: none !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-bn.px-img { background: var(--px-bg) center / cover no-repeat, var(--tone) !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-bn.px-img .phx-stage { display: none !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-bn .phx-stage { z-index: 1 !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-bn .phx-bt { z-index: 3 !important; color: #fff !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-bn .phx-bt :is(h1, h2, h3, b) { color: #fff !important; text-shadow: 0 2px 14px rgba(0,0,0,.25); }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-bn .phx-bs { color: rgba(255,255,255,.86) !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-bn .phx-cta { background: #C8403F !important; color: #fff !important; box-shadow: 0 10px 22px -10px rgba(0,0,0,.55) !important; font-weight: 700 !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-bn .phx-stage img { filter: drop-shadow(0 22px 22px rgba(0,0,0,.42)) drop-shadow(0 4px 6px rgba(0,0,0,.25)) !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-sl.on .phx-stage img, html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-side .phx-stage img { animation: pxFloat 6s ease-in-out infinite; will-change: transform; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-stage img:nth-child(2) { animation-delay: -1.5s !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-stage img:nth-child(3) { animation-delay: -3s !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-stage img:nth-child(4) { animation-delay: -4.5s !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-dots button { background: rgba(255,255,255,.45) !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-dots button[aria-current="true"] { background: #fff !important; }
+@media (prefers-reduced-motion: reduce) { html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-stage img { animation: none !important; } }
+
+/* ---------- phone ---------- */
+@media (max-width: 760px) {
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-hero { gap: 12px !important; }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-slider { height: clamp(320px, 46svh, 420px) !important; border-radius: 22px !important; }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-bn-hero { display: block !important; height: 100% !important; border-radius: 22px !important; }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-bn::before { display: none !important; }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-bn-hero .phx-stage {
+    position: absolute !important; inset: 0 0 auto 0 !important; width: 100% !important; height: 60% !important;
+    display: flex !important; align-items: flex-end !important; justify-content: center !important; padding: 18px 20px 0 !important; margin: 0 !important;
+    -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent) !important; mask-image: linear-gradient(180deg, #000 82%, transparent) !important;
+  }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-bn-hero .phx-stage img { height: 92% !important; width: auto !important; max-width: 44% !important; margin-inline: -4% !important; object-fit: contain !important; }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-bn-hero .phx-stage[data-n="3"] img { max-width: 36% !important; }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-bn-hero .phx-stage[data-n="3"] img:nth-child(odd) { height: 78% !important; }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-bn-hero .phx-stage:is([data-n="4"], [data-n="5"]) img { max-width: 29% !important; height: 76% !important; }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-bn-hero .phx-stage[data-n="4"] img:nth-child(2) { height: 92% !important; }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-bn-hero .phx-bt {
+    position: absolute !important; inset: auto 0 0 0 !important; width: 100% !important; height: auto !important;
+    display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: flex-end !important; gap: 6px !important;
+    padding: 40px 20px 38px !important; text-align: center !important;
+    background: linear-gradient(0deg, color-mix(in srgb, var(--tone) 92%, transparent) 0%, color-mix(in srgb, var(--tone) 70%, transparent) 55%, transparent 100%) !important;
+  }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-bn-hero.px-img .phx-bt { background: linear-gradient(0deg, rgba(5,22,19,.86) 0%, rgba(5,22,19,.55) 55%, transparent 100%) !important; }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-bn-hero.px-red.px-img .phx-bt { background: linear-gradient(0deg, rgba(40,10,14,.86) 0%, rgba(40,10,14,.55) 55%, transparent 100%) !important; }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-bn-hero .phx-bt :is(h1, h2) { font-size: 28px !important; font-weight: 700 !important; line-height: 1.3 !important; white-space: nowrap !important; }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-bn-hero .phx-bs-d { display: none !important; }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-bn-hero .phx-bs-m { display: block !important; font-size: 14px !important; line-height: 1.5 !important; max-width: 100% !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; -webkit-line-clamp: unset !important; }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-bn-hero .phx-cta { min-height: 40px !important; padding: 0 22px !important; font-size: 15px !important; margin-top: 6px !important; }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-nav { inset: auto 0 14px 0 !important; justify-content: center !important; z-index: 4 !important; }
+
+  /* the two half tiles: equal, taller, packshots bigger, text at the bottom over a soft gradient */
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-side { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-template-rows: none !important; gap: 12px !important; height: auto !important; }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-bn-mini { display: block !important; position: relative !important; aspect-ratio: 4 / 5 !important; height: auto !important; min-height: 0 !important; border-radius: 20px !important; }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-bn-mini .phx-stage {
+    position: absolute !important; inset: 0 0 auto 0 !important; width: 100% !important; height: 66% !important; padding: 14px 10px 0 !important;
+    display: flex !important; align-items: flex-end !important; justify-content: center !important;
+    -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent) !important; mask-image: linear-gradient(180deg, #000 80%, transparent) !important;
+  }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-bn-mini .phx-stage img { height: 88% !important; width: auto !important; max-width: 56% !important; margin-inline: -6% !important; object-fit: contain !important; }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-bn-mini .phx-bt {
+    position: absolute !important; inset: auto 0 0 0 !important; width: 100% !important; padding: 28px 12px 14px !important;
+    display: flex !important; flex-direction: column !important; align-items: center !important; gap: 8px !important; text-align: center !important;
+    background: linear-gradient(0deg, color-mix(in srgb, var(--tone) 94%, transparent) 0%, color-mix(in srgb, var(--tone) 60%, transparent) 60%, transparent 100%) !important;
+  }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-bn-mini.px-img .phx-bt { background: linear-gradient(0deg, rgba(5,22,19,.85) 0%, rgba(5,22,19,.45) 60%, transparent 100%) !important; }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-bn-mini .phx-bt h3 { font-size: 19px !important; font-weight: 700 !important; line-height: 1.3 !important; white-space: nowrap !important; }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-bn-mini .phx-bs { display: none !important; }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-bn-mini .phx-cta { min-height: 34px !important; padding: 0 16px !important; font-size: 13px !important; }
+}
+/* on the deep-red banners the CTA turns white with red text (red on red does not read) */
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-bn.px-red .phx-cta { background: #fff !important; color: #B5383A !important; }
+
+/* =========================================================
+   L. Designer scenes in every banner / picture box (polish-x.js scenes()). Scene = background, packshots hidden (.px-hide),
+   product side via --px-pos, soft fade on edges, text over a soft gradient where it sits on the picture.
+   ========================================================= */
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .px-hide { display: none !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .px-scene:not(.phx-bn):not(.phx-fill) {
+  background: var(--px-bg) var(--px-pos, center) / cover no-repeat !important; border-radius: 18px !important; overflow: hidden !important;
+  -webkit-mask-image: linear-gradient(180deg, #000 86%, transparent 100%); mask-image: linear-gradient(180deg, #000 86%, transparent 100%);
+}
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body :is(.pm-hv, .x-packs).px-scene { display: block !important; width: 100% !important; aspect-ratio: 16 / 9 !important; height: auto !important; min-height: 0 !important; position: relative !important; inset: auto !important; transform: none !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .xo-pimgs.px-scene { display: block !important; width: 100% !important; aspect-ratio: 2 / 1 !important; height: auto !important; min-height: 0 !important; position: relative !important; inset: auto !important; transform: none !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .plx-phm.prod.px-scene, html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .sx-pk.px-scene, html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .pt-mi.prod.px-scene { background-size: cover !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .pt-mi.prod.px-scene > em { position: relative; z-index: 1; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body video.px-scene-v { object-fit: cover !important; object-position: var(--px-pos, center) !important; background: #0B332C !important; }
+
+/* #prime banners that carry text on the picture */
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-bn.px-scene, html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-fill.px-scene { background: var(--px-bg) var(--px-pos, center) / cover no-repeat, var(--tone, #0B332C) !important; color: #fff !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .px-scene::after { display: none !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-fill.px-scene { --tone: #0B332C; position: relative !important; overflow: hidden !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-fill.px-scene.px-red { --tone: #4A161C; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-fill.px-scene .phx-bt { position: relative; z-index: 2; color: #fff !important; background: linear-gradient(180deg, color-mix(in srgb, var(--tone) 88%, transparent) 0%, color-mix(in srgb, var(--tone) 55%, transparent) 60%, transparent 100%) !important; padding-bottom: 40px !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-fill.px-scene .phx-bt :is(b, span:not(.phx-cta)) { color: #fff !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-fill.px-scene .phx-cta, html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-bn.px-scene .phx-cta { background: #C8403F !important; color: #fff !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-bn.px-scene.px-red .phx-cta, html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-fill.px-scene.px-red .phx-cta { background: #fff !important; color: #B5383A !important; }
+@media (max-width: 760px) {
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx :is(.phx-bn-full, .phx-bn-wa).px-scene { display: block !important; position: relative !important; height: 300px !important; min-height: 0 !important; border-radius: 22px !important; }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx .phx-bn-wa.px-scene { height: 280px !important; }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx :is(.phx-bn-full, .phx-bn-wa).px-scene::before { display: none !important; }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx :is(.phx-bn-full, .phx-bn-wa).px-scene .phx-bt {
+    position: absolute !important; inset: auto 0 0 0 !important; width: 100% !important; padding: 56px 18px 18px !important;
+    display: flex !important; flex-direction: column !important; align-items: center !important; gap: 6px !important; text-align: center !important;
+    background: linear-gradient(0deg, rgba(5,22,19,.9) 0%, rgba(5,22,19,.62) 55%, transparent 100%) !important;
+  }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx :is(.phx-bn-full, .phx-bn-wa).px-scene .phx-bt :is(h2, h3) { font-size: 22px !important; color: #fff !important; }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx :is(.phx-bn-full, .phx-bn-wa).px-scene .phx-bs { color: rgba(255,255,255,.88) !important; font-size: 13.5px !important; -webkit-line-clamp: 2 !important; }
+}
+@media (max-width: 760px) {
+  /* wide scenes on phones: products band on top (no text over the packs), text below on the banner tone */
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx :is(.phx-bn-full, .phx-bn-wa).px-scene { background: var(--px-bg) var(--px-x, 90%) 0 / auto 58% no-repeat, linear-gradient(var(--tone, #0B332C), var(--tone, #0B332C)) !important; }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body #phx :is(.phx-bn-full, .phx-bn-wa).px-scene .phx-bt { padding-top: 40px !important; background: linear-gradient(0deg, var(--tone, #0B332C) 0%, var(--tone, #0B332C) 62%, transparent 100%) !important; }
+  /* scene picture boxes under text: zoom to the products half (the empty half was for desktop text) */
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body :is(.pm-hv, .x-packs, .plx-phm.prod, .xo-pimgs).px-scene { background-size: 178% auto !important; background-position: var(--px-x, 90%) 62% !important; }
+}
+
+/* =========================================================
+   M. Home «نتائجنا» row: before/after compare (polish-x.js homeBA) — slow sweep + crossfade between 2–3 pairs, CSS only
+   ========================================================= */
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body a.px-hasba { position: relative !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body a.px-hasba > video.px-frame { opacity: 0 !important; background: transparent !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body a.px-hasba > .px-ba { position: absolute; z-index: 1; overflow: hidden; pointer-events: auto; background: #0B332C; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body a.px-hasba > .hr-bt { z-index: 2 !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .px-ba .px-bap { position: absolute; inset: 0; opacity: 0; animation: pxPair3 27s infinite; animation-delay: calc(var(--i) * 9s); }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .px-ba[data-n="2"] .px-bap { animation-name: pxPair2; animation-duration: 18s; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .px-ba[data-n="1"] .px-bap { animation: none; opacity: 1; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .px-ba .px-bap > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .px-ba .px-bap > img.px-baa { clip-path: inset(0 0 0 80%); animation: pxSweepClip 9s ease-in-out infinite; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .px-ba .px-bah { position: absolute; top: 0; bottom: 0; left: 80%; width: 2px; margin-left: -1px; background: rgba(255,255,255,.9); box-shadow: 0 0 12px rgba(0,0,0,.35); animation: pxSweepLine 9s ease-in-out infinite; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .px-ba .px-bah::after { content: ""; position: absolute; top: 50%; left: 50%; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; background: #C8403F; box-shadow: 0 4px 12px rgba(0,0,0,.35); }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .px-ba .px-bal { position: absolute; top: 12px; padding: 3px 10px; border-radius: 999px; background: rgba(6,20,17,.6); color: #fff; font-size: 12px; font-weight: 500; line-height: 1.5; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .px-ba .px-bal.l { left: 12px; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .px-ba .px-bal.r { right: 12px; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .px-ba .px-baref { position: absolute; bottom: 12px; right: 12px; padding: 2px 9px; border-radius: 999px; background: rgba(6,20,17,.55); color: rgba(255,255,255,.9); font-size: 11px; line-height: 1.5; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .px-ba:is(:hover, :active) :is(.px-bap, .px-baa, .px-bah) { animation-play-state: paused !important; }
+@keyframes pxSweepClip { 0%, 100% { clip-path: inset(0 0 0 80%); } 50% { clip-path: inset(0 0 0 20%); } }
+@keyframes pxSweepLine { 0%, 100% { left: 80%; } 50% { left: 20%; } }
+@keyframes pxPair3 { 0% { opacity: 0; } 3% { opacity: 1; } 33% { opacity: 1; } 36% { opacity: 0; } 100% { opacity: 0; } }
+@keyframes pxPair2 { 0% { opacity: 0; } 4% { opacity: 1; } 50% { opacity: 1; } 54% { opacity: 0; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .px-ba .px-bap { animation: none !important; opacity: 0; }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .px-ba .px-bap:first-child { opacity: 1; }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .px-ba .px-bap > img.px-baa { animation: none !important; clip-path: inset(0 0 0 50%); }
+  html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .px-ba .px-bah { animation: none !important; left: 50%; }
+}
+/* scene boxes whose packshots were their only content keep a real size */
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .sx-pk.px-scene { display: block !important; width: 100% !important; aspect-ratio: 4 / 3 !important; height: auto !important; min-height: 186px !important; }
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .pt-mi.prod.px-scene, html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13) body .plx-phm.prod.px-scene { min-height: 170px !important; }

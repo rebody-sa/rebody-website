@@ -1,0 +1,37 @@
+/* r21 — English pages only (en/*.html, <html lang="en" dir="ltr">): Latin type that pairs with Thmanyah + LTR fixes.
+   Manrope (sans) and Playfair Display (display serif), latin subset, from jsDelivr (the site already loads GSAP/three there). */
+@font-face { font-family: "RB Sans EN"; font-style: normal; font-weight: 200 800; font-display: swap;
+  src: url("https://cdn.jsdelivr.net/npm/@fontsource-variable/manrope@5.1.1/files/manrope-latin-wght-normal.woff2") format("woff2-variations"); }
+@font-face { font-family: "RB Display EN"; font-style: normal; font-weight: 400 900; font-display: swap;
+  src: url("https://cdn.jsdelivr.net/npm/@fontsource-variable/playfair-display@5.1.1/files/playfair-display-latin-wght-normal.woff2") format("woff2-variations"); }
+:root { --f-sans: "RB Sans EN", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        --f-display: "RB Display EN", Georgia, "Times New Roman", serif; }
+html[lang="en"] body { line-height: 1.6; }
+/* kashida containers: English simply wraps */
+html[lang="en"] kj.k { display: inline; white-space: normal; }
+
+/* harms layer: the girl stays on the left like the Arabic page, so the heading + dots sit on the right */
+html[lang="en"] .mh-head, html[lang="en"] .mh-dots { inset-inline-start: auto; inset-inline-end: var(--pad); text-align: end; }
+html[lang="en"] .mh-dots { justify-content: flex-end; }
+@media (min-width: 900px) {
+  html[lang="en"] .mh-head, html[lang="en"] .mh-dots { inset-inline-end: 6vw; }
+  html[lang="en"] .mh-deck { inset-inline: auto 6vw; }
+}
+/* «Did you know that Rebody can take you to the body of your dreams?» — English lines wrap (the Arabic ones are kashida-fitted on one line) */
+html[lang="en"] .mt-line .mt-l { white-space: normal; }
+/* gold «And also» cards: longer English lines wrap */
+html[lang="en"] .hw-list .hw-l { white-space: normal; }
+/* headings that are one kashida-fitted line in Arabic: English is longer, so these wrap */
+html[lang="en"] :is(.mcta-t, .cta-title .cl, .hw-gold-t, .hw-t, .gs-card .gs-title, .p-bt b, .p-bt > span, .np-list b) { white-space: normal; text-wrap: balance; }
+@media (max-width: 720px) {
+  html[lang="en"] .mcta-t { font-size: clamp(28px, 8.4vw, 46px); line-height: 1.2; }
+  html[lang="en"] .cta-title { font-size: clamp(32px, 9.6vw, 50px); line-height: 1.2; }
+  html[lang="en"] .mcta-offer { font-size: clamp(22px, 6.2vw, 36px); line-height: 1.3; }
+  /* header: logo + language pill + the booking pill on one row */
+  html[lang="en"] .topbar .pill { white-space: nowrap; font-size: 12px; padding: 7px 11px; letter-spacing: -.005em; }
+}
+/* booking sheet time chips read «8:00 PM» left-to-right */
+html[lang="en"] .bk-tm, html[lang="en"] .bk-tm * { direction: ltr; unicode-bidi: isolate; }
+/* Arabic paragraphs are split into kashida-fitted lines (.jl blocks); English runs them as one flowing paragraph */
+html[lang="en"] .pg14 .jl, html[lang="en"] .jr-head .jl, html[lang="en"] .jr-card .jl { display: inline; }
+html[lang="en"] .jl + .jl::before { content: " "; }
