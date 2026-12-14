@@ -480,9 +480,10 @@
       docs: '<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/>',
       msg: '<path d="M4 5h16v11H9l-5 4z"/>',
       devices: '<rect x="7" y="6" width="10" height="12" rx="3"/><path d="M9 6l1-3h4l1 3M9 18l1 3h4l1-3M12 10v2l1.5 1"/>',
-      profile: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>' };
+      profile: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+      ai: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>' };
     const svg = (k, s = 18) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ico[k]}</svg>`;
-    const nav = [["home", D("Overview", "نظرة عامة")], ["journey", D("My journey", "رحلتي العلاجية")], ["med", D("Medical record", "الملف الطبي")], ["metrics", D("My results", "نتائجي")], ["appt", D("Appointments", "المواعيد")], ["orders", D("Orders", "الطلبات")], ["docs", D("Documents", "المستندات")], ["devices", D("Watch & apps", "الساعة والتطبيقات")], ["msg", D("Care team", "فريق الرعاية")], ["profile", D("Settings", "الإعدادات")]];
+    const nav = [["home", D("Overview", "نظرة عامة")], ["ai", D("Ask your file", "اسأل ملفك")], ["journey", D("My journey", "رحلتي العلاجية")], ["med", D("Medical record", "الملف الطبي")], ["metrics", D("My results", "نتائجي")], ["appt", D("Appointments", "المواعيد")], ["orders", D("Orders", "الطلبات")], ["docs", D("Documents", "المستندات")], ["devices", D("Watch & apps", "الساعة والتطبيقات")], ["msg", D("Care team", "فريق الرعاية")], ["profile", D("Settings", "الإعدادات")]];
     if (!nav.some(n => n[0] === dashTab)) dashTab = "home";
     // sample data (clearly labelled as demo)
     const PG = {
@@ -490,7 +491,7 @@
         rows: [["04 Oct", 78.4, 31.2, 29.1], ["18 Oct", 77.1, 30.0, 29.4], ["08 Nov", 75.9, 28.6, 29.8], ["29 Nov", 74.8, 27.4, 30.1]],
         mt: { weight: [1, D("Weight", "الوزن"), "kg", -1], fat: [2, D("Body fat", "نسبة الدهون"), "%", -1], muscle: [3, D("Muscle mass", "الكتلة العضلية"), "kg", 1] }, def: "fat",
         tasks: [[1, D("Health questionnaire", "استبيان الحالة الصحية"), D("Completed 02 Oct", "اكتمل 02 أكتوبر")], [0, D("Sign consent for Venus Legacy", "توقيع الموافقة لجلسات Venus Legacy"), D("Before 13 Dec", "قبل 13 ديسمبر")], [0, D("Upload a progress photo", "ارفع صورة متابعة"), D("Private — only your clinician sees it", "خاصة — لا يطّلع عليها إلا طبيبك")], [0, D("Drink 2 L water the day before", "اشرب لترين من الماء قبل الجلسة بيوم"), D("Aftercare tip", "نصيحة رعاية")]] },
-      skin: { name: D("Skin renewal", "تجديد البشرة"), src: D("Skin scan", "فحص البشرة"), next: "microneedle", plan: [["consult", 1, 1, "done"], ["hydra", 3, 3, "done"], ["microneedle", 1, 3, "now"], ["peel", 0, 2, "next"]],
+      skin: { name: D("Skin renewal", "تجديد البشرة"), src: D("Skin scan", "فحص البشرة"), next: "morpheus", plan: [["consult", 1, 1, "done"], ["hydra", 3, 3, "done"], ["morpheus", 1, 3, "now"], ["peel", 0, 2, "next"]],
         rows: [["06 Oct", 48, 62, 41], ["27 Oct", 55, 66, 38], ["17 Nov", 61, 71, 35], ["01 Dec", 66, 74, 33]],
         mt: { hyd: [1, D("Hydration", "الترطيب"), "/100", 1], tex: [2, D("Texture", "ملمس البشرة"), "/100", 1], pig: [3, D("Pigmentation", "التصبغات"), "/100", -1] }, def: "hyd",
         tasks: [[1, D("Skin questionnaire", "استبيان البشرة"), D("Completed 06 Oct", "اكتمل 06 أكتوبر")], [0, D("SPF 50 every morning", "واقي شمس SPF 50 كل صباح"), D("Daily — 3/7 this week", "يوميًا — 3 من 7 هذا الأسبوع")], [0, D("Stop retinol 5 days before", "أوقف الريتينول قبل 5 أيام"), D("Before 13 Dec", "قبل 13 ديسمبر")], [0, D("Upload a face photo (no make-up)", "ارفع صورة للوجه بدون مكياج"), D("Same light as last time", "بنفس الإضاءة السابقة")]] },
@@ -576,6 +577,13 @@
       ${wear(false)}
       <div class="pp-grid g-2-1">${card(esc(PGc.src), chart(false), "", `<a class="lnk" data-dt="metrics" href="javascript:void 0">${D("All readings", "كل القياسات")} →</a>`)}${card(D("To do", "المطلوب منك"), taskHTML, "", `<span class="pp-pill warn">${tasks.filter(t => !t[0]).length}</span>`)}</div>
       <div class="pp-grid g-3"><button class="pp-card pp-qk" data-dt="docs"><span>${svg("docs", 22)}</span><b>${D("Documents", "المستندات")}</b><small>${docsL.length} ${D("files", "ملفات")}</small></button><button class="pp-card pp-qk" data-dt="orders"><span>${svg("orders", 22)}</span><b>${D("Orders", "الطلبات")}</b><small>${D("1 on the way", "طلب في الطريق")}</small></button><button class="pp-card pp-qk" data-dt="msg"><span>${svg("msg", 22)}</span><b>${D("Messages", "الرسائل")}</b><small>${D("1 new from your clinician", "رسالة جديدة من طبيبك")}</small></button></div>`;
+    window.RB_FILE = { A, first, prog: PGc.name, src: PGc.src, pct, done: doneS, total: totS, left: totS - doneS,
+      plan: plan.map(([id, d, n, s]) => [T(id), d, n, s]), tasks, docs: docsL, orders, ost,
+      next: { id: PGc.next, name: T(PGc.next), dateAr: "السبت 13 ديسمبر", dateEn: "Sat 13 Dec", time: "11:30 – 12:15", place: D("Rebody, Room 2", "ريبودي، غرفة 2") },
+      metric: { label: mlab, unit: mu, dir, vals, dates: ib.map(r => r[0]) },
+      health: { allergy: tr("dm_none"), cond: tr("dm_none"), meds: tr("dm_none") } };
+    if (dashTab === "ai") body = '<div id="faiRoot" class="fai"></div>';
+    else if (dashTab === "home") body = '<div class="fai-sum" id="faiSum"></div>' + body;
     const title = (nav.find(n => n[0] === dashTab) || nav[0])[1];
     return `<div class="ppx"><header class="pp-top"><div class="pp-id"><span class="pp-avatar">${esc(first.slice(0, 1).toUpperCase())}</span><div><small>${D("Welcome back", "أهلًا بعودتك")}</small><h2>${esc(ck.user)}</h2><p><span class="pp-pill">${D("Member since Oct 2026", "عضو منذ أكتوبر 2026")}</span><span class="pp-pill" dir="ltr">ID RB-10482</span><span class="pp-pill live">${esc(PGc.name)}</span></p></div></div><div class="pp-prog"><small>${D("Preview a programme", "استعرض ملفًا تجريبيًا حسب الخدمة")}</small><div class="pp-seg">${[["body", D("Body", "الجسم")], ["skin", D("Skin", "البشرة")], ["weight", D("Weight", "الوزن")]].map(([k, l]) => `<button data-prog="${k}" aria-pressed="${k === dashProg}">${esc(l)}</button>`).join("")}</div></div><div hidden><div></div></div>
       <div class="pp-stats"><div><small>${D("Next visit", "الموعد القادم")}</small><b dir="ltr">13 Dec</b></div><div><small>${D("Plan", "الخطة")}</small><b dir="ltr">${pct}%</b></div><div><small>${D("Sessions left", "جلسات متبقية")}</small><b dir="ltr">${totS - doneS}</b></div><div><small>${esc(mlab)}</small><b dir="ltr" class="${good ? "pp-good" : ""}">${dTxt}</b></div></div>
@@ -591,7 +599,7 @@
   function renderAccount() { const el = $("#acct"); if (!el) return; document.documentElement.classList.toggle("pp-in", !!ck.user); const st = renderAccount.st || { tab: "in", sent: false, id: "" };
     requestAnimationFrame(() => { const nv = document.querySelector(".pp-nav"), a = nv && nv.querySelector("[aria-selected=true]"); if (nv && a) nv.scrollLeft += (a.getBoundingClientRect().left + a.offsetWidth / 2) - (nv.getBoundingClientRect().left + nv.clientWidth / 2); });
     el.innerHTML = ck.user ? dashHTML()
-      : `<div class="ac-split"><aside class="ac-art"><img src="assets/img/ritual.webp" alt="" loading="lazy"><div class="ac-art-in"><span class="ac-art-k">${lang === "ar" ? "حسابك في ريبودي" : "Your Rebody account"}</span><h2>${lang === "ar" ? "رحلتك كلها في مكان واحد" : "Your whole journey, in one place"}</h2>
+      : `<div class="ac-split"><aside class="ac-art"><img src="assets/media/rebody/journey/hb_welcome.webp" alt="" loading="lazy"><div class="ac-art-in"><span class="ac-art-k">${lang === "ar" ? "حسابك في ريبودي" : "Your Rebody account"}</span><h2>${lang === "ar" ? "رحلتك كلها في مكان واحد" : "Your whole journey, in one place"}</h2>
         <ul>${(lang === "ar" ? ["ملفك الطبي ونتائج قياساتك", "مواعيدك وتذكيرات قبل كل جلسة", "طلباتك وتتبع الشحن", "محادثة مباشرة مع فريق الرعاية"] : ["Your medical file and results", "Appointments and reminders", "Orders and delivery tracking", "Direct chat with your care team"]).map(x => `<li><i>✓</i>${esc(x)}</li>`).join("")}</ul></div></aside>
       <div class="ac-card gcard"><div class="ac-tabs"><button class="chip" data-t="in" aria-pressed="${st.tab === "in"}">${esc(tr("ac_in"))}</button><button class="chip" data-t="up" aria-pressed="${st.tab === "up"}">${esc(tr("ac_up"))}</button></div>
         <h2>${esc(tr(st.tab === "in" ? "ac_in_t" : "ac_up_t"))}</h2><p>${esc(tr("ac_sub"))}</p>
@@ -620,6 +628,7 @@
     $$(".pp-tg:not([data-dev])", el).forEach(b => b.onclick = () => { b.classList.toggle("on"); b.setAttribute("aria-pressed", b.classList.contains("on")); });
     $$("[data-toast]", el).forEach(b => b.onclick = () => toast(lang === "ar" ? "نسخة تجريبية — تتفعّل بعد ربط النظام" : "Preview — this works once the system is connected"));
     if (ck.user) bindBook();
+    if (ck.user && window.RB_FAI) window.RB_FAI(el);
   }
   function openArticle(i) {
     const L = lang === "ar" ? "ar" : "en", body = ((window.RB_ART || {})[L] || {})[i] || [], U = (window.RB_ART_UI || {})[L] || {};

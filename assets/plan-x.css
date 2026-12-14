@@ -1910,7 +1910,7 @@ html:not(#hj):not(#hj2):not(#hj3) body #acctSec .hx2 :is(.hx2-h3){font-size:19px
 html:not(#hj):not(#hj2):not(#hj3) body #acctSec .hx2 :is(.hx2-lnk,.hx2-btn){font-size:15px!important}
 /* account banner: a real photo on the free side, faded into the card (no empty gradient box) */
 html:not(#hj):not(#hj2):not(#hj3) body #acctSec .pp-top{position:relative;overflow:hidden;isolation:isolate}
-html:not(#hj):not(#hj2):not(#hj3) body #acctSec .pp-top::before{content:"";position:absolute;inset-block:0;inset-inline-end:0;width:62%;z-index:-1;background:url("media/rebody/images/12-Service-Cards/aesthetic-consultation-1600.webp") center 22%/cover no-repeat;-webkit-mask-image:linear-gradient(to right,#000 45%,transparent 100%);mask-image:linear-gradient(to right,#000 45%,transparent 100%)}
+html:not(#hj):not(#hj2):not(#hj3) body #acctSec .pp-top::before{content:"";position:absolute;inset-block:0;inset-inline-end:0;width:62%;z-index:-1;background:url("media/rebody/journey/hb_consult.webp") center 22%/cover no-repeat;-webkit-mask-image:linear-gradient(to right,#000 45%,transparent 100%);mask-image:linear-gradient(to right,#000 45%,transparent 100%)}
 html[dir="ltr"]:not(#hj):not(#hj2):not(#hj3) body #acctSec .pp-top::before{-webkit-mask-image:linear-gradient(to left,#000 45%,transparent 100%);mask-image:linear-gradient(to left,#000 45%,transparent 100%)}
 @media (max-width:760px){html:not(#hj):not(#hj2):not(#hj3) body #acctSec .pp-top{padding-top:190px!important}html:not(#hj):not(#hj2):not(#hj3) body #acctSec .pp-top::before{inset:0 0 auto 0;width:100%;height:200px;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%)!important;mask-image:linear-gradient(180deg,#000 55%,transparent 100%)!important}}
 
