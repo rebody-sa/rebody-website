@@ -98,3 +98,9 @@ html.pp-in .fai-fab.show{display:inline-flex!important}
 @media (prefers-reduced-motion:reduce){.fai *,.fai-sum,.fai-sum *,.fai-fab *{animation:none!important;transition:none!important}.fai-chip,.fai-msg,.fai-att,.fai-steps li{opacity:1;transform:none}.fai-spark path.l{stroke-dashoffset:0}}
 
 @media (min-width:761px){.fai-fab,html.pp-in .fai-fab.show{display:none!important}}
+
+/* fix1 (14 Dec 2026, هالة): #5 the question bubble is always white text on brand red; #10 «مصادر ملفك» card has one solid surface in light */
+html:not(#fa1):not(#fa2):not(#fa3):not(#fa4):not(#fa5):not(#fa6):not(#fa7) body .fai-msg.me .fai-bub{background:#C8403F!important;border-color:#C8403F!important}
+html:not(#fa1):not(#fa2):not(#fa3):not(#fa4):not(#fa5):not(#fa6):not(#fa7) body .fai-msg.me .fai-bub,html:not(#fa1):not(#fa2):not(#fa3):not(#fa4):not(#fa5):not(#fa6):not(#fa7) body .fai-msg.me .fai-bub p{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html[data-theme="light"]:not(#fa1):not(#fa2):not(#fa3):not(#fa4):not(#fa5):not(#fa6):not(#fa7) body .fai-sc{background:#fff!important;border-color:rgba(14,58,51,.12)!important;box-shadow:0 1px 2px rgba(15,42,35,.05)}
+html[data-theme="light"]:not(#fa1):not(#fa2):not(#fa3):not(#fa4):not(#fa5):not(#fa6):not(#fa7) body .fai-sc .plx-more{background:none}

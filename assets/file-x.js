@@ -105,7 +105,7 @@
       '<div class="fx-key"><span><i class="open"></i>' + L('متاح', 'Available') + '</span><span><i class="full"></i>' + L('ممتلئ', 'Full') + '</span><span><i class="closed"></i>' + L('الجمعة مغلق', 'Friday closed') + '</span><span><i class="mine"></i>' + L('موعدك', 'Your visit') + '</span></div></div>' +
       '<div class="fx-slots">' + (CS.day ? '<b class="fx-sl-h">' + esc(longDate(CS.day)) + '</b><div class="fx-sl-g">' + sl.map(function (x) { return '<button type="button" data-fx-time="' + x[0] + '"' + (x[1] ? ' disabled' : '') + ' aria-pressed="' + (CS.time === x[0]) + '"><span dir="ltr">' + esc(t12(x[0])) + '</span></button>'; }).join('') + '</div><small class="pp-mut">' + L('الأوقات المشطوبة محجوزة.', 'Struck-out times are taken.') + '</small>'
         : '<div class="fx-sl-empty">' + SV(IC.cal, 28) + '<p>' + L('اختر يومًا متاحًا لتظهر الأوقات.', 'Pick an available day to see times.') + '</p></div>') + '</div></div>' +
-      '<p class="pp-mut fx-cal-n">' + L('توفّر تجريبي — المواعيد الفعلية تظهر بعد ربط النظام.', 'Sample availability — real slots appear once connected.') + '</p>';
+      '<p class="pp-mut fx-cal-n">' + L('مواعيد تجريبية — المواعيد الفعلية تظهر بعد ربط النظام.', 'Sample availability — real slots appear once connected.') + '</p>';
   }
 
   /* ---------- appointment summary sheet ---------- */
@@ -133,7 +133,9 @@
   D.addEventListener('click', function (e) {
     var t = e.target.closest && e.target.closest('[data-fx-ask],[data-fx-explain],[data-fx-flt],[data-fx-cancel],[data-fx-cancel-yes],[data-fx-cancel-no],[data-fx-ics],[data-fx-svc],[data-fx-mo],[data-fx-day],[data-fx-time],[data-fx-close],[data-fx-confirm],[data-fx-rem]');
     if (!t) return; var f = F(), host = D.getElementById('fxCal');
-    if (t.hasAttribute('data-fx-ask')) { e.preventDefault(); if (window.RB_FAI_ASK) { window.RB_FAI_ASK(t.dataset.fxAsk); var hd = D.querySelector('#acct .pp-head'); scrollTo({ top: hd ? Math.max(0, hd.getBoundingClientRect().top + scrollY - 90) : 0, behavior: 'auto' }); } return; }
+    if (t.hasAttribute('data-fx-ask')) { e.preventDefault(); if (window.RB_FAI_ASK) { window.RB_FAI_ASK(t.dataset.fxAsk); var top = function () { var hd = D.querySelector('#acct .pp-head'); if (hd) hd.scrollIntoView({ block: 'start', behavior: 'auto' }); else scrollTo(0, 0); }; top();
+      /* the tab click in app.js starts a smooth scroll that would carry on past the title: settle on the title once it ends */
+      setTimeout(function () { var hd = D.querySelector('#acct .pp-head'), y = hd ? hd.getBoundingClientRect().top : 0; if (y < 60 || y > innerHeight * .45) top(); }, 650); } return; }
     if (t.hasAttribute('data-fx-explain')) { explain(t); return; }
     if (t.hasAttribute('data-fx-flt')) { var sec = t.closest('.fx-rec'); sec.querySelectorAll('[data-fx-flt]').forEach(function (b) { b.setAttribute('aria-selected', b === t); }); sec.dataset.all = ''; recShow(sec); return; }
     if (t.hasAttribute('data-fx-more')) { var sc = t.closest('.fx-rec'); sc.dataset.all = '1'; recShow(sc); return; }
@@ -158,7 +160,7 @@
     var pf = hub.querySelector('.mx-apf'), old = hub.querySelector('.fx-hubb'), sig = [f.A, f.prog, f.left, f.metric.label].join('|');
     if (old && old.dataset.sig === sig && old.previousElementSibling === pf) return; if (old) old.remove();
     var v = f.metric.vals, lo = Math.min.apply(0, v), hi = Math.max.apply(0, v), pd = (hi - lo) * .25 || 1;
-    var pts = v.map(function (x, i) { return (i ? 'L' : 'M') + (4 + i * (152 / (v.length - 1))).toFixed(1) + ' ' + (26 - (x - lo + pd) / (hi - lo + 2 * pd) * 22).toFixed(1); }).join(' ');
+    var pts = v.map(function (x, i) { return (i ? 'L' : 'M') + (f.A ? 156 - i * (152 / (v.length - 1)) : 4 + i * (152 / (v.length - 1))).toFixed(1) + ' ' + (26 - (x - lo + pd) / (hi - lo + 2 * pd) * 22).toFixed(1); }).join(' ');
     var u = f.metric.unit, uA = f.A ? ({ kg: 'كجم', cm: 'سم' }[u] || u) : u, last = v[v.length - 1], lv = last >= 1000 ? Math.round(last).toLocaleString('en-GB') : (Number.isInteger(last) ? last : last.toFixed(1));
     var box = D.createElement('div'); box.className = 'fx-hubb'; box.dataset.sig = sig;
     box.innerHTML = '<button type="button" class="w" data-mxdt="appt"><span class="fx-hd"><i>' + L('السبت', 'Sat') + '</i><em dir="ltr">19</em><i>' + L('ديسمبر', 'Dec') + '</i></span><small>' + L('موعدك القادم · بعد 5 أيام', 'Next appointment · in 5 days') + '</small><b>' + esc(f.next.name) + '</b><small dir="ltr" style="text-align:start">' + esc(f.next.time) + '</small></button>' +

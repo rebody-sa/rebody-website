@@ -234,3 +234,54 @@ html[data-theme="light"] .fx-hubb>button{background:#fff}
 .fx-tl-more{width:100%;justify-content:center}
 .fx-tl-more[hidden]{display:none}
 .fx-col .fx-flt button{font-size:12.5px}
+
+/* ===== fix1 (14 Dec 2026, هالة + عمر review). Strong prefix so these win over the older mobile-x / calm-x / v8 rules. ===== */
+/* #12 one red inside the client file: #C8403F (surfaces) / #B5383A (text on light); #DE8C8C stays the text tint on dark */
+html:not(#fx1):not(#fx2):not(#fx3):not(#fx4):not(#fx5):not(#fx6):not(#fx7) body #acct{--red:#C8403F;--coral:#C8403F;--ar:#C8403F;--ax-red:#C8403F;--ax-redb:#C8403F}
+html[data-theme="light"]:not(#fx1):not(#fx2):not(#fx3):not(#fx4):not(#fx5):not(#fx6):not(#fx7) body #acct{--red:#B5383A;--coral:#C8403F;--ar:#B5383A;--ax-red:#B5383A;--ax-redb:#C8403F}
+html:not(#fx1):not(#fx2):not(#fx3):not(#fx4):not(#fx5):not(#fx6):not(#fx7) body #acct .btn-coral{background:#C8403F!important;border-color:#C8403F!important;color:#fff!important}
+html:not(#fx1):not(#fx2):not(#fx3):not(#fx4):not(#fx5):not(#fx6):not(#fx7) body #acct .lnk{color:#DE8C8C!important;-webkit-text-fill-color:#DE8C8C!important}
+html[data-theme="light"]:not(#fx1):not(#fx2):not(#fx3):not(#fx4):not(#fx5):not(#fx6):not(#fx7) body #acct .lnk{color:#B5383A!important;-webkit-text-fill-color:#B5383A!important}
+html:not(#fx1):not(#fx2):not(#fx3):not(#fx4):not(#fx5):not(#fx6):not(#fx7) body #acct .mx-aout{color:#DE8C8C}
+html[data-theme="light"]:not(#fx1):not(#fx2):not(#fx3):not(#fx4):not(#fx5):not(#fx6):not(#fx7) body #acct .mx-aout{color:#B5383A}
+html:not(#fx1):not(#fx2):not(#fx3):not(#fx4):not(#fx5):not(#fx6):not(#fx7) body #acct #mxHelp{background:#C8403F!important}
+html:not([data-theme="light"]):not(#fx1):not(#fx2):not(#fx3):not(#fx4):not(#fx5):not(#fx6):not(#fx7) body #acct .pp-top{background:radial-gradient(120% 140% at 100% 0%,rgba(127,224,184,.16),transparent 55%),radial-gradient(90% 120% at 0% 100%,rgba(200,64,63,.14),transparent 60%),var(--pc)}
+
+/* #3 tab bar ≥761: every label in full; when they do not fit the bar scrolls sideways instead of cutting words */
+@media (min-width:761px){
+  html:not(#fx1):not(#fx2):not(#fx3):not(#fx4):not(#fx5):not(#fx6):not(#fx7) body #acct .pp-nav{overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-mask-image:none!important;mask-image:none!important}
+  html:not(#fx1):not(#fx2):not(#fx3):not(#fx4):not(#fx5):not(#fx6):not(#fx7) body #acct .pp-nav::-webkit-scrollbar{display:none}
+  html:not(#fx1):not(#fx2):not(#fx3):not(#fx4):not(#fx5):not(#fx6):not(#fx7) body #acct .pp-nav [data-dt]{flex:0 0 auto!important;min-width:max-content!important;padding-inline:9px!important;gap:5px!important}
+  html:not(#fx1):not(#fx2):not(#fx3):not(#fx4):not(#fx5):not(#fx6):not(#fx7) body #acct .pp-nav [data-dt] span{overflow:visible!important;text-overflow:clip!important;max-width:none!important}
+}
+@media (min-width:761px) and (max-width:1500px){
+  html[lang="en"]:not(#fx1):not(#fx2):not(#fx3):not(#fx4):not(#fx5):not(#fx6):not(#fx7) body #acct .pp-nav [data-dt]{font-size:13.5px!important;padding-inline:8px!important}
+  /* English labels are longer: only the open tab keeps its icon so all eleven fit at 1280–1440 (narrower screens scroll) */
+  html[lang="en"]:not(#fx1):not(#fx2):not(#fx3):not(#fx4):not(#fx5):not(#fx6):not(#fx7) body #acct .pp-nav [data-dt]:not([aria-selected="true"])>svg{display:none!important}
+}
+
+/* #4 page title never sits under the fixed header / pinned tab bar */
+html:not(#fx1):not(#fx2):not(#fx3):not(#fx4):not(#fx5):not(#fx6):not(#fx7) body #acct .pp-head{scroll-margin-top:156px}
+@media (max-width:760px){html:not(#fx1):not(#fx2):not(#fx3):not(#fx4):not(#fx5):not(#fx6):not(#fx7) body #acct .pp-head{scroll-margin-top:104px}}
+
+/* #7 number over the last chart point readable in dark (mobile-x painted it dark green in every theme) */
+html:not(#fx1):not(#fx2):not(#fx3):not(#fx4):not(#fx5):not(#fx6):not(#fx7) body #acct .pp-plot .pp-pt>em{color:#EDEBE4!important}
+html[data-theme="light"]:not(#fx1):not(#fx2):not(#fx3):not(#fx4):not(#fx5):not(#fx6):not(#fx7) body #acct .pp-plot .pp-pt>em{color:#0E3A33!important}
+
+/* #8 phone: the floating «اسأل ملفك» and the bottom tab bar never cover the end of the file */
+@media (max-width:760px){
+  html:not(#fx1):not(#fx2):not(#fx3):not(#fx4):not(#fx5):not(#fx6):not(#fx7) body #acct .ppx{padding-bottom:calc(176px + env(safe-area-inset-bottom,0px))!important}
+  html:not(#fx1):not(#fx2):not(#fx3):not(#fx4):not(#fx5):not(#fx6):not(#fx7) body #acct:not(.mx-adet) .mx-ah{padding-bottom:calc(176px + env(safe-area-inset-bottom,0px))!important}
+}
+
+/* #9 past visits: service name, then «الفريق الطبي» on its own line; «التفاصيل» a plain link */
+html:not(#fx1):not(#fx2):not(#fx3):not(#fx4):not(#fx5):not(#fx6):not(#fx7) body #acct .pp-tl li>div>b{display:block;line-height:1.5}
+html:not(#fx1):not(#fx2):not(#fx3):not(#fx4):not(#fx5):not(#fx6):not(#fx7) body #acct .pp-tl li>div>small{display:block;margin-top:3px;line-height:1.5}
+@media (max-width:760px){
+  html:not(#fx1):not(#fx2):not(#fx3):not(#fx4):not(#fx5):not(#fx6):not(#fx7) body #acct .pp-tl li{grid-template-columns:64px minmax(0,1fr)!important;row-gap:4px!important}
+  html:not(#fx1):not(#fx2):not(#fx3):not(#fx4):not(#fx5):not(#fx6):not(#fx7) body #acct .pp-tl li>.lnk{display:inline-flex!important;grid-column:2;justify-self:start;align-items:center;min-height:32px;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;font-size:13.5px;font-weight:600}
+  /* service picker: one row of chips that scrolls, no odd two-line breaks */
+  html:not(#fx1):not(#fx2):not(#fx3):not(#fx4):not(#fx5):not(#fx6):not(#fx7) body #acct .fx-svcs{display:flex!important;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:8px;margin-inline:-2px;padding:2px;overscroll-behavior-x:contain}
+  html:not(#fx1):not(#fx2):not(#fx3):not(#fx4):not(#fx5):not(#fx6):not(#fx7) body #acct .fx-svcs::-webkit-scrollbar{display:none}
+  html:not(#fx1):not(#fx2):not(#fx3):not(#fx4):not(#fx5):not(#fx6):not(#fx7) body #acct .fx-svcs button{flex:0 0 auto;white-space:nowrap;min-height:40px;padding:0 14px;border-radius:20px;font-size:13px}
+}

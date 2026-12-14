@@ -45,14 +45,19 @@
   function F() { return window.RB_FILE || null; }
   function A() { var f = F(); return !f || f.A !== false; }
   function L(ar, en) { return A() ? ar : en; }
-  function spark(vals, good) {
+  function spark(vals, rtl) {
     var lo = Math.min.apply(0, vals), hi = Math.max.apply(0, vals), pad = (hi - lo) * .3 || 1, W = 300, H = 56;
-    var pts = vals.map(function (v, i) { return [8 + i * ((W - 16) / (vals.length - 1)), H - 8 - (v - lo + pad) / (hi - lo + 2 * pad) * (H - 16)]; });
+    var pts = vals.map(function (v, i) { return [rtl ? W - 8 - i * ((W - 16) / (vals.length - 1)) : 8 + i * ((W - 16) / (vals.length - 1)), H - 8 - (v - lo + pad) / (hi - lo + 2 * pad) * (H - 16)]; });
     var d = pts.map(function (p, i) { return (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' ');
-    return '<svg class="fai-spark" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" dir="ltr"><defs><linearGradient id="fsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".3"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><path d="' + d + ' L' + pts[pts.length - 1][0] + ' ' + H + ' L8 ' + H + ' Z" fill="url(#fsg)"/><path class="l" d="' + d + '" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>' +
+    return '<svg class="fai-spark" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" dir="ltr"><defs><linearGradient id="fsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".3"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><path d="' + d + ' L' + pts[pts.length - 1][0] + ' ' + H + ' L' + pts[0][0] + ' ' + H + ' Z" fill="url(#fsg)"/><path class="l" d="' + d + '" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>' +
       pts.map(function (p, i) { return i === pts.length - 1 ? '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4" fill="currentColor"/>' : ''; }).join('') + '</svg>';
   }
   var fmt = function (v) { return v >= 1000 ? Math.round(v).toLocaleString('en-GB') : (Number.isInteger(v) ? String(v) : (+v).toFixed(1)); };
+  var lam = function (s) { return /^ال/.test(s) ? 'لل' + s.slice(2) : 'ل' + s; };
+  function uv(m, v) { var u = m.unit || ''; return fmt(v) + (!u ? '' : /^[%/]/.test(u) ? u : ' ' + u); }
+  function dv(m, v, sign) { var s = (sign ? (sign > 0 ? '+' : '−') : '') + fmt(Math.abs(v)), n = +fmt(Math.abs(v)), u = m.unit || '';
+    if (/^[%/]/.test(u) && (A() || u !== '%')) return A() ? '<span dir="ltr">' + s + '</span> ' + (Number.isInteger(n) && n >= 3 && n <= 10 ? 'نقاط' : 'نقطة') : s + ' ' + (n === 1 ? 'point' : 'points');
+    return '<span dir="ltr">' + s + (!u ? '' : /^[%/]/.test(u) ? u : ' ' + u) + '</span>'; }
   var INT = [
     ['left', ['متبقي', 'باقي', 'رصيد', 'كم جلسه', 'جلسات', 'left', 'remaining', 'sessions']],
     ['next', ['موعد', 'متي', 'الجلسه الجايه', 'القادم', 'الجايه', 'next', 'appointment', 'when']],
@@ -65,9 +70,11 @@
     ['summary', ['ملخص', 'لخص', 'وضعي', 'حالتي', 'summary', 'summarize', 'overview']],
     ['msg', ['رساله', 'رسايل', 'رسائل', 'فريق الرعايه', 'message', 'care team']],
     ['visits', ['زياراتي', 'زيارات', 'سجلي', 'سجلات', 'visits', 'records']],
-    ['medical', ['الم', 'يوجع', 'احمرار', 'تورم', 'دوخه', 'حامل', 'دواء', 'جرعه', 'pain', 'swelling', 'pregnan', 'dose']]
+    ['medical', ['يوجع', 'وجع', 'احمرار', 'تورم', 'دوخه', 'حامل', 'دواء', 'جرعه', 'pain', 'swelling', 'pregnan', 'dose']]
   ];
-  function intent(q) { var t = norm(q), best = null, bi = 0; INT.forEach(function (it) { it[1].forEach(function (k) { if (t.indexOf(norm(k)) > -1 && k.length > bi) { best = it[0]; bi = k.length; } }); }); if (best !== 'medical' && /الم|يوجع|احمرار|تورم|pain|swelling/.test(t)) best = 'medical'; return best; }
+  /* «ألم» counts only as a whole word (ألم، الألم، يألم، بألم…), never the «الم» inside المطلوب / الموعد / الملخص. Text is normalised first (أ → ا). */
+  var PAIN = /(^|[^\u0621-\u064A])(و|ب|ف)?(ال)?(ا|ي|ت)?الم(ني|نا|ي|ك|ه|ها)?(?=$|[^\u0621-\u064A])|(^|[^\u0621-\u064A])(و|ب|ف)?(ال)?(ي|ت|م)?(وجع|اوجاع|وجوع)/;
+  function intent(q) { var t = norm(q), best = null, bi = 0; INT.forEach(function (it) { it[1].forEach(function (k) { if (t.indexOf(norm(k)) > -1 && k.length > bi) { best = it[0]; bi = k.length; } }); }); if (best !== 'medical' && (PAIN.test(t) || /احمرار|تورم|pain|swelling/.test(t))) best = 'medical'; return best; }
   function answer(q) {
     var f = F(); if (!f) return { t: L('ما قدرت أقرأ ملفك الحين. جرّب مرة ثانية.', 'I could not read your file. Try again.'), src: [] };
     var k = intent(q), m = f.metric, first = f.first;
@@ -85,11 +92,11 @@
         return { steps: [L('مراجعة تعليمات جلستك القادمة', 'Checking your next-session notes'), L('مطابقة المطلوب منك', 'Matching your to-dos')], src: ['tasks', 'appt'],
           t: L('قبل جلسة «' + esc(f.next.name) + '» عندك ' + todo.length + ' أشياء:', 'Before «' + esc(f.next.name) + '» you have ' + todo.length + ' things to do:'),
           att: '<div class="fai-card">' + todo.map(function (x) { return '<div class="fai-row"><span>• ' + esc(x[1]) + '</span><small>' + esc(x[2]) + '</small></div>'; }).join('') + '</div>' };
-      case 'trend': var v = m.vals, d = v[v.length - 1] - v[0], good = m.dir > 0 ? d > 0 : d < 0;
+      case 'trend': var v = m.vals, d = v[v.length - 1] - v[0], good = m.dir > 0 ? d > 0 : d < 0, rtl = A();
         return { steps: [L('قراءة تقارير ' + f.src, 'Reading ' + f.src + ' reports'), L('مقارنة ' + v.length + ' قياسات', 'Comparing ' + v.length + ' readings'), L('حساب التغيّر', 'Computing the change')], src: ['metrics', 'docs'],
-          t: L((good ? 'تقدّمك واضح: ' : '') + m.label + ' صار <b dir="ltr">' + fmt(v[v.length - 1]) + ' ' + m.unit + '</b>، بتغيّر <b dir="ltr">' + (d > 0 ? '+' : '−') + fmt(Math.abs(d)) + ' ' + m.unit + '</b> من أول قياس (' + esc(m.dates[0]) + ').', m.label + ' is now <b>' + fmt(v[v.length - 1]) + ' ' + m.unit + '</b>, ' + (d > 0 ? '+' : '−') + fmt(Math.abs(d)) + ' ' + m.unit + ' since ' + esc(m.dates[0]) + '.'),
-          att: '<div class="fai-card"><div class="fai-kpi"><b dir="ltr">' + fmt(v[v.length - 1]) + '</b><small>' + esc(m.unit) + '</small><em dir="ltr">' + (d > 0 ? '+' : '−') + fmt(Math.abs(d)) + '</em></div>' + spark(v) + '<div class="fai-row" dir="ltr">' + m.dates.map(function (x) { return '<small>' + esc(x) + '</small>'; }).join('') + '</div></div>' };
-      case 'plan': return { steps: [L('فتح خطتك العلاجية', 'Opening your plan')], src: ['plan'],
+          t: L((good ? 'تقدّمك واضح: ' : '') + 'آخر قراءة ' + esc(lam(m.label)) + ' <b><span dir="ltr">' + esc(uv(m, v[v.length - 1])) + '</span></b>، بتغيّر <b>' + dv(m, d, d > 0 ? 1 : -1) + '</b> من أول قياس (' + esc(m.dates[0]) + ').', esc(m.label) + ' is now <b>' + esc(uv(m, v[v.length - 1])) + '</b>, ' + dv(m, d, d > 0 ? 1 : -1) + ' since ' + esc(m.dates[0]) + '.'),
+          att: '<div class="fai-card"><div class="fai-kpi"><b dir="ltr">' + fmt(v[v.length - 1]) + '</b><small>' + esc(m.unit) + '</small><em dir="ltr">' + (d > 0 ? '+' : '−') + fmt(Math.abs(d)) + '</em></div>' + spark(v, rtl) + '<div class="fai-row" dir="' + (rtl ? 'rtl' : 'ltr') + '">' + m.dates.map(function (x) { return '<small>' + esc(x) + '</small>'; }).join('') + '</div></div>' };
+      case 'plan': return { steps: [L('فتح خطة خدماتك', 'Opening your plan')], src: ['plan'],
         t: L('خطتك «' + esc(f.prog) + '» فيها ' + f.plan.length + ' مراحل، وأنت الحين في مرحلة <b>' + esc((f.plan.find(function (p) { return p[3] === 'now'; }) || f.plan[0])[0]) + '</b>.', 'Your «' + esc(f.prog) + '» plan has ' + f.plan.length + ' stages; you are now on <b>' + esc((f.plan.find(function (p) { return p[3] === 'now'; }) || f.plan[0])[0]) + '</b>.'),
         att: '<div class="fai-card">' + f.plan.map(function (p) { return '<div class="fai-row"><span>' + (p[3] === 'done' ? '✓ ' : p[3] === 'now' ? '● ' : '○ ') + esc(p[0]) + '</span><small dir="ltr">' + p[1] + '/' + p[2] + '</small></div>'; }).join('') + '</div><div class="fai-acts"><button class="btn btn-line sm" data-dt="journey">' + L('اعرض رحلتي', 'Open my journey') + '</button></div>' };
       case 'orders': var o = f.orders[0];
@@ -109,7 +116,7 @@
         t: L('عندك ' + vs.length + ' زيارات و' + f.docs.length + ' مستندات في ملفك. آخر زيارة <b>' + esc((vs[0] || [])[1]) + '</b> بتاريخ ' + esc((vs[0] || [])[0]) + '.', 'You have ' + vs.length + ' visits and ' + f.docs.length + ' documents. Your latest visit was <b>' + esc((vs[0] || [])[1]) + '</b> on ' + esc((vs[0] || [])[0]) + '.'),
         att: '<div class="fai-card">' + vs.map(function (x) { return '<div class="fai-row"><span>' + esc(x[1]) + '</span><small>' + esc(x[0]) + '</small></div>'; }).join('') + '</div>' };
       case 'medical': return { steps: [L('تصنيف سؤالك', 'Classifying your question')], src: [],
-        t: L('هذا سؤال طبي، والأفضل يجاوبك أخصائيك مباشرة عشان يكون الرد دقيق لحالتك. أقدر أوصّل سؤالك لفريق الرعاية الحين. ولو الحالة عاجلة اتصل على <b dir="ltr">920031511</b>.', 'That is a clinical question — your clinician should answer it. I can pass it to your care team now. If urgent, call 920031511.'),
+        t: L('هذا سؤال طبي، والأفضل يجاوبك أخصائيك مباشرة عشان يكون الرد دقيق لحالتك. أقدر أوصّل سؤالك لفريق الرعاية الحين. ولو الحالة عاجلة اتصل بالطوارئ، أو على <b dir="ltr">920031511</b> وقت الدوام.', 'That is a clinical question — your clinician should answer it. I can pass it to your care team now. If it is urgent, call emergency services, or 920031511 during clinic hours.'),
         att: '<div class="fai-acts"><button class="btn btn-coral sm" data-dt="msg">' + L('راسل فريق الرعاية', 'Message care team') + '</button><a class="btn btn-line sm" href="tel:920031511">' + L('اتصال', 'Call') + '</a></div>' };
     }
     return { steps: [L('البحث في ملفك', 'Searching your file')], src: [],
@@ -118,8 +125,8 @@
   function summary(chat) {
     var f = F(), m = f.metric, v = m.vals, d = v[v.length - 1] - v[0], good = m.dir > 0 ? d > 0 : d < 0;
     return { steps: chat ? [L('قراءة كل ملفك', 'Reading your whole file'), L('تلخيص التقدّم والمطلوب', 'Summarising progress and to-dos')] : null, src: ['plan', 'metrics', 'appt', 'tasks'],
-      t: L((good ? 'تقدّمك ممتاز' : 'هذا وضعك') + ' يا ' + esc(f.first) + ': ' + m.label + ' ' + (d < 0 ? 'نزل' : 'ارتفع') + ' <b dir="ltr">' + fmt(Math.abs(d)) + ' ' + m.unit + '</b> من ' + esc(m.dates[0]) + '، وأنجزت <b>' + f.pct + '%</b> من خطتك (باقي ' + f.left + ' جلسات). جلستك الجاية <b>' + esc(f.next.name) + '</b> يوم ' + esc(f.next.dateAr) + '، وقبلها عندك ' + f.tasks.filter(function (x) { return !x[0]; }).length + ' مهام بسيطة.',
-        (good ? 'Great progress, ' : 'Here is where you are, ') + esc(f.first) + ': ' + m.label + ' changed ' + (d < 0 ? '−' : '+') + fmt(Math.abs(d)) + ' ' + m.unit + ' since ' + esc(m.dates[0]) + ', plan ' + f.pct + '% done (' + f.left + ' sessions left). Next: ' + esc(f.next.name) + ' on ' + esc(f.next.dateEn) + '.') };
+      t: L((good ? 'تقدّمك ممتاز' : 'هذا وضعك') + ' يا ' + esc(f.first) + ': قراءة ' + esc(m.label) + ' ' + (d < 0 ? 'نزلت' : 'ارتفعت') + ' <b>' + dv(m, d) + '</b> من ' + esc(m.dates[0]) + '، وأنجزت <b>' + f.pct + '%</b> من خطتك (باقي ' + f.left + ' جلسات). جلستك الجاية <b>' + esc(f.next.name) + '</b> يوم ' + esc(f.next.dateAr) + '، وقبلها عندك ' + f.tasks.filter(function (x) { return !x[0]; }).length + ' مهام بسيطة.',
+        (good ? 'Great progress, ' : 'Here is where you are, ') + esc(f.first) + ': ' + esc(m.label) + ' changed ' + dv(m, d, d < 0 ? -1 : 1).replace(/<[^>]+>/g, '') + ' since ' + esc(m.dates[0]) + ', plan ' + f.pct + '% done (' + f.left + ' sessions left). Next: ' + esc(f.next.name) + ' on ' + esc(f.next.dateEn) + '.') };
   }
 
   /* ---------- chat UI ---------- */
@@ -130,12 +137,12 @@
     var f = F(); return [L('كم جلسة باقية لي؟', 'How many sessions left?'), L('متى موعدي الجاي؟', 'When is my next visit?'), L('كيف تقدّمي في ' + (f ? f.src : 'InBody') + '؟', 'How is my ' + (f ? f.src : 'InBody') + ' progress?'), L('وش المطلوب مني قبل الجلسة؟', 'What should I do before my session?'), L('وين وصل طلبي؟', 'Where is my order?'), L('لخّص لي ملفي', 'Summarise my file')];
   }
   function sources() {
-    return [['plan', L('الخطة العلاجية', 'Treatment plan')], ['metrics', L('قياسات ' + (F() ? F().src : ''), (F() ? F().src : '') + ' readings')], ['appt', L('المواعيد', 'Appointments')], ['tasks', L('المطلوب منك', 'To-dos')], ['orders', L('الطلبات', 'Orders')], ['docs', L('المستندات', 'Documents')], ['med', L('الملخص الصحي', 'Health summary')], ['msg', L('فريق الرعاية', 'Care team')]];
+    return [['plan', L('خطة خدماتك', 'Service plan')], ['metrics', L('قياسات ' + (F() ? F().src : ''), (F() ? F().src : '') + ' readings')], ['appt', L('المواعيد', 'Appointments')], ['tasks', L('المطلوب منك', 'To-dos')], ['orders', L('الطلبات', 'Orders')], ['docs', L('المستندات', 'Documents')], ['med', L('الملخص الصحي', 'Health summary')], ['msg', L('فريق الرعاية', 'Care team')]];
   }
   function mount(root) {
     var f = F(); if (!root || !f) return;
     root.innerHTML = '<div class="fai-main"><div class="fai-log" aria-live="polite"></div><div class="fai-comp"><div class="fai-box"><form><button type="button" class="fai-ib" data-toast="mic" aria-label="' + L('تحدّث', 'Speak') + '">' + SV(MIC, 20) + '</button><input placeholder="' + L('اسأل عن جلساتك، نتائجك، موعدك…', 'Ask about your sessions, results, visit…') + '" aria-label="' + L('سؤالك', 'Your question') + '"><button class="fai-ib fai-send" aria-label="' + L('إرسال', 'Send') + '">' + SV(SEND, 20) + '</button></form></div><div class="fai-note">' + SV(LOCK, 12) + ' ' + L('الإجابات من ملفك داخل ريبودي فقط، وما تُرسل بياناتك لأي جهة. للأسئلة الطبية أخصائيك هو المرجع.', 'Answers come only from your Rebody file; nothing leaves Rebody. Clinical questions go to your clinician.') + '</div></div></div>' +
-      '<aside class="fai-side"><section class="fai-sc"><h4>' + SV(SPARK, 18) + L('مصادر ملفك', 'Your file sources') + '</h4><ul class="fai-srcl">' + sources().map(function (s) { return '<li data-src="' + s[0] + '"><i></i>' + esc(s[1]) + '</li>'; }).join('') + '</ul></section><section class="fai-sc"><h4>' + SV(LOCK, 16) + L('خصوصيتك', 'Your privacy') + '</h4><small style="font-size:13px;line-height:1.7;opacity:.75">' + L('مساعد ريبودي يقرأ ملفك عندنا فقط. ما يشخّص ولا يوصف علاج، ويحوّل الأسئلة الطبية لأخصائيك.', 'The assistant only reads your file here. It never diagnoses or prescribes, and routes clinical questions to your clinician.') + '</small></section></aside>';
+      '<aside class="fai-side"><section class="fai-sc"><h4>' + SV(SPARK, 18) + L('مصادر ملفك', 'Your file sources') + '</h4><ul class="fai-srcl">' + sources().map(function (s) { return '<li data-src="' + s[0] + '"><i></i>' + esc(s[1]) + '</li>'; }).join('') + '</ul></section><section class="fai-sc"><h4>' + SV(LOCK, 16) + L('خصوصيتك', 'Your privacy') + '</h4><small style="font-size:13px;line-height:1.7;opacity:.75">' + L('مساعد ريبودي يقرأ ملفك عندنا فقط. ما يشخّص ولا يصف علاج، ويحوّل الأسئلة الطبية لأخصائيك.', 'The assistant only reads your file here. It never diagnoses or prescribes, and routes clinical questions to your clinician.') + '</small></section></aside>';
     var lg = root.querySelector('.fai-log'), form = root.querySelector('form'), inp = root.querySelector('input'), box = root.querySelector('.fai-box');
     if (!log.length) {
       var h = D.createElement('div'); h.className = 'fai-hero'; h.appendChild(mkOrb(150));
