@@ -10,7 +10,7 @@ en: {
   cat_kicker: "Begin your journey", cat_title: "Explore our treatments", explore: "Explore",
   c_freeze: "Fat Freezing", c_tighten: "Skin Tightening", c_cellulite: "Cellulite Smoothing", c_lymph: "Lymphatic Drainage", c_scan: "InBody Assessment",
   off_kicker: "Most popular", off_title: "Treatments & prices", from: "From", free: "Free", book_now: "Book now", details: "Details",
-  t_consult: "Consultation & InBody scan", t_cristal: "Cristal Pro fat freezing", t_venus: "Venus Legacy skin tightening", t_lymph: "Lymphatic drainage",
+  t_consult: "Consultation & InBody scan", t_cristal: "Cristal Pro body contouring", t_venus: "Venus Legacy skin tightening", t_lymph: "Lymphatic drainage",
   u_consult: "45-minute visit", u_cristal: "per area", u_venus: "per session", u_lymph: "per session",
   d_consult: "A clinician maps fat, muscle and water, then writes your plan.",
   d_cristal: "Controlled cooling for stubborn pockets of fat. No needles, no downtime.",

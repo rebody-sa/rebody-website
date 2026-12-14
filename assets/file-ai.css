@@ -97,4 +97,4 @@ html.pp-in .fai-fab.show{display:inline-flex!important}
 @media (max-width:760px){.fai-fab{bottom:calc(96px + env(safe-area-inset-bottom));inset-inline-start:14px}.fai-log{padding:16px 14px 6px;max-height:none}.fai-main{min-height:70vh}}
 @media (prefers-reduced-motion:reduce){.fai *,.fai-sum,.fai-sum *,.fai-fab *{animation:none!important;transition:none!important}.fai-chip,.fai-msg,.fai-att,.fai-steps li{opacity:1;transform:none}.fai-spark path.l{stroke-dashoffset:0}}
 
-@media (min-width:761px){.fai-fab{display:none!important}}
+@media (min-width:761px){.fai-fab,html.pp-in .fai-fab.show{display:none!important}}

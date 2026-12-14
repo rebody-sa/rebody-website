@@ -63,12 +63,16 @@
     ['docs', ['مستند', 'تقرير', 'فاتوره', 'ملف pdf', 'موافقه', 'document', 'report', 'invoice', 'consent']],
     ['health', ['حساسيه', 'ادويه', 'امراض', 'فصيله', 'allerg', 'medication', 'blood']],
     ['summary', ['ملخص', 'لخص', 'وضعي', 'حالتي', 'summary', 'summarize', 'overview']],
+    ['msg', ['رساله', 'رسايل', 'رسائل', 'فريق الرعايه', 'message', 'care team']],
+    ['visits', ['زياراتي', 'زيارات', 'سجلي', 'سجلات', 'visits', 'records']],
     ['medical', ['الم', 'يوجع', 'احمرار', 'تورم', 'دوخه', 'حامل', 'دواء', 'جرعه', 'pain', 'swelling', 'pregnan', 'dose']]
   ];
   function intent(q) { var t = norm(q), best = null, bi = 0; INT.forEach(function (it) { it[1].forEach(function (k) { if (t.indexOf(norm(k)) > -1 && k.length > bi) { best = it[0]; bi = k.length; } }); }); if (best !== 'medical' && /الم|يوجع|احمرار|تورم|pain|swelling/.test(t)) best = 'medical'; return best; }
   function answer(q) {
     var f = F(); if (!f) return { t: L('ما قدرت أقرأ ملفك الحين. جرّب مرة ثانية.', 'I could not read your file. Try again.'), src: [] };
     var k = intent(q), m = f.metric, first = f.first;
+    if (/^(اشرح|explain)/i.test(String(q).trim()) && f.expl) return { steps: [L('قراءة قياساتك', 'Reading your measurements'), L('مقارنتها بالنطاق المستهدف', 'Comparing with your target range'), L('صياغة شرح مبسّط', 'Writing a plain explanation')], src: ['metrics'],
+      t: f.expl + ' <small class="fai-disc">' + L('شرح تقريبي — أخصائيك هو المرجع.', 'Approximate explanation — your specialist is the reference.') + '</small>' };
     var bookBtn = '<button class="btn btn-coral sm" data-book="' + esc(f.next.id) + '">' + L('تغيير الموعد', 'Reschedule') + '</button>';
     switch (k) {
       case 'left': return { steps: [L('قراءة رصيد باقتك', 'Reading your package'), L('حساب الجلسات المكتملة', 'Counting completed sessions')], src: ['plan'],
@@ -98,6 +102,12 @@
       case 'health': return { steps: [L('قراءة الملخص الصحي', 'Reading your health summary')], src: ['med'],
         t: L('حسب ملفك: الحساسية <b>' + esc(f.health.allergy) + '</b>، الأمراض المزمنة <b>' + esc(f.health.cond) + '</b>، الأدوية الحالية <b>' + esc(f.health.meds) + '</b>. لو تغيّر شيء، بلّغ أخصائيك عشان يحدّث ملفك.', 'From your file: allergies <b>' + esc(f.health.allergy) + '</b>, conditions <b>' + esc(f.health.cond) + '</b>, medications <b>' + esc(f.health.meds) + '</b>. Tell your clinician if anything changed.') };
       case 'summary': return summary(true);
+      case 'msg': var lm = f.lastMsg || {}; return { steps: [L('فتح محادثة فريق الرعاية', 'Opening your care-team chat')], src: ['msg'],
+        t: L('آخر رسالة من <b>' + esc(lm.from) + '</b> الساعة <span dir="ltr">' + esc(lm.time) + '</span>: «' + esc(lm.t) + '»', 'Latest from <b>' + esc(lm.from) + '</b> at ' + esc(lm.time) + ': “' + esc(lm.t) + '”'),
+        att: '<div class="fai-acts"><button class="btn btn-line sm" data-dt="msg">' + L('افتح المحادثة', 'Open chat') + '</button></div>' };
+      case 'visits': var vs = f.visits || []; return { steps: [L('ترتيب زياراتك ومستنداتك', 'Sorting your visits and documents')], src: ['appt', 'docs'],
+        t: L('عندك ' + vs.length + ' زيارات و' + f.docs.length + ' مستندات في ملفك. آخر زيارة <b>' + esc((vs[0] || [])[1]) + '</b> بتاريخ ' + esc((vs[0] || [])[0]) + '.', 'You have ' + vs.length + ' visits and ' + f.docs.length + ' documents. Your latest visit was <b>' + esc((vs[0] || [])[1]) + '</b> on ' + esc((vs[0] || [])[0]) + '.'),
+        att: '<div class="fai-card">' + vs.map(function (x) { return '<div class="fai-row"><span>' + esc(x[1]) + '</span><small>' + esc(x[0]) + '</small></div>'; }).join('') + '</div>' };
       case 'medical': return { steps: [L('تصنيف سؤالك', 'Classifying your question')], src: [],
         t: L('هذا سؤال طبي، والأفضل يجاوبك أخصائيك مباشرة عشان يكون الرد دقيق لحالتك. أقدر أوصّل سؤالك لفريق الرعاية الحين. ولو الحالة عاجلة اتصل على <b dir="ltr">920031511</b>.', 'That is a clinical question — your clinician should answer it. I can pass it to your care team now. If urgent, call 920031511.'),
         att: '<div class="fai-acts"><button class="btn btn-coral sm" data-dt="msg">' + L('راسل فريق الرعاية', 'Message care team') + '</button><a class="btn btn-line sm" href="tel:920031511">' + L('اتصال', 'Call') + '</a></div>' };
@@ -113,12 +123,14 @@
   }
 
   /* ---------- chat UI ---------- */
-  var log = [], busy = false;
+  var log = [], busy = false, pendQ = '';
+  /* ✦ buttons in every file section (file-x.js) open the chat with a ready question */
+  window.RB_FAI_ASK = function (q) { pendQ = String(q || ''); var A2 = D.getElementById('acct'); if (A2) A2.classList.add('mx-adet'); var t = D.querySelector('#acct .pp-nav [data-dt="ai"]'); if (t) t.click(); };
   function chips() {
     var f = F(); return [L('كم جلسة باقية لي؟', 'How many sessions left?'), L('متى موعدي الجاي؟', 'When is my next visit?'), L('كيف تقدّمي في ' + (f ? f.src : 'InBody') + '؟', 'How is my ' + (f ? f.src : 'InBody') + ' progress?'), L('وش المطلوب مني قبل الجلسة؟', 'What should I do before my session?'), L('وين وصل طلبي؟', 'Where is my order?'), L('لخّص لي ملفي', 'Summarise my file')];
   }
   function sources() {
-    return [['plan', L('الخطة العلاجية', 'Treatment plan')], ['metrics', L('قياسات ' + (F() ? F().src : ''), (F() ? F().src : '') + ' readings')], ['appt', L('المواعيد', 'Appointments')], ['tasks', L('المطلوب منك', 'To-dos')], ['orders', L('الطلبات', 'Orders')], ['docs', L('المستندات', 'Documents')], ['med', L('الملخص الصحي', 'Health summary')]];
+    return [['plan', L('الخطة العلاجية', 'Treatment plan')], ['metrics', L('قياسات ' + (F() ? F().src : ''), (F() ? F().src : '') + ' readings')], ['appt', L('المواعيد', 'Appointments')], ['tasks', L('المطلوب منك', 'To-dos')], ['orders', L('الطلبات', 'Orders')], ['docs', L('المستندات', 'Documents')], ['med', L('الملخص الصحي', 'Health summary')], ['msg', L('فريق الرعاية', 'Care team')]];
   }
   function mount(root) {
     var f = F(); if (!root || !f) return;
@@ -131,6 +143,7 @@
       lg.appendChild(h);
     } else log.forEach(function (m) { lg.insertAdjacentHTML('beforeend', m); });
     lg.scrollTop = lg.scrollHeight;
+    if (pendQ) { var pq = pendQ; pendQ = ''; setTimeout(function () { if (!busy) ask(pq, lg, box, root); }, RM ? 0 : 350); }
     form.onsubmit = function (e) { e.preventDefault(); var q = inp.value.trim(); if (!q || busy) return; inp.value = ''; ask(q, lg, box, root); };
     root.addEventListener('click', function (e) { var c = e.target.closest('[data-q]'); if (c && !busy) ask(c.dataset.q, lg, box, root); });
   }
@@ -187,7 +200,7 @@
   window.RB_FAI = function (el) {
     if (!el) return; var root = el.querySelector('#faiRoot'); if (root) { log = log; mount(root); }
     sumCard(el.querySelector('#faiSum'));
-    ensureFab(); fab.querySelector('span').textContent = L('اسأل ملفك', 'Ask your file');
+    ensureFab(); fab.querySelector('span:not(.fai-orb)').textContent = L('اسأل ملفك', 'Ask your file');
     var onPortal = (location.hash || '').indexOf('account') > -1 && D.documentElement.classList.contains('pp-in'), onAi = !!root;
     fab.classList.toggle('show', onPortal && !onAi);
   };
