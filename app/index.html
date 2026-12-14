@@ -371,6 +371,63 @@ body:has(#app.rb-dark){background:#122B25}
 .aact svg{color:var(--rb-tx2)}
 .rec{padding:14px 16px;display:flex;gap:12px;align-items:center;border:0;text-align:start;font:inherit;color:inherit;text-decoration:none}
 </style>
+<style id="r4">
+/* ===== 2026-12-14 r4 · web content, search, health tools, onboarding, coupons ===== */
+.spec .row{min-height:52px;padding:10px 0}.spec .vl{font-size:12px;font-weight:500}
+.note{padding:10px 12px;border-radius:var(--r-sm);background:var(--rb-card2);box-shadow:inset 0 0 0 1px var(--g-edge)}
+.faq details{border-top:1px solid var(--rb-div)}.faq details:first-child{border-top:0}
+.faq summary{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;font:500 15px/1.5 T,system-ui;cursor:pointer;list-style:none;padding:8px 0}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{flex:none;color:var(--rb-mut);transition:transform 220ms var(--ease-out)}
+.faq details[open] summary svg{transform:rotate(180deg)}
+.faq details p{padding:0 0 14px;line-height:1.8}
+.sug .row{min-height:52px}
+.sgi{width:36px;height:36px;flex:none;border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--rb-tx2);background:var(--g-pan),var(--rb-card2);overflow:hidden}
+.sgi img{width:32px;height:32px;object-fit:contain}
+mark{background:none;color:inherit;text-decoration:underline;text-decoration-color:var(--rb-red);text-decoration-thickness:2px;text-underline-offset:4px}
+.unit{position:relative;display:block}.unit input{padding-left:64px;text-align:right}
+.unit i{position:absolute;left:16px;top:50%;transform:translateY(-50%);font:500 13px T,system-ui;color:var(--rb-mut);font-style:normal;pointer-events:none}
+.fld input[type=date]{text-align:right}
+.bscl{position:relative;height:10px;border-radius:5px;background:linear-gradient(270deg,transparent calc(14% - 1px),var(--rb-bg) calc(14% - 1px) calc(14% + 1px),transparent calc(14% + 1px) calc(40% - 1px),var(--rb-bg) calc(40% - 1px) calc(40% + 1px),transparent calc(40% + 1px) calc(60% - 1px),var(--rb-bg) calc(60% - 1px) calc(60% + 1px),transparent calc(60% + 1px)),var(--rb-card2);box-shadow:inset 0 0 0 1px var(--g-edge);margin-top:4px}
+.bscl i{position:absolute;top:50%;width:18px;height:18px;margin-inline-start:-9px;margin-top:-9px;border-radius:50%;background:#fff;border:4px solid var(--rb-red);box-shadow:0 0 12px rgba(200,64,63,.75);animation:mkin 900ms var(--ease-spring) both}
+.bsl{display:grid;grid-template-columns:14fr 26fr 20fr 40fr;text-align:center}.bsl .on{color:var(--rb-tx);font-weight:700}
+.rin{animation:stg 420ms var(--ease-out) both}
+.bdw{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;height:150px}
+.bd7{display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;min-width:0}
+.bd7 .num{font-size:12px;color:var(--rb-tx2);white-space:nowrap;min-height:17px}
+.bd7 i{display:block;width:100%;max-width:26px;height:var(--h);border-radius:8px 8px 4px 4px;background:var(--rb-card2);box-shadow:inset 0 0 0 1px var(--g-edge);transform-origin:bottom;animation:bd7in 700ms var(--ease-out) both;animation-delay:var(--d)}
+.bd7 i:not(.z){background:linear-gradient(180deg,rgba(200,64,63,.55),rgba(200,64,63,.22));box-shadow:inset 0 0 0 1px rgba(200,64,63,.45)}
+.bd7 i.on:not(.z){background:linear-gradient(180deg,#C8403F,#B5383A);box-shadow:0 0 12px rgba(200,64,63,.6)}
+.bd7 .mut{white-space:nowrap}
+@keyframes bd7in{from{transform:scaleY(.05)}}
+.wbtn{width:56px;height:56px}
+.wv{min-width:64px;text-align:center;font-size:26px}
+.wgl{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:300px}
+.wgl span{color:var(--rb-line);display:flex}.wgl span.on{color:var(--rb-red-tx)}
+.rb-light .wgl span.on{color:var(--rb-red)}
+#sq:focus-visible,#cp-in:focus-visible{outline:none}
+.card:has(#sq:focus){box-shadow:inset 0 0 0 1.5px var(--rb-red),0 0 18px -6px rgba(200,64,63,.6)}
+/* onboarding */
+.obw{height:100%;min-height:100%;display:flex;flex-direction:column;position:relative}
+.obs{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.obs::-webkit-scrollbar{display:none}
+.ob{flex:0 0 100%;scroll-snap-align:start;display:flex;flex-direction:column;min-height:0}
+.obv{flex:1;min-height:300px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;background:radial-gradient(60% 55% at 50% 45%,rgba(255,255,255,.16),rgba(255,255,255,0) 70%),radial-gradient(80% 90% at 100% 0%,rgba(22,87,76,.9),rgba(22,87,76,0) 70%),linear-gradient(160deg,#21503F,#173A32)}
+.obv.ob1{background:#0E2B25}
+.obc{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 60%}
+.obd{height:78%;max-height:420px;width:auto;object-fit:contain;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45));position:relative}
+.obd.sm{height:58%;position:absolute;inset-inline-start:7%;bottom:12%}
+.obo{position:absolute;inset-inline-end:12%;top:22%}
+.obk{position:absolute;inset-inline-start:16px;bottom:72px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-width:150px;color:#EAF2EE;background:rgba(14,43,37,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);animation:stg 600ms var(--ease-out) 300ms both}
+.obk .mut{color:#C8DAD4}.obk .udot{position:absolute;top:14px;inset-inline-end:14px}
+.obf{position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(to bottom,transparent,var(--rb-bg));pointer-events:none}
+.obt{padding:8px 24px 0;display:flex;flex-direction:column;gap:12px;min-height:150px}
+.obskip{position:absolute;top:calc(16px + var(--st));left:16px;padding:0 16px;border-radius:var(--r-pill);color:#fff;z-index:2}
+.obb{padding:8px 24px calc(24px + var(--sb));display:flex;flex-direction:column;gap:12px}
+.obb .dots{margin-bottom:4px}
+.obb [hidden]{display:none!important}
+@media (max-height:700px){.obv{min-height:240px}.obt{min-height:130px}}
+@media (prefers-reduced-motion:reduce){.rin,.bd7 i,.bscl i,.obk,.faq summary svg{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 <div id="app" class="rb-dark"><div id="stage"></div><div id="nav"></div><div class="offline" id="off" role="status"><span>ما فيه اتصال بالإنترنت</span><button class="tbtn" data-a="retry">حاول مرة ثانية</button></div><div class="toastw" id="toast" role="status" aria-live="polite"></div><div class="layer" id="layer"><div class="scrim" data-a="shclose"></div><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" tabindex="-1"><div class="sh-h"><div class="handle"></div></div><div class="sh-b"></div></div></div></div>
@@ -465,8 +522,8 @@ const seg=(key,labels,i,act,sty='')=>{const n=labels.length,from=segPrev[key]!=n
 const sw=(on,a,extra='')=>`<span class="sw"></span>`;
 const radio=on=>`<span aria-hidden="true" style="width:22px;height:22px;flex:none;border-radius:11px;border:2px solid ${on?'var(--rb-red)':'var(--rb-line)'};background:${on?'radial-gradient(circle,var(--rb-red) 0 5px,transparent 6px)':'transparent'}"></span>`;
 const instal=()=>`<p class="t13 tx2" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">قسّطيها مع <span class="lg" dir="ltr">tabby</span><span aria-hidden="true">·</span><span class="lg" dir="ltr">tamara</span> حتى 12 شهر</p>`;
-const pcard=(id,w)=>{const p=PRD[id];const isB=id.startsWith('bnd');const h=isB?'#offers':'#p-'+id;return `<div class="card col" style="${w?'flex:none;width:'+w+'px;':''}overflow:hidden"><a href="${h}" class="tap pc col" style="text-decoration:none"><span class="pan" style="height:132px;position:relative"><img src="i/${IMG(id)}.webp" alt="${esc(p[0])}" width="160" height="132">${p[4]?`<span class="t12" style="position:absolute;top:8px;left:8px;padding:2px 8px;border-radius:var(--r-xs);background:var(--rb-red);color:#fff">-${Math.round((1-p[2]/p[4])*100)}%</span>`:''}</span><span class="col" style="padding:12px 12px 0;gap:2px"><span class="t12 mut">${p[3]}</span><span class="t15 one">${p[0]}</span><span class="t16 price">${money(p[2])}</span>${p[4]?old(p[4]):''}</span></a><div style="padding:12px;margin-top:auto"><button class="btn sm tap" data-a="add" data-id="${id}">${I(IC.plus,18,'#fff',2)}إضافة</button></div></div>`};
-const bcard=(b,w)=>{const [n,ids,pr,was]=b,id='bnd'+BND.indexOf(b);return `<div class="card col" style="${w?'flex:none;width:'+w+'px;':''}overflow:hidden"><span class="pan" style="height:120px;position:relative;padding:8px">${ids.slice(0,3).map(k=>`<img src="i/${k}.webp" alt="" width="60" height="96" style="height:96px;width:${ids.length>2?54:70}px;padding:0;margin:0 -6px">`).join('')}<span class="t12" style="position:absolute;top:8px;left:8px;padding:2px 8px;border-radius:var(--r-xs);background:var(--rb-red);color:#fff">-${Math.round((1-pr/was)*100)}%</span></span><span class="col" style="padding:12px 12px 0;gap:2px"><span class="t12 mut">${ids.length===2?'منتجين':ids.length+' منتجات'}</span><span class="t15 one">باقة ${n}</span><span class="t16 price">${money(pr)}</span>${old(was)}</span><div style="padding:12px;margin-top:auto"><button class="btn sm tap" data-a="add" data-id="${id}">${I(IC.plus,18,'#fff',2)}إضافة</button></div></div>`};
+const pcard=(id,w)=>{const p=PRD[id];const isB=id.startsWith('bnd');const h=isB?'#offers':'#p-'+id;return `<div class="card col" style="${w?'flex:none;width:'+w+'px;':''}overflow:hidden"><a href="${h}" class="tap pc col" style="text-decoration:none"><span class="pan" style="height:132px;position:relative"><img src="i/${IMG(id)}.webp" alt="${esc(p[0])}" width="160" height="132">${p[4]?`<span class="t12" style="position:absolute;top:8px;left:8px;padding:2px 8px;border-radius:var(--r-xs);background:var(--rb-red);color:#fff"><bdi dir="ltr">-${Math.round((1-p[2]/p[4])*100)}%</bdi></span>`:''}</span><span class="col" style="padding:12px 12px 0;gap:2px"><span class="t12 mut">${p[3]}</span><span class="t15 one">${p[0]}</span><span class="t16 price">${money(p[2])}</span>${p[4]?old(p[4]):''}</span></a><div style="padding:12px;margin-top:auto"><button class="btn sm tap" data-a="add" data-id="${id}">${I(IC.plus,18,'#fff',2)}إضافة</button></div></div>`};
+const bcard=(b,w)=>{const [n,ids,pr,was]=b,id='bnd'+BND.indexOf(b);return `<div class="card col" style="${w?'flex:none;width:'+w+'px;':''}overflow:hidden"><span class="pan" style="height:120px;position:relative;padding:8px">${ids.slice(0,3).map(k=>`<img src="i/${k}.webp" alt="" width="60" height="96" style="height:96px;width:${ids.length>2?54:70}px;padding:0;margin:0 -6px">`).join('')}<span class="t12" style="position:absolute;top:8px;left:8px;padding:2px 8px;border-radius:var(--r-xs);background:var(--rb-red);color:#fff"><bdi dir="ltr">-${Math.round((1-pr/was)*100)}%</bdi></span></span><span class="col" style="padding:12px 12px 0;gap:2px"><span class="t12 mut">${ids.length===2?'منتجين':ids.length+' منتجات'}</span><span class="t15 one">باقة ${n}</span><span class="t16 price">${money(pr)}</span>${old(was)}</span><div style="padding:12px;margin-top:auto"><button class="btn sm tap" data-a="add" data-id="${id}">${I(IC.plus,18,'#fff',2)}إضافة</button></div></div>`};
 const svcPrice=id=>{const p=PK[id];return SHOW_SERVICE_PRICE?`<span class="t16 price">${p[8]?'<span class="t12 mut w4">'+p[8]+' </span>':''}${money(p[4])}</span>${p[5]?old(p[5]):''}`:''};
 const scard=(id,w)=>{const p=PK[id];return `<div class="card col" style="${w?'flex:none;width:'+w+'px;':''}overflow:hidden"><a href="#s-${id}" class="tap pc col" style="text-decoration:none"><span class="pan" style="height:132px"><img src="i/${p[7]}.webp" alt="" width="200" height="132"></span><span class="col" style="padding:12px 12px 0;gap:2px"><span class="t12 mut">${p[1]}</span><span class="t15 one">${p[0]}</span><span class="t13 mut one">${p[3]}</span>${svcPrice(id)}</span></a><div style="padding:12px;margin-top:auto"><a href="#booking" class="btn sm tap" data-a="pk" data-pk="${id}">احجز</a></div></div>`};
 const wcard=id=>{const p=PK[id];return `<a href="#s-${id}" class="card tap pc" style="display:flex;gap:12px;align-items:center;padding:12px;text-decoration:none"><span class="pan" style="width:88px;height:88px;border-radius:var(--r-md);flex:none"><img src="i/${p[7]}.webp" alt="" width="88" height="88" style="padding:6px"></span><span class="col" style="flex:1;gap:2px"><span class="t12 mut">${p[1]}</span><span class="t15 one">${p[0]}</span><span class="t13 mut one">${p[3]}</span>${svcPrice(id)}</span>${I(IC.chev,16,'var(--rb-mut)',2)}</a>`};
@@ -570,7 +627,7 @@ ${imgs.length>1?`<div class="dots">${imgs.map((_,i)=>`<span class="${i?'':'on'}"
 <p style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><span class="h1 price">${money(p[2])}</span>${p[4]?old(p[4]):''}</p>${instal()}</div>
 ${etaCard()}
 ${T.length>1?`<div class="tabs" role="tablist" id="ptabs">${T.map(([l],i)=>`<button role="tab" aria-selected="${i===ti}" aria-controls="pnl-p" data-a="ptab" data-i="${i}">${l}</button>`).join('')}<span class="ul"></span></div>`:`<h2 class="h2 px">${T[0][0]}</h2>`}
-<div class="px" id="pnl-p" role="tabpanel">${T[ti][1]==='ship'?ship:`<p class="t16 clamp4">${T[ti][1]}</p>`}</div>
+<div class="px" id="pnl-p" role="tabpanel">${T[ti][1]==='ship'?ship:/^</.test(T[ti][1])?T[ti][1]:`<p class="t16">${T[ti][1]}</p>`}</div>
 ${usedWith(id)}<section class="sec">${HD('منتجات من نفس القسم')}<div class="px" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">${rel.map(k=>pcard(k)).join('')}</div></section></div>`}};
 S.cart=()=>{const ids=Object.keys(cart).filter(k=>PRD[k]);if(!ids.length)return `<div class="col" style="min-height:100%">${head('السلة')}${es(IC.cart,'سلتك فاضية','أضف منتجات من ريبودي شوب','تسوّق الآن','#products')}</div>`;
 const sb=sub(),fee=sb>=FREE?0:FEE,left=FREE-sb;return {barUp:1,bar:`<a href="#checkout" class="btn tap">إتمام الطلب · ${money(sb+fee)}</a>`,b:`<div class="col g16">${head('السلة')}
@@ -600,7 +657,7 @@ S.appointments=()=>{const at=st.at;return {ptr:1,b:`<div class="col g16" style="
 S.search=()=>`<div class="col g16">${head('البحث')}
 <form id="sf" class="px" role="search"><label class="card" style="height:52px;border-radius:var(--r-pill);display:flex;align-items:center;gap:12px;padding:0 16px;color:var(--rb-mut)">${I(IC.search,20)}<input id="sq" type="search" enterkeyhint="search" value="${esc(st.q)}" placeholder="ابحث عن منتج أو خدمة" aria-label="ابحث عن منتج أو خدمة" style="flex:1;border:none;background:transparent;color:var(--rb-tx);height:48px"></label></form>
 <div id="sres" class="col g16" aria-live="polite">${searchRes()}</div></div>`;
-const searchRes=()=>{const q=norm(st.q);const ps=q?PIDS().filter(k=>norm(PRD[k][0]+' '+PRD[k][1]+' '+PRD[k][3]).includes(q)):[];const ss=q?Object.keys(PK).filter(k=>norm(PK[k][0]+' '+PK[k][1]+' '+PK[k][2]).includes(q)):[];const sug=['كولاجين','جلوتاثيون','InBody','كريستال','شاي','قهوة','برنامج'];
+let searchRes=()=>{const q=norm(st.q);const ps=q?PIDS().filter(k=>norm(PRD[k][0]+' '+PRD[k][1]+' '+PRD[k][3]).includes(q)):[];const ss=q?Object.keys(PK).filter(k=>norm(PK[k][0]+' '+PK[k][1]+' '+PK[k][2]).includes(q)):[];const sug=['كولاجين','جلوتاثيون','InBody','كريستال','شاي','قهوة','برنامج'];
 if(!q)return `${recent.length?`<section class="sec"><div class="hd"><h2 class="h2">آخر عمليات البحث</h2><button class="tbtn tap" data-a="clrrec">مسح</button></div><div class="px chips">${recent.map(t=>`<button class="chip tap" data-a="sq" data-q="${esc(t)}">${esc(t)}</button>`).join('')}</div></section>`:''}<section class="sec"><h2 class="h2 px">اقتراحات</h2><div class="px chips">${sug.map(t=>`<button class="chip tap" data-a="sq" data-q="${t}" dir="auto">${t}</button>`).join('')}</div></section>`;
 if(!ps.length&&!ss.length)return es(IC.search,`ما لقينا «${esc(st.q)}»`,'جرّب كلمة ثانية','','',`<div class="chips" style="justify-content:center">${sug.slice(0,4).map(t=>`<button class="chip tap" data-a="sq" data-q="${t}" dir="auto">${t}</button>`).join('')}</div>`);
 return `${ss.length?`<section class="sec"><h2 class="h2 px">الخدمات (${ss.length})</h2><div class="px col g12">${ss.map(wcard).join('')}</div></section>`:''}${ps.length?`<section class="sec"><h2 class="h2 px">المنتجات (${ps.length})</h2><div class="px" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">${ps.map(k=>pcard(k)).join('')}</div></section>`:''}`};
@@ -823,7 +880,7 @@ function mount(dir){
   else if(dir==='tab'){el.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:180,easing:E});old.animate([{opacity:1},{opacity:0}],{duration:180,fill:'forwards'}).finished.then(done).catch(done)}
   else {el.style.zIndex=2;el.animate([{opacity:0,transform:'scale(.98)'},{opacity:1,transform:'none'}],{duration:240,easing:E}).finished.then(done).catch(done)}}
  swipe=null;
- if(r==='splash'){splashed=true;setTimeout(()=>{if(!location.hash||location.hash==='#splash')location.hash='onboarding'},2200)}
+ if(r==='splash'){splashed=true;setTimeout(()=>{if(!location.hash||location.hash==='#splash')location.hash=LS.get('rb_app_onb',false)?'home':'onboarding'},2200)}
  if((r==='booked'||r==='done')&&!LS.get('rb_np_asked',false)&&('Notification' in window)&&Notification.permission==='default')setTimeout(()=>{if(curR===r)askNotif()},900);
  const h1=el.querySelector('h1');if(h1&&dir!=='none'){h1.setAttribute('tabindex','-1');h1.focus({preventScroll:true})}
 }
@@ -1120,6 +1177,211 @@ S.contact=()=>{const o=openNow();return `<div class="col g16">${head('تواصل
 <div class="rows" style="margin-inline:16px"><a class="row tap" href="tel:${PHONE}"><span class="ic">${I(IC.phone,24)}</span><span class="lb col"><span>اتصال</span><span class="vl">${PH}</span></span><span class="ch">${I(IC.chev,16)}</span></a><a class="row tap" href="${WA()}" target="_blank" rel="noopener"><span class="ic">${I(IC.wa,24)}</span><span class="lb col"><span>واتساب</span><span class="vl">${PH}</span></span><span class="ch">${I(IC.chev,16)}</span></a>${ROW('فريق الرعاية',MSGI,'#messages')}${ROW('الأسئلة الشائعة',IC.help,'#faq')}</div>
 <div class="px">${placeCard()}</div><p class="t13 mut px" style="display:flex;gap:8px;align-items:flex-start">${I(IC.shield,18)}<span>لأي حالة طبية عاجلة اتصل بالعيادة أو بالطوارئ، الرسائل ما تُتابع على مدار الساعة.</span></p></div>`};
 {const _h=S.home;S.home=()=>{ensureEvents();return _h()}}
+/* ===== 2026-12-14 r4 · real content from rebody.sa (read-only copy of the website data) ===== */
+/* product rows: rebody.sa assets/articles-v11.js (window.RB_PD.ar, "names, format and ingredients only, no health claims") */
+const PDW={"marine":[["الكولاجين","10,000 مجم ببتيدات كولاجين بحري متحلل من النوعين 1 و3"],["الشكل","مسحوق بدون نكهة"],["الحصص","30 حصة × 10 جم"],["الوزن الصافي","300 جم"],["الاستخدام","مغرفة يوميًا في الماء أو العصير أو القهوة"]],"multi":[["الكولاجين","10,000 مجم كولاجين بحري لكل حصة"],["مكونات إضافية","حمض الهيالورونيك 75 مجم، فيتامين C ‏80 مجم، بيوتين، زنك، Q10"],["الشكل","سائل بنكهة البرتقال"],["الحصص","20 حصة × 25 مل"],["الحجم","500 مل"]],"flow":[["الخلطة","الشمر، النعناع، البابونج، قشر الليمون"],["الكافيين","خالٍ منه طبيعيًا"],["العبوة","30 كيسًا هرميًا × 2 جم (60 جم)"],["بلد التعبئة","سريلانكا"]],"multivit":[["النوع","فيتامينات ومعادن للنساء"],["الشكل","كبسولات"],["العدد","90 كبسولة"]],"gluta":[["المكونات","جلوتاثيون وفيتامين C وفيتامين B3"],["الشكل","كبسولات نباتية"],["العدد","90 كبسولة"],["خالٍ من","الغلوتين والزئبق والنكهات الصناعية"],["مناسب","للنباتيين · غير معدّل وراثيًا"]],"biotin":[["البيوتين","10,000 ميكروجرام"],["مكونات داعمة","الزنك والسيلينيوم"],["العدد","90 كبسولة"],["التصنيف","مكمل غذائي"]],"omega3":[["المحتوى","مركّز زيت سمك منقّى"],["الأحماض الدهنية","EPA · DHA"],["الشكل","كبسولات هلامية"],["العدد","90 كبسولة"]],"greencoffee":[["المكونات","مستخلص القهوة الخضراء والحليب والمبيّض"],["السعرات","49 سعرة للحصة"],["السكر","0.7 جم، بدون سكر مضاف"],["خالية من","الغلوتين والصويا"],["العبوة","30 ظرفًا × 10 جم (300 جم)"]],"ananas":[["المكونات","مسحوق عصير الأناناس، البروميلين، ألياف غذائية، الجيمنيما"],["الشكل","مسحوق بنكهة الأناناس"],["العبوة","30 ظرفًا × 3 جم (90 جم)"]],"control":[["المكونات","الجلوكومانان، ألياف غذائية، جنكة بيلوبا، إكليل الجبل"],["الألياف","1.13 جم لكل ظرف"],["السعرات","15 سعرة للحصة"],["النكهة","البرتقال"],["العبوة","30 ظرفًا × 4 جم (120 جم)"]],"balance":[["الخلطة","الشمر، النعناع الفلفلي، قشر الليمون، البابونج"],["الكافيين","خالٍ منه طبيعيًا"],["العبوة","30 كيسًا هرميًا (60 جم) مغلفة فرديًا"],["بلد التعبئة","سريلانكا"]],"care":[["الخلطة","شاي أخضر، قرفة، شمر، قشر الليمون، تفاح"],["العبوة","30 كيسًا هرميًا (60 جم) مغلفة فرديًا"]]};
+/* full names: rebody.sa assets/prime-x.js (FULL.ar) */
+const PFULL={marine:'ريبودي مارين كولاجين بيور ببتيد نوع 1 و3، 300 جم',multi:'ريبودي مالتي كولاجين بيور ببتيد، 500 مل سائل، نكهة البرتقال',flow:'ريبودي شاي فلو، 30 ظرف شاي هرمي، 60 جم',multivit:'ريبودي مالتي فيتامين للنساء، 90 كبسولة',gluta:'ريبودي جلوتاثيون، 90 كبسولة نباتية',biotin:'ريبودي بيوتين 10,000 ميكروجرام، 90 كبسولة',omega3:'ريبودي أوميغا 3 زيت السمك، 90 كبسولة هلامية',greencoffee:'ريبودي قهوة بريميوم جرين، قهوة سريعة التحضير، 30 ظرفًا، 300 جم',ananas:'ريبودي أناناس بتركيبة البروميلين، 30 ظرفًا، 90 جم',control:'ريبودي كنترول مكمل غذائي بنكهة البرتقال، 30 ظرفًا، 120 جم',balance:'ريبودي شاي بالانس، 30 ظرف شاي هرمي، 60 جم',care:'ريبودي شاي كير، 30 ظرف شاي هرمي، 60 جم'};
+/* website shop category per product: rebody.sa assets/prime-x.js (ALL[].cat) */
+const PCAT={marine:'collagen',multi:'collagen',gluta:'beauty',biotin:'beauty',multivit:'beauty',omega3:'beauty',greencoffee:'drinks',ananas:'drinks',control:'drinks',balance:'tea',flow:'tea',care:'tea'};
+/* how to use + product FAQ: rebody.sa assets/plan-x.js (FQX.ar.use / pq / pa, owner 12 Dec) */
+const PUSE={collagen:'اتبع طريقة الاستخدام والكمية المكتوبة على العبوة. يمكن خلط الكولاجين بالماء أو بمشروبك المفضل.',beauty:'اتبع الجرعة المكتوبة على العبوة، ولا تتجاوزها.',drinks:'اخلط الظرف بالماء كما هو مكتوب على العبوة، ويفضّل ظرف واحد في اليوم إلا إن وجّهك المختص بغير ذلك.',tea:'ضع الكيس في كوب ماء ساخن واتركه بضع دقائق حسب ما هو مكتوب على العبوة.'};
+const PWARN='المكملات الغذائية لا تغني عن نظام غذائي متوازن. إن كنت حاملًا أو مرضعًا أو تتناول أدوية أو لديك حالة صحية، استشر طبيبك أو الصيدلي قبل الاستخدام.';
+const PFAQ=[['هل يناسبني إن كنت حاملًا أو مرضعًا أو أتناول أدوية؟',PWARN],['هل يمكنني استخدامه مع منتجات ريبودي الأخرى؟','نعم في الغالب، واسأل المختص في استشارتك عن الروتين الأنسب لك حتى لا تتكرر المكونات.'],['هل المنتج أصلي؟','نعم، جميع المنتجات في متجر ريبودي من منتجات ريبودي الأصلية.'],['هل يمكنني الدفع بالتقسيط؟','نعم، يمكنك الدفع على دفعات مع tabby أو tamara عند إتمام الطلب.']];
+const PSRC='المصدر: صفحة المنتج على Rebody.com وملصق العبوة';
+/* tab split = the website's own rule (pdp-x.js ING) + the active-ingredient rows */
+const ING_RX=/^(المكونات|مكونات|المحتوى|الخلطة|الكولاجين|البيوتين|الأحماض الدهنية)/,USE_RX=/^الاستخدام/;
+const specRows=r=>`<div class="rows spec">${r.map(([k,v])=>`<div class="row"><span class="lb col"><span class="vl">${esc(k)}</span><span class="t15 w4">${esc(v)}</span></span></div>`).join('')}</div>`;
+Object.keys(PDW).forEach(id=>{const r=PDW[id],ing=r.filter(x=>ING_RX.test(x[0])),use=r.filter(x=>USE_RX.test(x[0])),rest=r.filter(x=>!ING_RX.test(x[0])&&!USE_RX.test(x[0])),c=PCAT[id];
+ PINFO[id]={desc:`<div class="col g12"><p class="t16">${esc(PFULL[id])}</p>${rest.length?specRows(rest):''}<p class="t12 mut">${PSRC}</p></div>`,
+  use:`<div class="col g12">${use.length?`<p class="t16">${esc(use[0][1])}.</p>`:''}<p class="t16">${esc(PUSE[c])}</p>${c!=='tea'?`<p class="t13 mut note">${esc(PWARN)}</p>`:''}</div>`,
+  ing:ing.length?`<div class="col g12">${specRows(ing)}<p class="t12 mut">${PSRC}</p></div>`:''}});
+const faqList=L=>`<div class="rows faq">${L.map(([q,a])=>`<details><summary><span>${esc(q)}</span>${I(IC.down,18,'currentColor',2)}</summary><p class="t15 w4 tx2">${esc(a)}</p></details>`).join('')}</div>`;
+{const _p=S.product;S.product=id=>{if(st.ptabId!==id){st.ptabId=id;st.ptab=0}const o=_p(id);if(o&&o.b&&PDW[id])o.b=o.b.replace(/(<section class="sec"><div class="hd"><h2 class="h2">منتجات من نفس القسم)/,`<section class="sec px"><h2 class="h2">أسئلة شائعة عن المنتج</h2>${faqList(PFAQ)}</section>$1`);return o}}
+
+/* services: before / after / FAQ — rebody.sa assets/i18n-ar.js (RB_SVC_AR[cat].pre, ac_<downtime>) + assets/plan-x.js (FQ_ONE.ar, FQX.ar)
+   removed from the website text: fat-loss and result-time promises («هل تختفي الدهون نهائيًا؟», «النتيجة الكاملة نحو 12 أسبوعًا», «لا ألم») */
+const SF={
+ pre_body:['اشرب الماء جيدًا 48 ساعة قبل الجلسة.','ارتدِ ملابس مريحة.','أخبرنا بأي زراعات أو منظم ضربات أو جراحة حديثة.'],
+ pre_consult:['أحضر قائمة أدويتك وعلاجاتك السابقة.','دوّن أهدافك وأسئلتك الرئيسية.','ارتدِ ملابس خفيفة لتحليل InBody.'],
+ pre_ib:['ارتدِ ملابس خفيفة لتحليل InBody.'],
+ ac_none:'مارس يومك بشكل طبيعي. حافظ على شرب الماء وتجنّب الحرارة الشديدة 24 ساعة.',
+ q_rest:['هل أحتاج إلى فترة راحة بعد الجلسة؟','لا تحتاج في الغالب إلى فترة راحة، ويمكنك العودة إلى يومك مباشرة.'],
+ q_fit:['هل هذه الخدمة مناسبة لي؟','نقرر ذلك معك في الاستشارة بعد فحص المنطقة ومعرفة تاريخك الصحي والأدوية التي تستخدمها. إن لم تكن مناسبة لك نقترح بديلًا أنسب.'],
+ q_pay:['هل يمكنني تقسيط التكلفة؟','نعم، يمكنك تقسيط التكلفة مع tabby أو tamara حسب الشروط المتاحة وقت الحجز.'],
+ q_pain:['هل الخدمة مؤلمة؟','يشعر معظم الناس ببرودة أو دفء أو انقباضات.']};
+const SVINFO={
+ consult:{pre:SF.pre_consult,faq:[['ماذا يحدث في الاستشارة؟','نسمع هدفك ونفحص المنطقة، وقد نجري تحليل InBody أو فحص البشرة، ثم نشرح الخيارات والتكلفة بوضوح.'],SF.q_rest,SF.q_pay]},
+ crystal:{pre:SF.pre_body,post:[SF.ac_none],faq:[['متى ألاحظ التغيير؟','يظهر التغيير تدريجيًا خلال أسابيع بعد الجلسات، ونقيس التقدم بتحليل InBody.'],['كم جلسة أحتاج؟','يختلف العدد حسب حالتك وهدفك، وفي الغالب 1 إلى 3 جلسات. يحدد المختص العدد المناسب لك بعد الاستشارة.'],SF.q_pain,SF.q_rest,SF.q_fit,SF.q_pay]},
+ body:{pre:SF.pre_body,post:[SF.ac_none],faq:[['ما الإحساس أثناء الجلسة؟','دفء مريح على سطح البشرة، ولا يحتاج في الغالب إلى فترة راحة.'],['متى ألاحظ التغيير؟','يظهر التغيير تدريجيًا خلال أسابيع بعد الجلسات، ونقيس التقدم بتحليل InBody.'],SF.q_fit,SF.q_pay]},
+ follow:{pre:SF.pre_ib,faq:[SF.q_pay]}};
+['kickstart','resolve','transform','elevate','lifestyle'].forEach(k=>SVINFO[k]={pre:SF.pre_ib,faq:[SF.q_pay]});
+const bul=L=>`<div class="rows">${L.map(t=>`<div class="row" style="font-weight:400"><span class="ic" style="color:var(--rb-mut)">${I(IC.check,18,'currentColor',2.2)}</span><span class="lb">${esc(t)}</span></div>`).join('')}</div>`;
+{const _s=S.service;S.service=id=>{if(st.stabId!==id){st.stabId=id;st.stab=0}const o=_s(id),f=SVINFO[id];if(!f||!o||!o.b)return o;const T=[['قبل الجلسة',f.pre&&bul(f.pre)],['بعد الجلسة',f.post&&bul(f.post)],['الأسئلة الشائعة',f.faq&&faqList(f.faq)]].filter(x=>x[1]);if(!T.length)return o;const ti=Math.min(st.stab||0,T.length-1);
+ const sec=`<section class="sec"><div class="tabs" role="tablist" id="ptabs" aria-label="معلومات الخدمة">${T.map(([l],i)=>`<button role="tab" id="svt-${i}" aria-selected="${i===ti}" aria-controls="pnl-sv" tabindex="${i===ti?0:-1}" data-a="stab" data-i="${i}">${l}</button>`).join('')}<span class="ul"></span></div><div class="px" id="pnl-sv" role="tabpanel" aria-labelledby="svt-${ti}">${T[ti][1]}</div></section>`;
+ o.b=o.b.replace('<section class="sec px"><h2 class="h2">المكان والمواعيد</h2>',sec+'<section class="sec px"><h2 class="h2">المكان والمواعيد</h2>');return o}}
+A.stab=b=>{st.stab=+b.dataset.i;haptic('toggle');refresh()};
+
+/* ===== search: suggestions while typing + most searched (real names) + empty → ask the care team ===== */
+const SECS=[['حاسبة كتلة الجسم','#bmi',IC.calc],['سجل الوزن','#weight','M5 5h14v14H5zM9 9a3 3 0 0 1 6 0'],['الخطوات','#steps','M7 21l2-6 3 2v4M10 9l3-3 3 3-2 4'],['أكواب الماء','#water','M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z'],['العروض','#offers',IC.tag],['عروض الباقات','#offers',IC.tag],['ريبودي شوب','#products',IC.box],['خدماتنا','#services',IC.grid],['حجز موعد','#booking',IC.cal],['مواعيدي','#appointments',IC.cal],['طلباتي','#orders',IC.box],['المفضلة','#favorites',IC.heart],['كوبوناتي','#coupons',IC.coupon],['عناويني','#addresses',IC.pin],['الفواتير','#invoices',IC.receipt],['اسأل ملفك','#ask',SPK],['ملفي في العيادة','#clinic-file',IC.file],['فريق الرعاية','#messages',MSGI],['تواصل معنا','#contact',IC.phone],['الشحن والإرجاع','#shipping',IC.truck],['الأسئلة الشائعة','#faq',IC.help]];
+const POP=['مارين كولاجين','جلوتاثيون','كريستال برو','InBody','شاي فلو','قهوة بريميوم جرين','فينوس ليجاسي','برنامج انطلاقة'];
+const pHay=k=>norm(PRD[k][0]+' '+PRD[k][1]+' '+PRD[k][3]+' '+(PFULL[k]||'')+' '+(PDW[k]||[]).filter(r=>!USE_RX.test(r[0])).map(r=>r[1]).join(' '));
+const sHay=s=>norm(s.n+' '+s.m+' '+(PK[s.id]?PK[s.id][2]+' '+PK[s.id][6].join(' '):''));
+const hl=(t,q)=>{const n=norm(t);const i=q?n.indexOf(q):-1;if(i<0||n.length!==String(t).length)return esc(t);return esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+q.length))+'</mark>'+esc(t.slice(i+q.length))};
+const sugg=q=>{const o=[];PIDS().forEach(k=>{if(norm(PRD[k][0]).includes(q))o.push([PRD[k][0],'#p-'+k,'منتج',IMG(k)])});SVC.forEach(s=>{if(norm(s.n).includes(q))o.push([s.n,PK[s.id]?'#s-'+s.id:'#booking','خدمة',null,s.id])});
+ [...new Set(PIDS().map(k=>PRD[k][3]))].forEach(c=>{if(norm(c).includes(q))o.push([c,'#products','قسم',null,null,c])});SECS.forEach(([l,h,ic])=>{if(norm(l).includes(q))o.push([l,h,'صفحة',null,null,null,ic])});
+ PIDS().forEach(k=>{if(!o.some(x=>x[1]==='#p-'+k)&&pHay(k).includes(q))o.push([PRD[k][0],'#p-'+k,'منتج',IMG(k)])});return o.slice(0,6)};
+searchRes=()=>{const q=norm(st.q);
+ if(!q)return `${recent.length?`<section class="sec"><div class="hd"><h2 class="h2">آخر عمليات البحث</h2><button class="tbtn tap" data-a="clrrec">مسح</button></div><div class="px chips">${recent.map(t=>`<button class="chip tap" data-a="sq" data-q="${esc(t)}" dir="auto">${esc(t)}</button>`).join('')}</div></section>`:''}<section class="sec"><h2 class="h2 px">الأكثر بحثًا</h2><div class="px chips">${POP.map(t=>`<button class="chip tap" data-a="sq" data-q="${t}" dir="auto">${t}</button>`).join('')}</div></section><section class="sec"><h2 class="h2 px">الأقسام</h2><div class="rail" style="gap:12px">${SC.map(([l,im])=>`<a href="#products" data-a="cat" data-cat="${l}" class="tap col t12" style="flex:none;width:68px;align-items:center;gap:8px;text-decoration:none;text-align:center"><span class="pan" style="width:64px;height:64px;border-radius:50%"><img src="i/${im}.webp" alt="" width="64" height="64" style="padding:8px"></span>${l}</a>`).join('')}</div></section>`;
+ const sg=sugg(q),ps=PIDS().filter(k=>pHay(k).includes(q)),ss=Object.keys(PK).filter(k=>sHay(SVC.find(s=>s.id===k)).includes(q)),sx=SVC.filter(s=>!PK[s.id]&&sHay(s).includes(q));
+ const sgH=sg.length?`<section class="sec px" aria-label="اقتراحات"><div class="rows sug" role="list">${sg.map(([l,h,ty,im,pk,cat,ic])=>`<a role="listitem" class="row tap" href="${h}" ${pk&&!PK[pk]?`data-a="pk" data-pk="${pk}"`:cat?`data-a="cat" data-cat="${cat}"`:''}><span class="sgi">${im?`<img src="i/${im}.webp" alt="" width="32" height="32">`:I(ic||(ty==='خدمة'?IC.cal:ty==='قسم'?IC.grid:IC.search),18)}</span><span class="lb one">${hl(l,q)}</span><span class="t12 mut" style="flex:none">${ty}</span></a>`).join('')}</div></section>`:'';
+ if(!ps.length&&!ss.length&&!sx.length&&!sg.length){const ask=user.in?`<a href="#messages" class="btn tap">${I(MSGI,20,'#fff')}اسأل فريق الرعاية</a>`:`<a href="${WA('أبحث عن: '+st.q)}" target="_blank" rel="noopener" class="btn tap">${I(IC.wa,20,'#fff')}اسأل فريق الرعاية</a>`;
+  return es(IC.search,`ما لقينا «${esc(st.q)}»`,'فريق الرعاية يرد عليك ويساعدك تلقى اللي تبيه','','',ask+`<a href="tel:${PHONE}" class="tbtn tap">${I(IC.phone,18)}أو اتصل على&nbsp;${PH}</a><p class="t13 mut" style="margin-top:8px">جرّب كلمة من هذي:</p><div class="chips" style="justify-content:center">${POP.slice(0,4).map(t=>`<button class="chip tap" data-a="sq" data-q="${t}" dir="auto">${t}</button>`).join('')}</div>`)}
+ return `${sgH}${ss.length||sx.length?`<section class="sec"><h2 class="h2 px">الخدمات (${ss.length+sx.length})</h2><div class="px col g12">${ss.map(wcard).join('')}${sx.map(s=>`<a href="#booking" data-a="pk" data-pk="${s.id}" class="card tap pc" style="display:flex;gap:12px;align-items:center;padding:16px;text-decoration:none"><span class="cfi">${I(IC.cal,22)}</span><span class="col" style="flex:1"><span class="t15">${esc(s.n)}</span><span class="t13 mut">${esc(s.m)}</span></span><span class="t13 tx2" style="flex:none">احجز</span></a>`).join('')}</div></section>`:''}${ps.length?`<section class="sec"><h2 class="h2 px">المنتجات (${ps.length})</h2><div class="px" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">${ps.map(k=>pcard(k)).join('')}</div></section>`:''}`};
+S.search=()=>`<div class="col g16">${head('البحث')}
+<form id="sf" class="px" role="search"><label class="card" style="height:52px;border-radius:var(--r-pill);display:flex;align-items:center;gap:12px;padding:0 16px;color:var(--rb-mut)">${I(IC.search,20)}<input id="sq" type="search" enterkeyhint="search" autocomplete="off" value="${esc(st.q)}" placeholder="ابحث عن منتج أو خدمة أو قسم" aria-label="ابحث عن منتج أو خدمة أو قسم" style="flex:1;border:none;background:transparent;color:var(--rb-tx);height:48px">${st.q?`<button type="button" class="ibtn tap" data-a="sqclr" aria-label="مسح البحث" style="width:36px;height:36px;background:transparent;box-shadow:none">${I(IC.x,18)}</button>`:''}</label></form>
+<div id="sres" class="col g16" aria-live="polite">${searchRes()}</div></div>`;
+A.sqclr=()=>{st.q='';const i=$('#sq');if(i){i.value='';i.focus()}$('#sres').innerHTML=searchRes();hook(cur,curR,{})};
+
+/* ===== health tools: work on the phone only (localStorage), nothing is sent anywhere ===== */
+const AD=s=>String(s==null?'':s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٫,]/g,'.').trim();
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const isoAdd=(iso,n)=>{const [y,m,d]=iso.split('-').map(Number);const x=new Date(y,m-1,d+n);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const n1=v=>(Math.round(v*10)/10).toLocaleString('en-US',{maximumFractionDigits:1});const f1=v=>(Math.round(v*10)/10).toFixed(1);
+const LOCAL_NOTE=`<p class="t12 mut px" style="display:flex;gap:6px;align-items:center">${I(IC.shield,16)}<span>محفوظ على جوالك فقط، وما يُرسل لأي جهة.</span></p>`;
+/* calculators note: rebody.sa assets/health-x.js (care) */
+const CALC_NOTE='الحاسبات مصممة للبالغين. الأطفال والمراهقون والحوامل والمرضعات والرياضيون أصحاب الكتلة العضلية العالية يحتاجون تقييمًا متخصصًا.';
+const tnum=(id,l,ph,val,u,err,opt)=>`<label class="fld ${err?'err':''}"><span>${l} ${opt?'':'<span class="req" aria-hidden="true">*</span>'}</span><span class="unit"><input id="${id}" type="text" inputmode="decimal" dir="ltr" required autocomplete="off" placeholder="${ph}" value="${esc(val)}" aria-invalid="${!!err}" ${err?`aria-describedby="${id}-e"`:''}><i>${u}</i></span>${err?`<span class="em" id="${id}-e">${err}</span>`:''}</label>`;
+/* line chart (newest on the left, RTL) */
+const lchart=(pts,u)=>{if(pts.length<2)return '';const W=320,H=140,px=14,top=14,bot=24;const v=pts.map(p=>p[1]),mn=Math.min(...v),mx=Math.max(...v),pad=(mx-mn)*.25||1,y0=mn-pad,y1=mx+pad;
+ const X=i=>W-px-(i*(W-2*px)/(pts.length-1)),Y=x=>top+(1-(x-y0)/(y1-y0))*(H-top-bot);const d=pts.map((p,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' ');
+ return `<svg class="ibc" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${pts.length} قراءات، من ${n1(v[0])} إلى ${n1(v[v.length-1])} ${u}"><path class="ln" d="${d}" pathLength="100"/>${pts.map((p,i)=>`<circle class="pt${i===pts.length-1?' last':''}" style="--d:${i*60}ms" cx="${X(i).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="${i===pts.length-1?5:3.5}"/>`).join('')}<text class="ax" x="${W-px}" y="${H-4}" text-anchor="start">${fD(pts[0][0])}</text><text class="ax" x="${px}" y="${H-4}" text-anchor="end">${fD(pts[pts.length-1][0])}</text></svg>`};
+/* bars for the last 7 days (short day names = the booking calendar's) */
+const WSH=['أحد','إثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
+const bars7=(m,u,goal)=>{const t=today(),days=[...Array(7)].map((_,i)=>isoAdd(t,i-6)),v=days.map(d=>+m[d]||0),mx=Math.max(goal||0,...v,1);
+ return `<div class="bdw" role="img" aria-label="آخر 7 أيام: ${v.map((x,i)=>fD(days[i])+' '+x).join('، ')} ${u}">${days.map((d,i)=>{const [y,mo,dd]=d.split('-').map(Number),w=WSH[new Date(y,mo-1,dd).getDay()];return `<div class="bd7"><span class="t12 num">${v[i]?v[i].toLocaleString('en-US'):''}</span><i style="--h:${Math.max(3,v[i]/mx*100)}%;--d:${i*50}ms" class="${d===t?'on':''}${v[i]?'':' z'}"></i><span class="t12 mut">${i===6?'اليوم':w}</span></div>`}).join('')}</div>`};
+/* --- BMI (WHO adult classes, same labels as the website calculator) --- */
+const BMIC=['أقل من المعدل','ضمن المعدل','زيادة في الوزن','سمنة'];
+const bmiCat=b=>b<18.5?0:b<25?1:b<30?2:3;
+let bmiLog=LS.get('rb_app_bmi',[]);if(!Array.isArray(bmiLog))bmiLog=[];
+S.bmi=()=>{const f=st.bmif||{},last=bmiLog[0],r=st.bmir||null;
+ const res=r?(()=>{const c=bmiCat(r.b),pos=Math.max(2,Math.min(98,(r.b-15)/25*100)),hm=r.h/100,lo=18.5*hm*hm,hi=24.9*hm*hm;return `<section class="card col g12 rin" style="margin-inline:16px;padding:16px" aria-live="polite">
+ <span class="t13 mut">مؤشر كتلة الجسم</span><p style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap"><b class="h1 num">${LTR(f1(r.b))}</b><span class="t13 pill">${BMIC[c]}</span></p>
+ <div class="bscl" aria-hidden="true"><i style="inset-inline-start:${pos}%"></i></div><div class="bsl t12 mut" aria-hidden="true">${BMIC.map((l,i)=>`<span class="${i===c?'on':''}">${i===3?'سمنة':l}</span>`).join('')}</div>
+ <div class="rows" style="background:none;box-shadow:none;padding:0"><div class="row"><span class="lb">نطاق الوزن الصحي لطولك</span><span class="t15 num">${LTR(n1(lo)+'–'+n1(hi))} كجم</span></div></div>
+ <p class="t12 mut">النتيجة للاسترشاد فقط. ${CALC_NOTE}</p></section>`})():'';
+ return {nonav:1,bar:`<button class="btn tap" data-a="bmigo">احسب</button>`,b:`<div class="col g16">${head('حاسبة كتلة الجسم','health')}
+ <p class="t15 mut w4 px">اكتب طولك ووزنك، والحاسبة تطلع لك المؤشر ونطاق الوزن لطولك.</p>
+ <form id="bmif" class="px" novalidate style="display:grid;grid-template-columns:1fr 1fr;gap:12px">${tnum('bm-h','الطول','160',f.h!=null?f.h:(last?last.h:''),'سم',f.eh)}${tnum('bm-w','الوزن','65',f.w!=null?f.w:(last?last.w:''),'كجم',f.ew)}<button type="submit" class="sr">احسب</button></form>
+ ${res}
+ ${bmiLog.length?`<section class="sec px"><div style="display:flex;align-items:center;justify-content:space-between"><h2 class="h2">نتائجك السابقة</h2><span class="t12 mut">${bmiLog.length===1?'نتيجة وحدة':bmiLog.length===2?'نتيجتين':bmiLog.length+' نتائج'}</span></div><div class="rows">${bmiLog.slice(0,5).map((x,i)=>`<div class="row"><span class="lb col"><span class="t15 num">${LTR(f1(x.b))} · ${BMIC[bmiCat(x.b)]}</span><span class="vl">${fD(x.d)} · ${LTR(x.h)} سم · ${LTR(x.w)} كجم</span></span><button class="ibtn tap" data-a="bmidel" data-i="${i}" aria-label="حذف نتيجة ${fD(x.d)}" style="width:40px;height:40px;background:transparent;box-shadow:none">${I(IC.x,18)}</button></div>`).join('')}</div></section>`:''}
+ ${LOCAL_NOTE}<div class="px"><a href="#booking" class="btn2 tap" data-a="pk" data-pk="consult">احجز استشارتك الآن</a></div></div>`}};
+/* --- weight log --- */
+let wlog=LS.get('rb_app_wlog',[]);if(!Array.isArray(wlog))wlog=[];
+const WP=[['أسبوع',7],['شهر',30],['3 شهور',91],['الكل',0]];
+S.weight=()=>{const f=st.wf||{},p=st.wp!=null?st.wp:3,t=today(),from=WP[p][1]?isoAdd(t,-WP[p][1]+1):'0000';const L=wlog.slice().sort((a,b)=>a.d<b.d?-1:1),inP=L.filter(x=>x.d>=from),last=L[L.length-1];
+ const df=inP.length>1?Math.round((inP[inP.length-1].v-inP[0].v)*10)/10:null;
+ return {nonav:1,b:`<div class="col g16">${head('سجل الوزن','health')}
+ <section class="card col g12" style="margin-inline:16px;padding:16px">${last?`<span class="t13 mut">آخر وزن · ${fD(last.d)}</span><p style="display:flex;align-items:baseline;gap:8px"><b class="h1 num">${LTR(n1(last.v))}</b><span class="t15 mut">كجم</span>${df!=null?`<span class="t12 mut" style="margin-inline-start:auto">${df===0?'بدون تغيير في هذي الفترة':`في هذي الفترة ${df>0?'زاد':'نقص'} ${LTR(n1(Math.abs(df)))} كجم`}</span>`:''}</p>`:`<span class="t15">سجّل وزنك وتابع الفرق بنفسك</span>`}
+ <form id="wf" novalidate style="display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end">${tnum('w-v','الوزن','65.5',f.v||'','كجم',f.e)}<label class="fld"><span>التاريخ</span><input id="w-d" type="date" dir="ltr" max="${t}" value="${esc(f.d||t)}"></label><button type="submit" class="btn tap" style="grid-column:1/-1">حفظ الوزن</button></form></section>
+ ${L.length?`<div class="rail" role="radiogroup" aria-label="الفترة" style="gap:8px">${WP.map(([l],i)=>`<button class="chip tap" role="radio" aria-checked="${i===p}" data-a="wper" data-i="${i}">${l}</button>`).join('')}</div>
+ <section class="card col g8" style="margin-inline:16px;padding:16px"><h2 class="t15 b7">${inP.length>1?`آخر ${inP.length} قراءات`:'الرسم'}</h2>${inP.length>1?lchart(inP.map(x=>[x.d,x.v]),'كجم'):`<p class="t13 mut">سجّل قراءتين أو أكثر في هذي الفترة ويظهر الرسم.</p>`}</section>
+ <section class="sec px"><h2 class="h2">السجل</h2><div class="rows">${L.slice().reverse().slice(0,st.wall?999:6).map(x=>`<div class="row"><span class="lb col"><span class="t15 num">${LTR(n1(x.v))} كجم</span><span class="vl">${fD(x.d)}</span></span><button class="ibtn tap" data-a="wdel" data-d="${x.d}" aria-label="حذف قراءة ${fD(x.d)}" style="width:40px;height:40px;background:transparent;box-shadow:none">${I(IC.x,18)}</button></div>`).join('')}</div>${L.length>6&&!st.wall?`<button class="btn2 sm tap" data-a="wall">عرض الكل (${L.length})</button>`:''}</section>`
+ :`<div class="es" style="margin-block:0;padding-block:8px"><span class="ic">${I('M5 5h14v14H5zM9 9a3 3 0 0 1 6 0',40,'currentColor',1.5)}</span><p class="t15 mut w4">ما فيه قراءات للحين. أول قراءة تبدأ منها الرسمة.</p></div>`}
+ ${LOCAL_NOTE}<p class="t12 mut px">الوزن يتغيّر من يوم ليوم، فقارن على مدى أسابيع. ولقياس أدق للدهون والعضلات احجز تحليل InBody في العيادة.</p></div>`}};
+/* --- steps --- */
+let stepsM=LS.get('rb_app_steps',{});if(!stepsM||typeof stepsM!=='object')stepsM={};let sgoal=LS.get('rb_app_sgoal',0);
+S.steps=()=>{const t=today(),v=+stepsM[t]||0,f=st.sf||{},days=Object.keys(stepsM).filter(d=>d>=isoAdd(t,-6)&&d<=t),avg=days.length?Math.round(days.reduce((a,d)=>a+(+stepsM[d]||0),0)/days.length):0;
+ return {nonav:1,b:`<div class="col g16">${head('الخطوات','health')}
+ <section class="card col g12" style="margin-inline:16px;padding:16px"><div style="display:flex;gap:16px;align-items:center">${sgoal?ring('steps',v/sgoal*100,'M7 21l2-6 3 2v4M10 9l3-3 3 3-2 4',64):`<span class="cfi" style="width:64px;height:64px;border-radius:20px">${I('M7 21l2-6 3 2v4M10 9l3-3 3 3-2 4',28)}</span>`}<span class="col" style="flex:1"><span class="t13 mut">خطوات اليوم</span><b class="h1 num">${LTR(v.toLocaleString('en-US'))}</b><span class="t12 mut">${sgoal?`هدفك ${LTR(sgoal.toLocaleString('en-US'))} خطوة`:'تقدر تحدد هدف يومي من تحت'}</span></span></div>
+ <form id="stf" novalidate style="display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end">${tnum('s-v','خطوات اليوم','6000',f.v||'','خطوة',f.e)}<button type="submit" class="btn tap" style="width:auto">حفظ</button></form>
+ <p class="t12 mut">اكتب العدد من تطبيق الصحة في جوالك أو ساعتك.</p></section>
+ <section class="card col g12" style="margin-inline:16px;padding:16px"><div style="display:flex;justify-content:space-between;align-items:center"><h2 class="t15 b7">آخر 7 أيام</h2>${avg?`<span class="t12 mut">المتوسط ${LTR(avg.toLocaleString('en-US'))}</span>`:''}</div>${bars7(stepsM,'خطوة',sgoal)}</section>
+ <section class="sec px"><h2 class="h2">هدفك اليومي <span class="opt t13">(اختياري)</span></h2><form id="sgf" novalidate style="display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end">${tnum('s-g','الهدف','8000',sgoal||'','خطوة',f.eg,1)}<button type="submit" class="btn2 tap" style="width:auto">حفظ الهدف</button></form>${sgoal?`<button class="tbtn tap" data-a="sgoff" style="align-self:flex-start">إلغاء الهدف</button>`:''}</section>
+ ${LOCAL_NOTE}</div>`}};
+/* --- water cups (the website's daily water counter) --- */
+let waterM=LS.get('rb_app_water',{});if(!waterM||typeof waterM!=='object')waterM={};
+const GLASS='M6 3h12l-1.5 17a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1zM6.5 8h11';
+S.water=()=>{const t=today(),v=+waterM[t]||0;
+ return {nonav:1,b:`<div class="col g16">${head('أكواب الماء','health')}
+ <section class="card col g16" style="margin-inline:16px;padding:16px;align-items:center;text-align:center"><span class="t13 mut">أكواب الماء اليوم</span>
+ <div style="display:flex;align-items:center;gap:24px"><button class="ibtn tap wbtn" data-a="wat" data-v="1" aria-label="زيادة كوب">${I(IC.plus,24)}</button><b class="h1 num wv" aria-live="polite" aria-label="${v} أكواب">${LTR(v)}</b><button class="ibtn tap wbtn" data-a="wat" data-v="-1" aria-label="إنقاص كوب" ${v?'':'aria-disabled="true"'}>${I(IC.minus,24)}</button></div>
+ <div class="wgl" aria-hidden="true">${[...Array(Math.max(8,Math.min(v,12)))].map((_,i)=>`<span class="${i<v?'on':''}">${I(GLASS,22)}</span>`).join('')}</div>
+ <span class="t12 mut">كل ضغطة = كوب واحد</span></section>
+ <section class="card col g12" style="margin-inline:16px;padding:16px"><h2 class="t15 b7">آخر 7 أيام</h2>${bars7(waterM,'كوب',0)}</section>
+ ${LOCAL_NOTE}</div>`}};
+TOOLS.splice(0,TOOLS.length,...[TOOLS[0],TOOLS[3],TOOLS[4],['أكواب الماء','عدّ أكوابك اليوم','#water',GLASS],TOOLS[1],TOOLS[2],TOOLS[5],TOOLS[6],TOOLS[7]]);
+TOOLS[0][1]='المؤشر ونطاق الوزن لطولك';TOOLS[1][1]='سجّل وزنك وشوف الفرق';TOOLS[2][1]='خطواتك وآخر 7 أيام';
+const numOf=id=>{const v=AD((document.getElementById(id)||{}).value);return v===''?NaN:+v};
+Object.assign(A,{
+ bmigo:()=>{const h=numOf('bm-h'),w=numOf('bm-w');const f={h:AD($('#bm-h').value),w:AD($('#bm-w').value)};if(!(h>=100&&h<=230))f.eh='اكتب طولك بالسنتيمتر';if(!(w>=30&&w<=300))f.ew='اكتب وزنك بالكيلو';st.bmif=f;
+  if(f.eh||f.ew){st.bmir=null;refresh();setTimeout(shakeInvalid,60);return}const b=Math.round(w/((h/100)**2)*10)/10;st.bmir={h,w,b};bmiLog=[{d:today(),h,w,b},...bmiLog.filter(x=>!(x.d===today()&&x.h===h&&x.w===w))].slice(0,20);LS.set('rb_app_bmi',bmiLog);haptic('success');refresh();
+  setTimeout(()=>{const r=cur&&cur.querySelector('.rin');r&&r.scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'center'})},60)},
+ bmidel:b=>{bmiLog.splice(+b.dataset.i,1);LS.set('rb_app_bmi',bmiLog);haptic('toggle');refresh();toast('تم الحذف')},
+ wper:b=>{st.wp=+b.dataset.i;haptic('toggle');refresh()},wall:()=>{st.wall=1;refresh()},
+ wdel:b=>{wlog=wlog.filter(x=>x.d!==b.dataset.d);LS.set('rb_app_wlog',wlog);haptic('toggle');refresh();toast('تم الحذف')},
+ sgoff:()=>{sgoal=0;LS.set('rb_app_sgoal',0);refresh();toast('تم إلغاء الهدف')},
+ wat:b=>{const t=today(),v=Math.max(0,(+waterM[t]||0)+(+b.dataset.v));waterM[t]=v;const ks=Object.keys(waterM).sort();while(ks.length>60)delete waterM[ks.shift()];LS.set('rb_app_water',waterM);haptic('toggle');refresh()}});
+app.addEventListener('submit',e=>{const id=e.target.id;
+ if(id==='bmif')A.bmigo();
+ else if(id==='wf'){const v=numOf('w-v'),d=($('#w-d')||{}).value||today();if(!(v>=30&&v<=300)){st.wf={v:AD($('#w-v').value),d,e:'اكتب وزنك بالكيلو'};refresh();setTimeout(shakeInvalid,60);return}
+  wlog=[...wlog.filter(x=>x.d!==d),{d:d>today()?today():d,v:Math.round(v*10)/10}];LS.set('rb_app_wlog',wlog);st.wf={};haptic('success');refresh();toast('تم حفظ الوزن')}
+ else if(id==='stf'){const v=numOf('s-v');if(!(v>=0&&v<=100000)||!Number.isInteger(v)){st.sf={v:AD($('#s-v').value),e:'اكتب عدد الخطوات بالأرقام'};refresh();setTimeout(shakeInvalid,60);return}
+  stepsM[today()]=v;const ks=Object.keys(stepsM).sort();while(ks.length>60)delete stepsM[ks.shift()];LS.set('rb_app_steps',stepsM);st.sf={};haptic('success');refresh();toast('تم حفظ خطوات اليوم')}
+ else if(id==='sgf'){const v=numOf('s-g');if(!(v>=500&&v<=50000)||!Number.isInteger(v)){st.sf={eg:'اكتب هدف بين 500 و50,000 خطوة'};refresh();setTimeout(shakeInvalid,60);return}sgoal=v;LS.set('rb_app_sgoal',v);st.sf={};haptic('success');refresh();toast('تم حفظ الهدف')}
+ else if(id==='cpf'){A.cpadd()}});
+{S.health=()=>`<div class="col g16">${head('صحتك مع ريبودي','home')}<div class="px" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">${TOOLS.slice(0,4).map(([t,d,hh,ic])=>`<a href="${hh}" class="card tap pc col g8" style="padding:16px;text-decoration:none"><span style="color:var(--rb-tx2)">${I(ic,24)}</span><span class="t15">${t}</span><span class="t12 mut w4">${d}</span></a>`).join('')}</div><div class="rows" style="margin-inline:16px">${TOOLS.slice(4).map(([t,d,h,ic])=>`<a class="row tap" href="${h}"><span class="ic">${I(ic,24)}</span><span class="lb col"><span>${t}</span><span class="vl">${d}</span></span><span class="ch">${I(IC.chev,16)}</span></a>`).join('')}</div></div>`}
+
+/* ===== onboarding: 3 short screens ===== */
+const OB=[['احجز بسهولة','احجـــز بسهولة','اختر خدمتك واليوم والوقت من شاشة وحدة، ونذكّرك قبل موعدك.','d-venus-a'],['تسوّق من ريبودي شوب','تسوّق من ريبـــودي شوب','منتجات ريبودي الأصلية توصلك لين بابك، والأحساء خلال يوم إلى يومين.','b2'],['اسأل ملفك','اسأل ملفـــك','اسأل عن جلساتك وقياساتك وموعدك، والجواب من ملفك في العيادة.','d-inbody-a']];
+S.onboarding=()=>{const i=st.ob||0;return {full:1,np:1,b:`<div class="obw">
+<div class="obs" id="obs" aria-roledescription="carousel" aria-label="تعريف بالتطبيق">${OB.map(([al,t,d,im],k)=>`<section class="ob" aria-roledescription="slide" aria-label="${k+1} من 3: ${al}" ${k===i?'':'aria-hidden="true"'}>
+<div class="obv ob${k}">${k===1?`<img src="i/${im}.webp" alt="" class="obc">`:k===0?`<img src="i/${im}.webp" alt="" class="obd"><div class="obk card" aria-hidden="true"><span class="t12 mut">موعدك</span><b class="t15">الثلاثاء · 5:00 م</b><span class="udot"></span></div>`:`<div class="obo">${orbH(132)}</div><img src="i/${im}.webp" alt="" class="obd sm">`}<div class="obf"></div></div>
+<div class="obt"><h1 class="h1" aria-label="${al}">${t}</h1><p class="t16 mut">${d}</p></div></section>`).join('')}</div>
+<a href="#login" class="tbtn tap ovp obskip" data-a="obend">تخطي</a>
+<div class="obb"><div class="dots" aria-hidden="true">${OB.map((_,k)=>`<span class="${k===i?'on':''}"></span>`).join('')}</div>
+<button class="btn tap" data-a="obnext" ${i===2?'hidden':''}>التالي</button><a href="#login" class="btn tap" data-a="obend" ${i===2?'':'hidden'}>ابدأ</a><a href="#home" class="tbtn tap" data-a="obend" style="width:100%">تصفّح كزائر</a></div></div>`}};
+const obSync=()=>{const s=$('#obs');if(!s)return;const i=idxIn(s);if(i===st.ob)return;st.ob=i;$$('.ob',s).forEach((x,k)=>x.toggleAttribute('aria-hidden',k!==i));$$('.obb .dots span').forEach((d,k)=>d.classList.toggle('on',k===i));const n=$('[data-a=obnext]'),e=$('.obb .btn[data-a=obend]');if(n)n.hidden=i===2;if(e)e.hidden=i!==2};
+app.addEventListener('scroll',e=>{if(e.target&&e.target.id==='obs'){cancelAnimationFrame(obSync.t);obSync.t=requestAnimationFrame(obSync)}},true);
+Object.assign(A,{
+ obnext:()=>{const s=$('#obs');if(!s)return;const i=Math.min(2,idxIn(s)+1),c=s.children[i];s.scrollBy({left:c.getBoundingClientRect().left-s.getBoundingClientRect().left,behavior:RM.matches?'auto':'smooth'});if(RM.matches)obSync();haptic('toggle')},
+ obend:()=>{st.ob=0;LS.set('rb_app_onb',true);return 'nav'}});
+
+/* ===== coupons: structure only — no codes or amounts are invented; a code is checked once the system is linked ===== */
+let cpns=LS.get('rb_app_cpn',[]);if(!Array.isArray(cpns))cpns=[];const saveCp=()=>LS.set('rb_app_cpn',cpns);
+const CPT=['الفعّالة','المستخدمة','المنتهية'];
+S.coupons=()=>{const t=st.cpt||0,f=st.cpf||{};const L=cpns.filter(c=>t===0?c.st==='pending':t===1?c.st==='used':c.st==='exp');
+ return `<div class="col g16" style="min-height:100%">${head('كوبوناتي','account')}
+ <form id="cpf" class="card col g12" novalidate style="margin-inline:16px;padding:16px"><span class="t15 b7" style="display:flex;gap:8px;align-items:center">${I(IC.coupon,22)}عندك كود خصم؟</span>
+ <div style="display:flex;gap:8px;align-items:flex-start"><label class="fld ${f.e?'err':''}" style="flex:1"><span class="sr">كود الخصم</span><input id="cp-in" dir="ltr" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="اكتب الكود" value="${esc(f.v||'')}" aria-invalid="${!!f.e}" ${f.e?'aria-describedby="cp-e"':''} style="text-transform:uppercase">${f.e?`<span class="em" id="cp-e">${f.e}</span>`:''}</label><button class="btn tap" type="submit" style="width:auto">تفعيل</button></div>
+ <p class="t12 mut">نحفظ الكود ونتحقق منه، والخصم يُطبّق على طلبك بعد التحقق.</p></form>
+ ${seg('cp',CPT,t,'cptab')}<div id="pnl-cp" role="tabpanel" class="col g12" style="flex:1">${L.length?`<div class="px col g12">${L.map(c=>`<div class="card cpn" style="padding:16px;display:flex;gap:12px;align-items:center"><span class="cfi">${I(IC.coupon,22)}</span><span class="col" style="flex:1"><b class="t16" dir="ltr" style="text-align:start">${esc(c.code)}</b><span class="t12 mut">${c.st==='pending'?'بانتظار التحقق · أضفته '+fD(c.d):c.st==='used'?'أرفقته بطلب #'+bdi(c.o):'منتهي'}</span></span>${c.st==='pending'?`<button class="ibtn tap" data-a="cpdel" data-c="${esc(c.code)}" aria-label="إزالة الكود ${esc(c.code)}" style="background:transparent;box-shadow:none">${I(IC.x,18)}</button>`:''}</div>`).join('')}</div>`
+ :es(IC.coupon,t===0?'ما عندك كوبونات فعّالة':t===1?'ما استخدمت كوبونات للحين':'ما فيه كوبونات منتهية',t===0?'الكوبونات اللي توصلك من ريبودي أو تضيفها تظهر هنا':'')}</div></div>`};
+const cpPend=()=>cpns.filter(c=>c.st==='pending');
+Object.assign(A,{
+ cptab:b=>{st.cpt=+b.dataset.i;refresh()},
+ cpadd:()=>{const v=AD(($('#cp-in')||{}).value).toUpperCase().replace(/\s+/g,'');if(!/^[A-Z0-9_-]{3,20}$/.test(v)){st.cpf={v,e:'اكتب الكود بالحروف الإنجليزية والأرقام كما وصلك'};refresh();setTimeout(shakeInvalid,60);return}
+  if(cpns.some(c=>c.code===v)){st.cpf={v,e:'هذا الكود مضاف عندك'};refresh();return}cpns.unshift({code:v,d:today(),st:'pending'});saveCp();st.cpf={};st.cpt=0;haptic('success');refresh();toast('تم حفظ الكود')},
+ cpdel:b=>{cpns=cpns.filter(c=>c.code!==b.dataset.c);saveCp();if(st.cpSel===b.dataset.c)st.cpSel='';refresh();toast('تم إزالة الكود')},
+ cppick:()=>{const P=cpPend();openSheet('كود الخصم',`${P.length?`<div class="rows" role="radiogroup" style="padding:0">${[['','بدون كود'],...P.map(c=>[c.code,c.code])].map(([k,l])=>`<button class="row tap" role="radio" aria-checked="${(st.cpSel||'')===k}" data-a="cpsel" data-c="${esc(k)}" style="padding-inline:16px">${radio((st.cpSel||'')===k)}<span class="lb" ${k?'dir="ltr" style="text-align:start"':''}>${esc(l)}</span></button>`).join('')}</div>`:'<p class="t15 mut w4">ما عندك كود محفوظ.</p>'}<a href="#coupons" class="btn2 tap">${I(IC.plus,20)}أضف كود</a>`)},
+ cpsel:b=>{st.cpSel=b.dataset.c;haptic('toggle');closeSheet(()=>refresh())}});
+{const _c=S.checkout;S.checkout=()=>{const o=_c();if(typeof o!=='object'||!o.b)return o;if(st.cpSel&&!cpPend().some(c=>c.code===st.cpSel))st.cpSel='';
+ const row=`<div class="row"><span class="ic">${I(IC.coupon,24)}</span><span class="lb col"><span>كود الخصم</span><span class="vl">${st.cpSel?`<bdi dir="ltr">${esc(st.cpSel)}</bdi> · يُطبّق الخصم بعد التحقق`:cpPend().length?'عندك كود محفوظ':'بدون كود'}</span></span><button class="tbtn tap" data-a="cppick">${st.cpSel?'تغيير':'أضف'}</button></div>`;
+ const tr='<div class="row"><span class="ic">'+I(IC.truck,24);o.b=o.b.replace(tr,row+tr);return o}}
+{const _d=S.done;S.done=()=>{const o=orders[orders.length-1];if(o&&st.cpSel&&!o.cpn){o.cpn=st.cpSel;saveLS();const c=cpns.find(x=>x.code===st.cpSel);if(c){c.st='used';c.o=o.id;saveCp()}st.cpSel=''}return _d()}}
+{const _o=S.order;S.order=id=>{const r=_o(id),o=orders.find(x=>x.id===id);if(typeof r==='string'&&o&&o.cpn)return r.replace(/(<div class="rows" style="margin-inline:16px"><div class="row"><span class="ic">)/,`<div class="card t13" style="margin-inline:16px;padding:12px 16px;display:flex;gap:12px;align-items:center"><span class="tx2">${I(IC.coupon,20)}</span><span style="flex:1">كود الخصم <bdi dir="ltr">${esc(o.cpn)}</bdi> مرفق بالطلب، ويُطبّق بعد التحقق</span></div>$1`);return r}}
+
+/* ===== addresses: edit + remove (add / default already work) ===== */
+const addrEdit=(i,e={})=>{const a=st.ad||{};openSheet('تعديل العنوان',`${fld('ad-city','المدينة',1,'مثل: الأحساء',a.city||'',{ac:'address-level2',err:e.city})}${fld('ad-dist','الحي',1,'اسم الحي',a.dist||'',{err:e.dist})}${fld('ad-st','الشارع',1,'اسم الشارع',a.street||'',{ac:'address-line1',err:e.street})}${fld('ad-bn','رقم المبنى',1,'',a.bn||'',{im:'numeric',err:e.bn})}${fld('ad-ex','وصف إضافي',0,'مثل: الدور الثاني',a.ex||'')}${fld('ad-lbl','اسم العنوان',0,'مثل: المنزل',a.lbl||'')}<button class="btn tap" data-a="addrupd" data-i="${i}">حفظ التعديل</button><button class="tbtn tap" data-a="addrrm" data-i="${i}" style="width:100%;color:var(--rb-red-tx)">حذف العنوان</button>`)};
+S.addresses=()=>`<div class="col g16" style="min-height:100%">${head('عناويني','account')}${addrs.length?`<div class="px col g12"><div class="rows" role="radiogroup" aria-label="العنوان الافتراضي">${addrs.map((a,i)=>`<div class="row" style="gap:4px"><button class="row tap" role="radio" aria-checked="${!!a.def}" data-a="addrdef" data-i="${i}" style="flex:1;min-height:56px">${radio(a.def)}<span class="lb col"><span>${esc(a.lbl||'عنوان')}${a.def?' <span class="t12 mut w4">· الافتراضي</span>':''}</span><span class="vl">${addrLine(a)}</span></span></button><button class="tbtn tap" data-a="addred" data-i="${i}" aria-label="تعديل ${esc(a.lbl||'العنوان')}">تعديل</button></div>`).join('')}</div><button class="btn2 tap" data-a="addrnew">${I(IC.plus,20)}أضف عنوان</button></div>`:`${es(IC.pin,'ما فيه عنوان محفوظ','أضف عنوانك عشان يوصل طلبك أسرع')}<div class="px"><button class="btn tap" data-a="addrnew">أضف عنوان</button></div>`}</div>`;
+Object.assign(A,{
+ addred:b=>{const i=+b.dataset.i;st.ad={...addrs[i]};addrEdit(i)},
+ addrupd:b=>{const i=+b.dataset.i,g=id=>((document.getElementById(id)||{}).value||'').trim();st.ad={city:g('ad-city'),dist:g('ad-dist'),street:g('ad-st'),bn:g('ad-bn'),ex:g('ad-ex'),lbl:g('ad-lbl')};const e={};['city','dist','street','bn'].forEach(k=>{if(!st.ad[k])e[k]='هذا الحقل مطلوب'});if(Object.keys(e).length){addrEdit(i,e);setTimeout(shakeInvalid,60);return}
+  addrs[i]={...st.ad,def:!!addrs[i].def};LS.set('rb_app_addr',addrs);closeSheet(()=>{refresh();toast('تم حفظ التعديل')})},
+ addrrm:b=>{const i=+b.dataset.i;openSheet('تحذف هذا العنوان؟',`<p class="t15 mut w4">${addrLine(addrs[i])}</p><button class="btn tap" data-a="addrrm2" data-i="${i}">نعم، احذفه</button><button class="tbtn tap" data-a="shclose" style="width:100%">لا، خلّه</button>`)},
+ addrrm2:b=>{const i=+b.dataset.i,wasDef=addrs[i]&&addrs[i].def;addrs.splice(i,1);if(wasDef&&addrs[0])addrs[0].def=true;LS.set('rb_app_addr',addrs);closeSheet(()=>{refresh();toast('تم حذف العنوان')})}});
+
+/* brands screen lists brands Rebody does not sell (the website shop = Rebody's own products only): link hidden until جابر decides */
 /* boot */
 (()=>{const l=LS.get('rb_app_lang','ar');if(l==='en'&&EN_READY){document.documentElement.lang='en';document.documentElement.dir='ltr'}})();
 const r0=route();if(stack[stack.length-1]!==r0)stack=ROOTS.includes(r0)||FADE.includes(r0)?[r0]:[ACT[r0]||'home',r0];saveStack();mount('none');
